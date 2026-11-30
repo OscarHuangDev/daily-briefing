@@ -37,6 +37,9 @@ a{color:var(--accent); text-decoration:none}
 h1{font-size:2.1rem; line-height:1.15; margin:0; font-weight:700}
 .sub{color:rgba(255,255,255,.92); margin:.6rem 0 1.25rem; font-size:.95rem}
 .sub a{color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.5); text-underline-offset:3px}
+.topnav{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 1rem}
+.topnav a{display:inline-flex; align-items:center; font-size:13.5px; font-weight:600; color:#fff; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); padding:5px 13px; border-radius:999px}
+.topnav a:hover{background:rgba(255,255,255,.28)}
 .today{display:inline-block; background:#fff; color:#4338ca; padding:.5rem 1.1rem; border-radius:999px; font-weight:600; font-size:.92rem; box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .today:hover{opacity:.9}
 main{margin-top:-3.25rem; margin-bottom:2.5rem; position:relative}
@@ -55,7 +58,8 @@ footer a{color:var(--muted)}
     <p class="kicker">Daily Briefing</p>
     <h1>每日早報・歷期</h1>
     <p class="sub">AI／資安／股市／區塊鏈／流行文化・<span style="white-space:nowrap">編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
-    <a class="today" href="./">閱讀最新一期</a>
+    <nav class="topnav" aria-label="網站"><a href="./">← 首頁</a><a href="jobs/">職業別日報</a></nav>
+    <a class="today" href="latest.html">閱讀最新一期</a>
   </div></header>
   <main>
     <ul>
@@ -93,6 +97,6 @@ footer a{color:var(--muted)}
       <li><a href="2026-10-30.html"><span>2026-10-30（週五）</span></a></li>
     </ul>
   </main>
-  <footer><span>共 32 期</span><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></footer>
+  <footer><span>共 32 期・<a href="./">回到首頁</a></span><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></footer>
 </body>
 </html>
