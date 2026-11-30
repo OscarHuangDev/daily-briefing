@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><title>房仲日報（測試版）— 2026-12-01</title>
+<meta name="description" content="給房仲的每日重點：信用管制與利率、區域行情、法規與糾紛，以及今天可以跟客戶聊的話題。"><style>
+:root{--bg:#f4f5fb;--panel:#fff;--text:#1d1d1f;--text2:#3f3f46;--muted:#62626b;--faint:#6c6c76;
+--line:rgba(30,27,75,.10);--line2:rgba(30,27,75,.06);--fill:rgba(79,70,229,.06);
+--accent:#0f766e;--nav:rgba(250,250,255,.82);--shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+--act-bg:#fff6e6;--act-line:#f59e0b;--act-label:#9a4b00;--band:linear-gradient(120deg,#0f766e 0%,#0e7490 38%,#2563eb 72%,#4f46e5 100%);--sa:#4f46e5;--sa-text:#4f46e5;--sa-soft:rgba(79,70,229,.09)}
+@media (prefers-color-scheme: dark){:root{--bg:#0c0c14;--panel:#17172a;--text:#f4f4f8;--text2:#d4d4de;--muted:#a8a8b8;--faint:#8e8ea0;
+--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);--fill:rgba(165,161,255,.10);--accent:#2dd4bf;--nav:rgba(18,18,32,.82);
+--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--act-bg:rgba(251,191,36,.12);--act-line:#fbbf24;--act-label:#fcd34d;--band:linear-gradient(120deg,#134e4a 0%,#164e63 40%,#1e3a8a 75%,#312e81 100%)}}
+.th-a{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-b{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-c{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-d{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+.th-fz{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-ins{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
+.th-pet{--sa:#ea580c;--sa-text:#c2410c;--sa-soft:rgba(234,88,12,.10)}
+.th-loan{--sa:#16a34a;--sa-text:#15803d;--sa-soft:rgba(22,163,74,.10)}
+@media (prefers-color-scheme: dark){
+.th-a{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}
+.th-b{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}
+.th-c{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}
+.th-d{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+.th-fz{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}
+.th-ins{--sa:#93b4ff;--sa-text:#b6ccff;--sa-soft:rgba(147,180,255,.15)}
+.th-pet{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+.th-loan{--sa:#4ade80;--sa-text:#86efac;--sa-soft:rgba(74,222,128,.14)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.band{background:var(--band);color:#fff;padding:44px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.topline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:0}
+.beta{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);padding:2px 10px;border-radius:999px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.dateline a,.mast .lead a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .lead{margin:10px 0 0;font-size:14.5px;color:rgba(255,255,255,.9);max-width:46em}
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+.topnav a[aria-current="page"]{background:#fff;color:#1d1d1f;border-color:#fff}
+.lift{margin-top:-64px;position:relative;z-index:2}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px 6px}
+.brief h2,.talk h2{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.hl li{border-top:1px solid var(--line2)}ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}ol.hl a:hover .t{color:var(--accent)}
+ol.hl .n{counter-increment:n;width:28px;height:28px;border-radius:9px;background:var(--sa-soft);color:var(--sa-text);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+ol.hl .n::before{content:counter(n)}
+ol.hl .t{font-size:16.5px;font-weight:650;line-height:1.5;display:block}
+ol.hl .d{font-size:14.5px;color:var(--text2);line-height:1.6;display:block;margin-top:2px}
+.talk{margin:0 0 8px;padding:6px 22px 14px;border-left:4px solid var(--act-line)}
+.talk h2{color:var(--act-label)}
+.talk p.note{margin:0 0 8px;font-size:13px;color:var(--faint)}
+.talk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.talk li{background:var(--act-bg);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65}
+.talk li b{display:block;margin-bottom:4px;color:var(--text)}
+.talk li .src{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px}
+section.sec{padding:44px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.sec-head .idx{color:#0c0c14;background:var(--sa)}}
+.sec-head h2{margin:0;font-size:26px;line-height:1.2;font-weight:700}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;overflow-wrap:anywhere}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.badge{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;overflow-wrap:anywhere}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;margin-top:auto}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:2px 14px}
+ul.links li{display:flex;flex-wrap:wrap;gap:0 6px}ul.links a{color:var(--sa-text);overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links .h{color:var(--faint)}
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:32px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 12px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:18px 0 8px}
+footer ul{padding-left:18px;margin:4px 0}
+.srcs{display:flex;flex-wrap:wrap;gap:6px}.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.disclaimer{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--fill);color:var(--text2);font-size:13px}
+.colophon{margin-top:24px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:inset 0 3px 0 var(--sa),var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--sa),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--sa-text)}nav.issues .d{font-size:16px;font-weight:600}
+/* landing */
+.cards3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pcard{display:flex;flex-direction:column;overflow:hidden;color:var(--text)}
+.pcard:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--sa),var(--shadow)}
+.pcard .pb{background:var(--pband);color:#fff;padding:18px 20px 16px}
+.pcard .pb .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.pcard .pb h2{margin:4px 0 0;font-size:24px;line-height:1.25}
+.pcard .pb p{margin:6px 0 0;font-size:13.5px;opacity:.92}
+.pcard .body{padding:14px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard .body h3{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.pcard ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6}
+.pcard ol li{margin:4px 0}
+.pcard .secs{display:flex;flex-wrap:wrap;gap:6px}
+.pcard .secs span{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text)}
+.pcard .go{margin-top:auto;font-weight:600;color:var(--sa-text);font-size:14.5px}
+.intro3{margin:0 0 16px;padding:18px 22px}
+.intro3 p{margin:4px 0;font-size:15.5px;color:var(--text2)}
+.intro3 ul{margin:8px 0 2px;padding-left:20px;font-size:14.5px;color:var(--text2)}
+@media (max-width:880px){.grid,.cards3{grid-template-columns:1fr}.talk ul{grid-template-columns:1fr}}
+@media (max-width:600px){.wrap{padding:0 16px}.mast h1{font-size:34px}.band{padding:34px 0 84px}.lift{margin-top:-60px}
+.brief,.talk{padding-left:18px;padding-right:18px}nav.toc{margin-top:16px}nav.toc a{padding:12px 9px 10px}
+section.sec{padding-top:34px}.sec-head h2{font-size:22px}.sec-head .cnt{display:none}article.card{padding:18px 18px 14px;border-radius:16px}
+.card h3{font-size:17px}nav.issues{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}}
+</style></head>
+<body class="th-fz"><a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<div class="topline"><p class="kicker">Real Estate Agent Daily</p><span class="beta">測試版</span></div>
+<h1>房仲日報</h1>
+<p class="dateline"><span>2026 年 12 月 1 日（週二）</span><span>台北時間（UTC+8）</span><span>給：房仲業務、店長</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
+<p class="lead">給房仲的每日重點：信用管制與利率、區域行情、法規與糾紛，以及今天可以跟客戶聊的話題。</p>
+<nav class="topnav" aria-label="切換職業"><a href="../">每日早報</a><a href="index.html">全部職業</a><a href="fangzhong.html" aria-current="page">房仲日報</a><a href="insurance.html">保險業務日報</a><a href="pet.html">寵物業者日報</a><a href="loan.html">信貸業務日報</a></nav>
+</div></div>
+<div class="wrap lift">
+<section class="brief panel th-fz" aria-labelledby="three-h"><h2 id="three-h">今日三件事</h2><ol class="hl"><li><a href="#s1-1"><span class="n"></span><span><span class="t">央行 12/17 理監事會倒數</span><span class="d">放款集中度跌到 20 年新低，市場關注是否鬆綁；但合庫金估 12 月升息半碼機率約 7 成。</span></span></a></li><li><a href="#s2-1"><span class="n"></span><span><span class="t">11 月成交量普遍月減</span><span class="d">永慶全台月減 12%、住商加盟店月減 15.4%，台股重挫衝擊購屋信心。</span></span></a></li><li><a href="#s2-3"><span class="n"></span><span><span class="t">銀行「錢荒」卡住交屋</span><span class="d">預售屋買方對保後被告知沒額度，有人被迫解約、賠 348 萬元違約金。</span></span></a></li></ol></section>
+<section class="talk panel" aria-labelledby="talk-h"><h2 id="talk-h">跟客戶聊什麼</h2><p class="note">以下話題皆整理自本期引用的報導，可直接用在 LINE 或面談開場。</p><ul><li><b>「選完會漲嗎？」</b>過去三屆選後隔年上半年交易量兩次大減、一次小增；業者普遍認為關鍵是信用管制和房貸環境，不是選舉。<span class="src">依據：工商時報</span></li><li><b>「要不要等降息再買？」</b>短期看起來是相反方向：合庫金估央行 12 月升息半碼機率約 7 成，銀行也已在調高房貸利率。12/17 央行會議會更明朗。<span class="src">依據：經濟日報</span></li><li><b>買預售屋的客戶</b>近期有買方對保後才被告知沒額度、被迫解約。簽約前先做貸款預審、多比幾家銀行，比事後補救容易。<span class="src">依據：udn 房地產</span></li></ul></section>
+</div></header>
+<nav class="toc" aria-label="版塊"><ol><li class="th-a"><a href="#s1">信用管制與利率<span class="n">3</span></a></li><li class="th-b"><a href="#s2">市場行情<span class="n">3</span></a></li><li class="th-c"><a href="#s3">法規與業界<span class="n">3</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav>
+<main id="main"><section class="sec th-a" id="s1" aria-labelledby="s1-h"><div class="wrap">
+<div class="sec-head"><span class="idx">1</span><h2 id="s1-h">信用管制與利率</h2><span class="cnt">3 則</span></div>
+<div class="grid"><article class="card panel" id="s1-1">
+<div class="hd"><span class="no">01</span><h3>央行 12/17 理監事會：房貸集中度跌到 20 年新低，鬆不鬆綁成焦點</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>央行統計，10 月底全體銀行不動產貸款集中度（銀行放款中房地產貸款的占比）降至 33.73%，比 2024 年 6 月高點 37.61% 少 3.88 個百分點，創逾 20 年新低。央行將於 12 月 17 日召開第 4 季理監事會，市場關注是否再放寬選擇性信用管制（限制房貸成數、寬限期的措施）。不過仍有理事立場偏鷹，若購屋預期轉熱，不排除再緊縮。</dd></div><div class="imp"><dt>對你的影響</dt><dd>12/17 是年底前最重要的政策日，結果會直接影響換屋客與第二戶客能借多少、有沒有寬限期。</dd></div><div class="act"><dt>建議行動</dt><dd>把 12/17 標進行事曆；手上有換屋或第二戶需求的客戶，先準備「鬆綁」與「維持現狀」兩種貸款試算。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">udn 房地產</span><a href="https://house.udn.com/house/story/123589/9909574" target="_blank" rel="noopener">house.udn.com</a></li></ul></div></article><article class="card panel" id="s1-2">
+<div class="hd"><span class="no">02</span><h3>第二戶房貸下一步：市場預期是「有限度寬限期」，不一定再提高成數</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>央行 9 月 18 日起已把自然人第二戶房貸成數上限由六成提高到七成，但仍不能有寬限期（只繳利息、暫不還本金的期間）。市場人士認為，若再鬆綁，可能針對有自住換屋需求者開放 6 個月到 1 年的寬限期，減輕換屋期間同時背兩筆房貸的壓力；建商餘屋貸款成數目前限三成，也是觀察重點。</dd></div><div class="imp"><dt>對你的影響</dt><dd>換屋族最大的痛點是「兩筆房貸一起繳」；若真開放寬限期，先買後賣的換屋案會好談很多。</dd></div><div class="act"><dt>建議行動</dt><dd>跟換屋客說明現行規定（第二戶七成、無寬限期），並講清楚寬限期目前只是市場預期、尚未定案。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">udn 房地產</span><a href="https://house.udn.com/house/story/123589/9909575" target="_blank" rel="noopener">house.udn.com</a></li></ul></div></article><article class="card panel" id="s1-3">
+<div class="hd"><span class="no">03</span><h3>合庫金：估央行 12 月升息半碼機率約 7 成，明年房市「量縮價盤整」</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>合庫金 11/30 法說會上，首席經濟學家徐千婷估台灣央行 12 月升息半碼（0.125 個百分點）的可能性約 7 成。合庫並表示，市場資金緊俏，房貸等消費貸款已在提高利率；明年房市預期「量縮價盤整」，房貸利率會走升。青安 3.0 截至 10 月底送件約 1,500 件、申貸約 130 億元。</dd></div><div class="imp"><dt>對你的影響</dt><dd>央行升息加上銀行自行加碼，客戶的月付金會再往上；買方議價時會更在意總負擔，而不只是總價。</dd></div><div class="act"><dt>建議行動</dt><dd>帶看時準備一張「利率每升 0.125 個百分點、月付金多多少」的對照表，讓客戶自己判斷負擔。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">經濟日報（升息機率）</span><a href="https://money.udn.com/money/amp/story/5613/9911352" target="_blank" rel="noopener">money.udn.com</a></li><li><span class="h">經濟日報（房市展望）</span><a href="https://money.udn.com/money/amp/story/5613/9911460" target="_blank" rel="noopener">money.udn.com</a></li></ul></div></article></div></div></section><section class="sec th-b" id="s2" aria-labelledby="s2-h"><div class="wrap">
+<div class="sec-head"><span class="idx">2</span><h2 id="s2-h">市場行情</h2><span class="cnt">3 則</span></div>
+<div class="grid"><article class="card panel" id="s2-1">
+<div class="hd"><span class="no">01</span><h3>11 月房仲成交量普遍月減：永慶全台 -12%，住商加盟店 -15.4%</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>受台股重挫影響，各大房仲 11 月成交較 10 月萎縮：永慶全台月減 12%（台北 -12%、新北 -15%、新竹縣市 -17%）；中信房屋 -5.4%；台灣房屋六都加新竹 -4.2%；住商加盟店 -15.4%，也比去年同期少 9.5%。業者擔心央行 12 月若升息，買氣會更弱。</dd></div><div class="imp"><dt>對你的影響</dt><dd>首購族頭期款縮水，多半選擇觀望；但已停損出場的股民有轉向不動產的換屋與中高總價需求（台灣房屋張旭嵐）。</dd></div><div class="act"><dt>建議行動</dt><dd>客群分開經營：首購族多談長期負擔與等待成本；換屋、資產配置型客戶可主動推薦中高總價物件。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">經濟日報</span><a href="https://money.udn.com/money/story/5621/9911306" target="_blank" rel="noopener">money.udn.com</a></li></ul></div></article><article class="card panel" id="s2-2">
+<div class="hd"><span class="no">02</span><h3>預售屋解約潮：前 10 月 4,678 件，已超過去年全年</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>房仲業者統計，今年前 10 月全國預售屋解約累計 4,678 件，比去年全年多 1,059 件，是 2024 年全年的 1.46 倍。六都加新竹縣市以台中 1,132 件最多，其次桃園 757 件、高雄 747 件、台南 693 件。主因是房市多頭時以低首付（總價 5%–10%）買進的人，遇到房價下修、損失超過已付金額。</dd></div><div class="imp"><dt>對你的影響</dt><dd>解約戶陸續回到市場，台中、桃園、南二都可能出現價格較低的「解約釋出戶」，會牽動周邊中古屋的議價空間。</dd></div><div class="act"><dt>建議行動</dt><dd>追蹤自己商圈的解約釋出戶成交價，當作開價和議價的參考。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">台灣好新聞（好房網綜合報導）</span><a href="https://www.taiwanhot.net/news/1155704/%E9%A0%90%E5%94%AE%E5%B1%8B%E9%80%83%E5%91%BD%E5%A4%A7%E6%B5%AA%E4%BE%86%E8%A5%B2%EF%BC%81%E5%89%8D10%E6%9C%88%E8%A7%A3%E7%B4%84%E4%BB%B6%E6%95%B8%E8%A1%9D%E6%96%B0%E9%AB%98+%E5%B0%88%E5%AE%B6%EF%BC%9A%E3%80%8C%E9%80%99%E7%BE%A4%E4%BA%BA%E3%80%8D%E8%AA%8D%E8%B3%A0%E8%A7%A3%E8%84%AB" target="_blank" rel="noopener">taiwanhot.net</a></li></ul></div></article><article class="card panel" id="s2-3">
+<div class="hd"><span class="no">03</span><h3>銀行「錢荒」波及交屋：對保後被告知沒額度，買方被迫解約</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>住商不動產企研室徐佳馨指出，近期頻傳預售屋買方在對保（與銀行確認貸款條件）後，被銀行告知沒有額度，或要加碼利率、搭購保單或基金才核貸。新北一名買方因無力負擔，被迫解約並賠建商 348 萬元違約金。她指出公股行庫房貸利率約 2.5%–2.6%，民營銀行最高逾 3.1%；大型建商已先向銀行鎖定額度，中小型建商的買方首當其衝。</dd></div><div class="imp"><dt>對你的影響</dt><dd>交屋卡關會直接拖垮成交與佣金入帳，也容易引發買賣糾紛。</dd></div><div class="act"><dt>建議行動</dt><dd>買方下斡旋或簽約前先做貸款預審、多問 2 至 3 家銀行；確認契約中「貸款不足」的處理方式並向客戶說明。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">udn 房地產</span><a href="https://house.udn.com/house/story/123589/9910801" target="_blank" rel="noopener">house.udn.com</a></li></ul></div></article></div></div></section><section class="sec th-c" id="s3" aria-labelledby="s3-h"><div class="wrap">
+<div class="sec-head"><span class="idx">3</span><h2 id="s3-h">法規與業界</h2><span class="cnt">3 則</span></div>
+<div class="grid"><article class="card panel" id="s3-1">
+<div class="hd"><span class="no">01</span><h3>房仲營業員新制 2027/7/1 上路：新人須高中職學歷、必修洗錢防制</h3></div>
+<div class="meta"><span class="badge">11/05 發布｜11/30 整理</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>內政部 11 月 5 日修正《不動產經紀營業員專業訓練機構團體認可辦法》，2027 年 7 月 1 日施行。新進者原則上須具高中職以上學歷、同等學力或國家考試及格，才能參加營業員訓練；資格取得與換證訓練都要增加洗錢防制相關課程。修正前已領有營業員證明者，不受新學歷門檻限制。</dd></div><div class="imp"><dt>對你的影響</dt><dd>明年中以後招募新人的門檻提高；現有同仁換證時，課程會多出洗錢防制內容。</dd></div><div class="act"><dt>建議行動</dt><dd>店長可先盤點 2027 年要招募的新人學歷條件；換證期限接近的同仁留意新課程。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">經濟日報（11/10）</span><a href="https://money.udn.com/money/story/7307/9868937" target="_blank" rel="noopener">money.udn.com</a></li><li><span class="h">5168 實價登錄比價王（重點整理）</span><a href="https://news.houseprice.tw/12588/" target="_blank" rel="noopener">news.houseprice.tw</a></li></ul></div></article><article class="card panel" id="s3-2">
+<div class="hd"><span class="no">02</span><h3>選後房市會回溫嗎？業者：關鍵在信用管制，不在選舉</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>大家房屋統計，過去三屆九合一選舉後隔年上半年的交易量「二減一增」：2014、2022 年都大減近 2 成，只有 2018 年增約 5%。今年上半年全台買賣移轉 12.46 萬棟，比上屆選舉年同期少 27%。業者認為明年在低基期下交易量有機會止跌，但若信用管制不鬆綁、房價不修正，仍難全面復甦。</dd></div><div class="imp"><dt>對你的影響</dt><dd>客戶最常問「選完會不會漲」，這組歷史數據可以當作客觀回答的依據。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">工商時報</span><a href="https://www.ctee.com.tw/news/20261130700070-439901" target="_blank" rel="noopener">ctee.com.tw</a></li></ul></div></article><article class="card panel" id="s3-3">
+<div class="hd"><span class="no">03</span><h3>2027 租金補貼 1/1 開放申請，新增「同一地址核定戶數上限」</h3></div>
+<div class="meta"><span class="badge">11/30</span></div>
+<dl class="f"><div><dt>摘要</dt><dd>300 億元中央擴大租金補貼專案 2027 年預計提供 74 萬戶，申請期間為 2027 年 1 月 1 日至 12 月 31 日。新制以房屋稅籍總面積除以 6.88 平方公尺，計算同一地址最多可核定幾戶（例：50 平方公尺最多 7 戶），分租套房、雅房影響最大；超過上限須協調，否則可能被駁回。</dd></div><div class="imp"><dt>對你的影響</dt><dd>做租賃、包租代管的同仁要注意：分租物件的租客可能因此申請不到補貼，影響招租與續租。</dd></div><div class="act"><dt>建議行動</dt><dd>刊登分租物件前先查稅籍面積、估算可核定戶數，並事先告知租客。</dd></div></dl>
+<div class="src"><ul class="links"><li><span class="h">蕃新聞（21 世紀不動產解析）</span><a href="https://n.yam.com/Article/20261130645075" target="_blank" rel="noopener">n.yam.com</a></li></ul></div></article></div></div></section>
+<div class="wrap"><nav class="issues" aria-label="其他職業"><a class="th-ins" href="insurance.html"><span class="k">其他職業</span><span class="d">保險業務日報</span></a><a class="th-pet" href="pet.html"><span class="k">其他職業</span><span class="d">寵物業者日報</span></a><a class="th-loan" href="loan.html"><span class="k">其他職業</span><span class="d">信貸業務日報</span></a><a class="th-fz" href="index.html"><span class="k">回到</span><span class="d">產品首頁</span></a></nav></div>
+</main>
+<footer class="foot" id="sources"><div class="wrap">
+<h2>資料來源</h2>
+<p>本期共 9 則，收錄 2026-11-10 至 2026-12-01（台北時間）的報導，以近 72 小時為主，較早的項目已在日期標籤註明。每則皆開啟原文核對標題與日期。</p>
+<h3>本期使用的來源</h3><div class="srcs"><span>Google 新聞 RSS（關鍵字：房市、信用管制、實價登錄、新青安、預售屋、房屋稅等）</span><span>經濟日報／udn 房地產</span><span>工商時報</span><span>台灣好新聞</span><span>蕃新聞</span><span>5168 實價登錄比價王</span></div>
+<h3>無法取得或已剔除</h3><ul><li>好房網：網站擋自動化檢查（需瀏覽器驗證），相關報導改用其他媒體或不採用</li><li>自由時報／自由財經：對本機回傳 403，未採用</li><li>三立新聞：搜尋結果日期與原文不符（原文為 7 月），已剔除</li></ul>
+<h3>暫不收錄</h3><ul><li>信義房屋告好房網「一屋二賣」報導三審敗訴定讞（11/30）：只有好房網自家報導、且無法自動開啟核對，暫不收錄</li></ul>
+<p class="disclaimer">本日報為測試版，內容整理自公開新聞報導並附原始連結，僅供參考，不構成投資、法律、稅務或保險建議；實際規定請以主管機關公告為準。</p>
+<div class="colophon"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>職業別日報・測試版・2026-12-01</span></div>
+</div></footer></body></html>
