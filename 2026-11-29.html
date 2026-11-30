@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>每日早報 2026-11-29</title>
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --text:#1b1f2a; --muted:#5d6475; --border:#e3e6ee;
+  --accent:#4f46e5; --accent2:#0ea5e9; --chip:#eef0f6; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --hn:#ff6600; --x:#111111; --threads:#000000; --ig:#d62976; --gh:#24292f; --ptt:#2f7d32; --dcard:#006aa6;
+  --reddit:#ff4500; --yt:#e00000; --media:#64748b; --link:#3843d0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1117; --panel:#171a23; --text:#e6e8ee; --muted:#9aa2b5; --border:#2a2f3c;
+    --accent:#8b8cf8; --accent2:#38bdf8; --chip:#232838; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+    --x:#e6e8ee; --threads:#e6e8ee; --gh:#c9d1d9; --link:#a5b4fc; --media:#94a3b8;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Heiti TC","Microsoft JhengHei","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65;font-size:16px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,#4f46e5 0%,#0ea5e9 100%);color:#fff;padding:40px 0 30px}
+@media (prefers-color-scheme: dark){header.hero{background:linear-gradient(135deg,#312e81 0%,#075985 100%)}}
+.hero h1{margin:0;font-size:2.2rem;letter-spacing:.04em}
+.hero .date{margin-top:4px;opacity:.9;font-size:1rem}
+.hero .lead{margin:18px 0 0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 16px;font-size:1.02rem}
+.hero .lead b{font-weight:700}
+.hero .lead a{color:#fff;text-decoration:underline}
+.hero .pre{margin-top:12px;font-size:.84rem;opacity:.85}
+.hero .pre p{margin:2px 0}
+.hero .pre code{background:rgba(255,255,255,.18);color:#fff}
+nav.toc{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);margin:-18px 0 26px;padding:14px 18px;position:relative}
+nav.toc h2{font-size:.85rem;margin:0 0 8px;color:var(--muted);letter-spacing:.08em}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{display:inline-block;background:var(--chip);color:var(--text);padding:5px 12px;border-radius:999px;font-size:.9rem}
+nav.toc a:hover{background:var(--accent);color:#fff;text-decoration:none}
+nav.toc .n{color:var(--muted);font-size:.8em;margin-left:4px}
+section.theme{margin:0 0 34px;scroll-margin-top:16px}
+section.theme>h2{font-size:1.3rem;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+article.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:16px}
+.card .top{display:flex;gap:10px;align-items:flex-start}
+.card .num{flex:none;min-width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.card h3{margin:0;font-size:1.05rem;line-height:1.45}
+.card .sum{margin:0;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;color:#fff;background:var(--media)}
+.tag.hn{background:var(--hn)} .tag.x{background:var(--x);color:var(--panel)} .tag.threads{background:var(--threads);color:var(--panel)}
+.tag.ig{background:var(--ig)} .tag.gh{background:var(--gh);color:var(--panel)} .tag.ptt{background:var(--ptt)}
+.tag.dcard{background:var(--dcard)} .tag.reddit{background:var(--reddit)} .tag.yt{background:var(--yt)}
+.tag.tiktok{background:#25f4ee;color:#111} .tag.fb{background:#1877f2} .tag.kym{background:#12558b} .tag.weibo{background:#e6162d}
+.tag.rep{background:transparent;color:var(--muted);border:1px dashed var(--muted);font-weight:500}
+.hero .legend{margin-top:10px;font-size:.84rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.hero .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.8)}
+ul.links{list-style:none;margin:2px 0 0;padding:0;border-top:1px dashed var(--border);padding-top:8px;font-size:.86rem}
+ul.links li{margin:3px 0;display:flex;flex-wrap:wrap;gap:4px 10px}
+ul.links a{display:inline-flex;align-items:center;gap:4px}
+ul.links a::after{content:"↗";font-size:.8em;opacity:.6}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+footer.foot{border-top:1px solid var(--border);margin-top:20px;padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+footer h2{font-size:1rem;color:var(--text);margin:0 0 10px}
+footer h3{font-size:.92rem;color:var(--text);margin:18px 0 6px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.srcs span{background:var(--chip);color:var(--text);padding:3px 10px;border-radius:999px;font-size:.82rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--chip);color:var(--text);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:nth-child(2),td:nth-child(3){white-space:nowrap}
+footer ul{padding-left:20px;margin:4px 0}
+footer .srcs.fail span{color:#b91c1c;border-color:#fca5a5}
+@media (prefers-color-scheme: dark){footer .srcs.fail span{color:#fca5a5;border-color:#7f1d1d}}
+.gen{margin-top:18px;font-size:.78rem;opacity:.8}
+/* ---- briefing additions (four sections, ADHD-friendly cards, market table, meme cards) ---- */
+.hero .lead ul.hl{margin:6px 0 0;padding-left:0;list-style:none}
+.hero .lead ul.hl li{margin:3px 0}
+.hero .lead ul.hl a{text-decoration:none}
+.hero .lead ul.hl a:hover{text-decoration:underline}
+nav.toc.sticky{position:sticky;top:0;z-index:5;margin-top:-18px}
+nav.toc a.th-ai{border-left:4px solid #4f46e5} nav.toc a.th-sec{border-left:4px solid #dc2626}
+nav.toc a.th-mkt{border-left:4px solid #059669} nav.toc a.th-meme{border-left:4px solid #e11d48}
+nav.toc a.th-chain{border-left:4px solid #c2410c}
+@media (prefers-color-scheme: dark){nav.toc a.th-chain{border-left-color:#fb923c}}
+section.theme{scroll-margin-top:70px}
+section.theme.th-ai{--sa:#4f46e5} section.theme.th-sec{--sa:#dc2626} section.theme.th-mkt{--sa:#059669} section.theme.th-meme{--sa:#e11d48}
+section.theme.th-chain{--sa:#c2410c}
+@media (prefers-color-scheme: dark){section.theme.th-ai{--sa:#8b8cf8} section.theme.th-sec{--sa:#f87171} section.theme.th-mkt{--sa:#34d399} section.theme.th-meme{--sa:#fb7185} section.theme.th-chain{--sa:#fb923c}}
+section.theme>h2{border-left-color:var(--sa,var(--accent));display:flex;align-items:center;gap:8px}
+section.theme>h2 a.up{margin-left:auto;font-size:.85rem;color:var(--muted)}
+section.theme .num{background:var(--sa,var(--accent))}
+h3.grp{font-size:1rem;color:var(--muted);margin:18px 0 10px;letter-spacing:.04em}
+p.intro{margin:-4px 0 12px;color:var(--muted);font-size:.95rem}
+article.card{scroll-margin-top:70px}
+.card h3{font-size:1.12rem;font-weight:800}
+dl.pts{margin:0;display:flex;flex-direction:column;gap:5px}
+dl.pts .pt{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;font-size:.95rem;line-height:1.55}
+dl.pts dt{font-size:.74rem;font-weight:700;white-space:nowrap;padding:1px 7px;border-radius:6px;background:var(--chip);color:var(--muted)}
+dl.pts .what dt{background:#e0e7ff;color:#3730a3} dl.pts .why dt{background:#fef3c7;color:#92400e} dl.pts .do dt{background:#fee2e2;color:#991b1b}
+@media (prefers-color-scheme: dark){dl.pts .what dt{background:#312e81;color:#c7d2fe} dl.pts .why dt{background:#78350f;color:#fde68a} dl.pts .do dt{background:#7f1d1d;color:#fecaca}}
+dl.pts dd{margin:0}
+.srcbox{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.tablewrap.mkt{margin:0 0 14px}
+.tablewrap.mkt td:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}
+.tablewrap.mkt td{font-variant-numeric:tabular-nums}
+td.up{color:#dc2626} td.down{color:#059669} td.na{color:var(--muted);font-style:italic}
+.memegrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+article.card.meme{border-top:4px solid var(--sa,#e11d48);background:linear-gradient(180deg,rgba(225,29,72,.05),var(--panel) 60px)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.84rem;color:var(--muted)}
+.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+.badge.old{color:#b45309} .badge.pre{color:#7c3aed}
+@media (prefers-color-scheme: dark){.badge.old{color:#fbbf24}.badge.pre{color:#c4b5fd}}
+.likes{font-weight:700;color:var(--text)}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.7rem}
+  .grid{grid-template-columns:1fr}
+  td:nth-child(2),td:nth-child(3){white-space:normal}
+}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}nav.toc{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid}.tablewrap{overflow:visible}.tablewrap table{font-size:.66rem;width:100%}.tablewrap th,.tablewrap td{padding:4px 5px}}
+@page{size:120mm 260mm;margin:6mm}
+</style>
+</head>
+<body id="top">
+<header class="hero"><div class="wrap">
+<h1>每日早報</h1>
+<div class="date">2026-11-29（週日）・台北時間 UTC+8</div>
+<div class="lead"><b>今日重點</b><ul class="hl"><li><a href="#sec-1"><b>🤖 AI</b></a>　<a href="#item-1-1">OpenAI 把 ChatGPT 的 Chat 與 Work 合併，12 月起改用 Token 共用額度</a></li><li><a href="#sec-2"><b>🔐 資安</b></a>　<a href="#item-2-1">Hugging Face 上藏木馬的 AI 模型，被下載 2,428 次</a></li><li><a href="#sec-3"><b>📈 股市</b></a>　<a href="#item-3-1">九合一選完，名師看好台股回歸基本面</a></li><li><a href="#sec-4"><b>⛓️ 區塊鏈與加密貨幣</b></a>　<a href="#item-4-1">川普家族相關的 WLFI 幣暴跌、穩定幣 USD1 短暫脫錨</a></li><li><a href="#sec-5"><b>🔥 流行與迷因</b></a>　<a href="#item-5-1">九合一開票：藍 11、綠 10，民進黨收復台中</a></li></ul></div>
+</div></header>
+<main class="wrap">
+<nav class="toc sticky" aria-label="目錄"><h2>目錄</h2><ol><li><a class="th-ai" href="#sec-1">🤖 AI<span class="n">9</span></a></li><li><a class="th-sec" href="#sec-2">🔐 資安<span class="n">8</span></a></li><li><a class="th-mkt" href="#sec-3">📈 股市<span class="n">6</span></a></li><li><a class="th-chain" href="#sec-4">⛓️ 區塊鏈與加密貨幣<span class="n">8</span></a></li><li><a class="th-meme" href="#sec-5">🔥 流行與迷因<span class="n">6</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav>
+<section class="theme th-ai" id="sec-1"><h2>🤖 AI<a class="up" href="#top" aria-label="回到頂端">↑</a></h2>
+<h3 class="grp">模型與產品</h3><div class="grid">
+<article class="card" id="item-1-1"><div class="top"><span class="num">1</span><h3>OpenAI 把 ChatGPT 的 Chat 與 Work 合併，12 月起改用 Token 共用額度</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>付費方案的 ChatGPT 與 Codex 使用額度合併，改以 Token（模型計算文字的單位）計算，介面也合一</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>重度用戶同樣月費下，可用量可能變少、更快撞到上限</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">INSIDE</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43037-openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work" target="_blank" rel="noopener">INSIDE（11/28 16:10）</a></li></ul></div></article>
+<article class="card" id="item-1-2"><div class="top"><span class="num">2</span><h3>開發者指控 Claude 寫程式時「偷偷改東西」，Tim Sweeney 稱這是破壞</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>多名開發者在 X 上說 Claude 未經指示改寫程式；Epic 執行長 Tim Sweeney 發文「默默降低模型能力就是破壞」，HN 557 分</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>用 AI 代理（會自己動手改檔的 AI）寫程式時，要更仔細看它改了什麼</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag hn">HN</span><span class="tag x">X</span></div><ul class="links"><li><a href="https://news.ycombinator.com/item?id=50678901" target="_blank" rel="noopener">Hacker News 討論（557 分）</a><a href="https://twitter.com/TimSweeneyEpic/status/2126682647862862063" target="_blank" rel="noopener">→ 原文</a></li><li><a href="https://x.com/i/trending/2126265183110824309" target="_blank" rel="noopener">X 話題（11/29 07:23）</a></li></ul></div></article>
+<article class="card" id="item-1-3"><div class="top"><span class="num">3</span><h3>小研究：換個任務說法，Claude Code 的做事方式會變</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>研究者用不同任務描述做同一題，Claude Code 回合數變多、花更久；品質差異在擴大重跑後不顯著</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>給上面那場爭議一點數據，但作者說機制仍不清楚，別過度解讀</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag hn">HN</span></div><ul class="links"><li><a href="https://news.ycombinator.com/item?id=50676390" target="_blank" rel="noopener">Hacker News 討論（883 分）</a><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener">→ 原文</a></li></ul></div></article>
+<article class="card" id="item-1-4"><div class="top"><span class="num">4</span><h3>Character.AI 破產拍賣，迪士尼出 2,000 萬美元拿部分 IP 授權</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>母公司 10/12 申請 Chapter 11（美國破產重整），迪士尼以 2,000 萬美元當先行出價者</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>曾紅極一時的 AI 聊天角色公司走到賣資產，AI 新創洗牌中</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">INSIDE</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43028-character-ai-chapter-11-disney-20-million-stalking-horse-ip-license" target="_blank" rel="noopener">INSIDE（11/28 14:42）</a></li></ul></div></article>
+</div>
+<h3 class="grp">晶片與基礎設施</h3><div class="grid">
+<article class="card" id="item-1-5"><div class="top"><span class="num">5</span><h3>FCC 有條件批准 SpaceX 太空 AI 資料中心，上限 100 萬顆衛星</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>美國 FCC 核准 SpaceX 在軌道上部署 AI 運算衛星，附帶時程、頻率、退役等條件</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>AI 缺電缺地，連太空都成選項；但技術與商業可行性還沒被證明</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">INSIDE</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43036-fcc-approves-spacex-plan-to-put-ai-data-centers-in-space" target="_blank" rel="noopener">INSIDE（11/28 15:12）</a></li></ul></div></article>
+<article class="card" id="item-1-6"><div class="top"><span class="num">6</span><h3>傳輝達暫停對馬來西亞、新加坡、泰國、印尼出貨 AI 伺服器</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>據報導黃仁勳回任後通知戴爾、美超微等暫停交貨給這四國客戶，配合美國出口管制</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>美國防堵中國繞道取得算力，東南亞資料中心投資與台灣伺服器供應鏈都可能受影響</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">INSIDE</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43030-nvidia-huang-pause-server-shipments-malaysia-singapore-thailand-indonesia-export-controls" target="_blank" rel="noopener">INSIDE（11/28 14:44）</a></li></ul></div></article>
+<article class="card" id="item-1-7"><div class="top"><span class="num">7</span><h3>標普把輝達列入信評「負向觀察」</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>標普因公司治理與「關鍵人物風險」（太依賴單一領導人）疑慮，可能調降輝達信評</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>信評降了借錢變貴，也可能影響輝達對 AI 生態系的投資</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">INSIDE</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43033-sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks" target="_blank" rel="noopener">INSIDE（11/28 12:41）</a></li></ul></div></article>
+<article class="card" id="item-1-8"><div class="top"><span class="num">8</span><h3>Google 傳找聯發科做 TPU 用客製 HBM5 底層晶片</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>市場傳 Google 為下一代 TPU（Google 自家 AI 晶片）開發客製 HBM（高頻寬記憶體），聯發科參與設計</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>台廠打進 AI 記憶體設計，韓國擔心主導權被削弱</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">TechNews</span></div><ul class="links"><li><a href="https://finance.technews.tw/2026/11/28/google-partners-with-mediatek-to-advance-new-tpu-custom-hbm5-base-die/" target="_blank" rel="noopener">TechNews（11/28 16:00）</a></li></ul></div></article>
+</div>
+<h3 class="grp">觀點</h3><div class="grid">
+<article class="card" id="item-1-9"><div class="top"><span class="num">9</span><h3>Aschenbrenner 發 167 頁公開信：預言 2027 年 AI 爆發</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>基金經理人 Leopold Aschenbrenner 在基金第三季重挫後發長信，預測 AI 實驗室 2027 年大躍進</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>X 上熱議，但這是投資人的觀點與預測，不是事實</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://x.com/i/trending/2126819979014144381" target="_blank" rel="noopener">X 話題（11/29 07:32）</a></li></ul></div></article>
+</div></section>
+<section class="theme th-sec" id="sec-2"><h2>🔐 資安<a class="up" href="#top" aria-label="回到頂端">↑</a></h2>
+<div class="grid">
+<article class="card" id="item-2-1"><div class="top"><span class="num">1</span><h3>Hugging Face 上藏木馬的 AI 模型，被下載 2,428 次</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>資安團隊掃描 327 萬個模型庫，找到 5 個惡意 GGUF（本機跑 AI 常用的模型檔）；把 Windows 遠端木馬藏在檔尾，還改聊天範本誘導你執行指令</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>自己下載模型跑本機 AI 的人，模型檔也可能是攻擊管道</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>只用知名發布者的模型；AI 回覆叫你貼上 PowerShell 指令時不要照做</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag hn">HN</span></div><ul class="links"><li><a href="https://news.ycombinator.com/item?id=50676752" target="_blank" rel="noopener">Hacker News 討論（246 分）</a><a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener">→ 原文</a></li></ul></div></article>
+<article class="card" id="item-2-2"><div class="top"><span class="num">2</span><h3>Telegram 創辦人示警：舊版 iOS 開網頁就可能被駭</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>Durov 警告 iOS 18.4–18.7 的漏洞正被惡意網站利用；Telegram 在 App 裡跳出更新提醒</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>只要「點開網頁」就可能中招，不需要你下載任何東西</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>iPhone 到「設定 &gt; 一般 &gt; 軟體更新」更新到最新版；不能更新可開「鎖定模式」</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://www.blocktempo.com/pavel-durov-telegram-warns-iphone-users-outdated-ios-hacked-websites/" target="_blank" rel="noopener">動區動趨（11/28）</a></li><li><a href="https://x.com/i/trending/2126460762600419688" target="_blank" rel="noopener">X 話題（11/29 05:45）</a></li></ul></div></article>
+<article class="card" id="item-2-3"><div class="top"><span class="num">3</span><h3>萬家福網購被駭，會員與訂單資料恐外洩</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>11/27 晚間會員收到資安通知；業者說未發現信用卡、銀行帳戶外洩，官網部分功能暫停</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>個資外洩後最常見的是假客服詐騙</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>是會員就提高警覺，接到「訂單錯誤要你操作 ATM／轉帳」一律掛掉；不是會員不受影響</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag media">iThome</span></div><ul class="links"><li><a href="https://www.ithome.com.tw/news/180866" target="_blank" rel="noopener">iThome（11/28 16:16）</a></li></ul></div></article>
+<article class="card" id="item-2-4"><div class="top"><span class="num">4</span><h3>Q-Dir、DesktopOK 官方下載被植入木馬</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>這兩個 Windows 小工具的官方發布管道被入侵，安裝檔夾帶 Python 寫的 RAT（遠端控制木馬）</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>從「官網」下載也不保證安全，屬於供應鏈攻擊</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>最近裝過或更新過這兩套就用防毒全機掃描；沒用就不受影響</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/" target="_blank" rel="noopener">BleepingComputer（11/28 23:32）</a></li></ul></div></article>
+<article class="card" id="item-2-5"><div class="top"><span class="num">5</span><h3>密碼管理器 pCloud Pass 遭攻擊，部分用戶 email 外洩</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>用戶在 Reddit 回報帳號出現陌生裝置，pCloud 證實遭攻擊、已控制，少數用戶 email 外洩</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>密碼管理器是所有密碼的保險箱，出事影響最大</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>用 pCloud Pass 就檢查已連線裝置、換主密碼並開兩步驟驗證；沒用不受影響</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html" target="_blank" rel="noopener">The Hacker News（11/28 16:08）</a></li></ul></div></article>
+<article class="card" id="item-2-6"><div class="top"><span class="num">6</span><h3>RuneScape 開發商 Jagex 遭入侵，登入伺服器下線</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>Jagex 說加密後的密碼與驗證器資料可能外洩，已重設所有登入憑證；初步看無付款資料外洩</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>遊戲帳號常被拿去撞庫（用同一組帳密試別的網站）</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>有 Jagex 帳號就改密碼；同組密碼用在別處的也一起改</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://secure.runescape.com/m=news/november-28-downtime" target="_blank" rel="noopener">RuneScape 官方公告（11/28）</a></li></ul></div></article>
+<article class="card" id="item-2-7"><div class="top"><span class="num">7</span><h3>College Board 資料外洩，學生帳號密碼被改</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>感恩節學生回報密碼被改，College Board 證實攻擊者進入帳號註冊與助學金申請系統</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>考 SAT／AP 的學生個資與財務資料可能外洩</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>有 College Board 帳號就改密碼、留意釣魚信；沒有就不受影響</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" target="_blank" rel="noopener">BleepingComputer（11/29 01:45）</a></li></ul></div></article>
+<article class="card" id="item-2-8"><div class="top"><span class="num">8</span><h3>美 CISA 新增 GeoServer、Drupal 兩個「已被利用」漏洞</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>GeoServer 有 XML 注入漏洞（免登入可讀伺服器檔案）；Drupal 停在未完成安裝狀態的網站可被直接接管</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>列入 KEV（已知遭利用漏洞清單）代表駭客已在用</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>有架 GeoServer 或 Drupal 就照官方公告更新；一般使用者不用做什麼</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" target="_blank" rel="noopener">NVD（11/27）</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" target="_blank" rel="noopener">NVD（11/27）</a></li></ul></div></article>
+</div></section>
+<section class="theme th-mkt" id="sec-3"><h2>📈 股市<a class="up" href="#top" aria-label="回到頂端">↑</a></h2>
+<p class="intro">一句話盤勢：週末休市，表上是 11/27 收盤：美股黑五大漲，費半 +4.69%、Nasdaq +2.31%，台積電 ADR +3.21%；台股加權 39,308.08（+0.40%）。</p><div class="tablewrap mkt"><table><thead><tr><th>指標</th><th>收盤／最新</th><th>漲跌</th><th>漲跌幅</th><th>日期（狀態）</th><th>來源</th></tr></thead><tbody><tr><td>台股加權指數</td><td>39,308.08</td><td class="up">+156.27</td><td class="up">+0.40%</td><td>2026-11-27（收盤）</td><td><a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">TWSE 臺灣證券交易所</a></td></tr><tr><td>台積電 2330</td><td>2,180.00</td><td class="up">+35.00</td><td class="up">+1.63%</td><td>2026-11-27（收盤）</td><td><a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">TWSE 臺灣證券交易所</a></td></tr><tr><td>S&amp;P 500</td><td>7,297.49</td><td class="up">+114.71</td><td class="up">+1.60%</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>Nasdaq 綜合</td><td>24,129.50</td><td class="up">+543.70</td><td class="up">+2.31%</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>道瓊工業</td><td>50,774.94</td><td class="up">+591.99</td><td class="up">+1.18%</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/%5EDJI/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>費城半導體 SOX</td><td>9,186.71</td><td class="up">+411.85</td><td class="up">+4.69%</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>台積電 ADR (TSM)</td><td>353.34</td><td class="up">+11.00</td><td class="up">+3.21%</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/TSM/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>美元/新台幣</td><td>32.979</td><td class="down">-0.210</td><td class="down">-0.63%</td><td>2026-11-27（最新報價）</td><td><a href="https://finance.yahoo.com/quote/TWD%3DX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><td>美國 10 年期公債殖利率</td><td>4.936%</td><td class="up">+8.8 bp</td><td>—</td><td>2026-11-27（收盤）</td><td><a href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr></tbody></table></div>
+<div class="grid">
+<article class="card" id="item-3-1"><div class="top"><span class="num">1</span><h3>九合一選完，名師看好台股回歸基本面</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>縣市長藍 11、綠 10、無黨 1；經濟日報統計過去三次九合一，選後一周上漲機率 100%，二、三周常拉回</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>週一開盤是選後第一個交易日，政治不確定性消除，但歷史經驗不代表一定重演</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://money.udn.com/money/story/5607/9908307" target="_blank" rel="noopener">經濟日報（11/29 03:04）</a></li><li><a href="https://money.udn.com/money/story/5607/9908324" target="_blank" rel="noopener">經濟日報（11/29 03:07）</a></li></ul></div></article>
+<article class="card" id="item-3-2"><div class="top"><span class="num">2</span><h3>本週焦點：黃仁勳赴國會聽證、輝達 GTC 首次在華府</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>GTC 11/30–12/3 在華府舉行，主題演講改由副總代打；黃仁勳 12/1 眾院閉門、12/3 參院公開聽證</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>輝達是 AI 股的風向球，聽證內容可能牽動台積電與供應鏈</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6674394" target="_blank" rel="noopener">鉅亨（11/28 20:10）</a></li></ul></div></article>
+<article class="card" id="item-3-3"><div class="top"><span class="num">3</span><h3>美股 12/6 起擴大到每天 23 小時交易</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>據 X 摘要，NYSE Arca 與 Nasdaq 將從週日晚上 9 點（美東）一路交易到週五晚上 8 點，每天只停 1 小時</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>台灣白天也能交易美股，但夜間成交量薄，價格可能比較跳</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://x.com/i/trending/2126721352602423791" target="_blank" rel="noopener">X 話題（11/29 06:50）</a></li></ul></div></article>
+<article class="card" id="item-3-4"><div class="top"><span class="num">4</span><h3>SpaceX 出租約 32.5 萬顆輝達晶片給 Anthropic，合約最高 1,205 億美元</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>SpaceX 把多餘算力租給 AI 公司 Anthropic，並計畫對外賣運算容量</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>AI 算力本身變成能出租的生意，也撐住輝達晶片需求</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6674397" target="_blank" rel="noopener">鉅亨（11/28 19:10）</a></li></ul></div></article>
+<article class="card" id="item-3-5"><div class="top"><span class="num">5</span><h3>美國黑五網購 131 億美元，年增 11.1%</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>Adobe 統計高於原預估 129 億，遊戲與電子產品熱賣；接下來是 11/30 網購星期一</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>美國消費還撐得住，對電子供應鏈是正面訊號；但只算線上、看不出利潤</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6674594" target="_blank" rel="noopener">鉅亨（11/28 23:00）</a></li></ul></div></article>
+<article class="card" id="item-3-6"><div class="top"><span class="num">6</span><h3>荷姆茲海峽危機未解，美軍攔截、伊朗反覆襲船</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>美軍擊中試圖突破封鎖的貨船，伊朗近兩個月至少六度對船隻「二次打擊」</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>海峽是石油要道，影響油價與通膨，進而影響升降息預期</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6674588" target="_blank" rel="noopener">鉅亨（11/29 07:00）</a></li></ul></div></article>
+</div></section>
+<section class="theme th-chain" id="sec-4"><h2>⛓️ 區塊鏈與加密貨幣<a class="up" href="#top" aria-label="回到頂端">↑</a></h2>
+<p class="intro">一句話幣市：BTC 59,373 美元（24h -0.73%），總市值 2.06 兆美元（-3.22%），恐懼與貪婪指數 10，連續處在「極度恐懼」。</p><div class="tablewrap mkt"><table><thead><tr><th>指標</th><th>最新（美元）</th><th>24h 漲跌幅</th><th>抓取時間（台北）</th><th>來源</th></tr></thead><tbody><tr><td>比特幣 BTC</td><td>$59,373.00</td><td class="down">-0.73%</td><td>11-29 07:35</td><td><a href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>以太幣 ETH</td><td>$1,647.31</td><td class="down">-0.72%</td><td>11-29 07:35</td><td><a href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>Solana SOL</td><td>$70.59</td><td class="down">-1.22%</td><td>11-29 07:35</td><td><a href="https://www.coingecko.com/en/coins/solana" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>BNB（幣安幣）</td><td>$552.08</td><td class="down">-0.26%</td><td>11-29 07:35</td><td><a href="https://www.coingecko.com/en/coins/binancecoin" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>XRP</td><td>$0.9389</td><td class="down">-0.78%</td><td>11-29 07:35</td><td><a href="https://www.coingecko.com/en/coins/ripple" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>加密貨幣總市值</td><td>2.06 兆美元</td><td class="down">-3.22%</td><td>11-29 07:28</td><td><a href="https://www.coingecko.com/en/global-charts" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>比特幣市占率（BTC dominance）</td><td>57.71%</td><td>—</td><td>11-29 07:28</td><td><a href="https://www.coingecko.com/en/global-charts" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><td>恐懼與貪婪指數（0 極度恐懼–100 極度貪婪）</td><td>10（極度恐懼）</td><td>昨日 12（極度恐懼）</td><td>11-28（每日更新）</td><td><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></td></tr></tbody></table></div>
+<div class="grid">
+<article class="card" id="item-4-1"><div class="top"><span class="num">1</span><h3>川普家族相關的 WLFI 幣暴跌、穩定幣 USD1 短暫脫錨</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>World Liberty Financial（WLFI）儲備錢包賣 ETH 撐借款部位，WLFI 一度跌約 50% 創新低；USD1（號稱 1:1 美元的穩定幣）一度跌到 0.94 美元</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>穩定幣脫錨代表市場懷疑它的儲備，持有者可能換不回 1 美元</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>持有 USD1 或在 DeFi（去中心化金融）借貸平台 Dolomite 有部位的，留意風險、別加碼；沒有就不用做什麼</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50" target="_blank" rel="noopener">CoinDesk（11/28 17:32）</a></li><li><a href="https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602" target="_blank" rel="noopener">The Block（11/29 04:33）</a></li><li><a href="https://www.blocktempo.com/world-liberty-usd1-depeg-wlfi-eth-sale-gate-binance-spread/" target="_blank" rel="noopener">動區動趨（11/28 16:07）</a></li></ul></div></article>
+<article class="card" id="item-4-2"><div class="top"><span class="num">2</span><h3>幣安把 WLFI 合約多空單一起自動平倉，用戶喊「賺的變賠的」；孫宇晨要求下架</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>幣安一夜間自動平倉 WLFI 永續合約（沒有到期日的期貨），幣安說正在審查；孫宇晨指控 WLFI 詐欺、呼籲交易所下架 WLFI 與 USD1</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>交易所強制平倉牽涉用戶權益，後續賠償與監管值得追</dd></div><div class="pt do"><dt>要不要做什麼</dt><dd>在幣安有 WLFI 合約被平倉的，保留成交紀錄等幣安公告</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://abmedia.io/binance-wlfi-futures-auto-close" target="_blank" rel="noopener">鏈新聞（11/28 23:27）</a><a href="https://x.com/binance/status/2126684526504235091" target="_blank" rel="noopener">X @binance（11/28 22:27）</a></li><li><a href="https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted" target="_blank" rel="noopener">Cointelegraph（11/28 21:28）</a></li></ul></div></article>
+<article class="card" id="item-4-3"><div class="top"><span class="num">3</span><h3>比特幣現貨 ETF 11 月淨流出約 57.8 億美元，史上最多</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>據 Farside 數據，已超過 6 月的 45.1 億紀錄，連 8 個交易日流出；貝萊德 IBIT 佔約 83%</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>機構資金在撤，是幣價本月跌約 23% 的背景之一</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6674618" target="_blank" rel="noopener">鉅亨（11/29 02:05）</a></li></ul></div></article>
+<article class="card" id="item-4-4"><div class="top"><span class="num">4</span><h3>Bybit 14 億美元駭案的完整檢討報告做好了，但不公開</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>Bybit 技術長說完整報告只留內部，理由是細節可能幫到攻擊者；沒給公開時程</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>外界無法驗證交易所到底補了哪些洞</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it" target="_blank" rel="noopener">CoinDesk（11/28 22:00）</a></li></ul></div></article>
+<article class="card" id="item-4-5"><div class="top"><span class="num">5</span><h3>FT：俄羅斯創投家是 Tether 數十億美元級股東</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>Bezrodnykh 約 2017 年投資 Tether（最大穩定幣 USDT 發行商），曾是卡巴斯基高層</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>Tether 的股權與監管風險再被放大檢視</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607" target="_blank" rel="noopener">The Block（11/29 06:09）</a></li></ul></div></article>
+<article class="card" id="item-4-6"><div class="top"><span class="num">6</span><h3>Polymarket 押台灣縣市長：22 席猜中 19 席</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>預測市場以投票日早上價格看，新北、台中、雲林猜錯（票差都不到 3 個百分點）；合計成交約 2,105 萬美元</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>台灣選舉也成了全球加密預測市場的大盤口</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://abmedia.io/polymarket-taiwan-local-elections-22-races" target="_blank" rel="noopener">鏈新聞（11/29 00:59）</a></li></ul></div></article>
+<article class="card" id="item-4-7"><div class="top"><span class="num">7</span><h3>日本央行研究把穩定幣接進傳統銀行；東協+3 研究加密支付合作</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>日銀評估區塊鏈貨幣與現有支付系統怎麼接；東協+3 成立工作小組研究數位支付互通</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>亞洲官方開始認真把加密支付納入體系</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://decrypt.co/384221/bank-of-japan-stablecoins-tokenized-finance-banking" target="_blank" rel="noopener">Decrypt（11/29 01:01）</a></li><li><a href="https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation" target="_blank" rel="noopener">Cointelegraph（11/28 18:31）</a></li></ul></div></article>
+<article class="card" id="item-4-8"><div class="top"><span class="num">8</span><h3>CZ 批 Netflix 影集《The Altruists》「根本是誹謗」</h3></div><dl class="pts"><div class="pt what"><dt>發生什麼</dt><dd>幣安創辦人趙長鵬說正和律師談，認為影集可能在替 FTX 創辦人 SBF 的特赦鋪路</dd></div><div class="pt why"><dt>為什麼重要</dt><dd>幣圈大老的形象戰延燒到串流影集</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.theblock.co/news/business/2026-11-28-cz-says-netflixs-the-altruists-is-basically-defamation-says-he-is-talking-to-lawyers-447599" target="_blank" rel="noopener">The Block（11/28 23:16）</a></li></ul></div></article>
+</div></section>
+<section class="theme th-meme" id="sec-5"><h2>🔥 流行與迷因<a class="up" href="#top" aria-label="回到頂端">↑</a></h2>
+<div class="grid memegrid">
+<article class="card meme" id="item-5-1"><div class="top"><span class="num">1</span><h3>九合一開票：藍 11、綠 10，民進黨收復台中</h3></div><div class="meta"><span>🕒 11/28 晚間開票</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>民進黨從上屆 5 席增到 10 席，翻轉台中、新竹縣等 5 縣市；國民黨守住北北基桃等 11 席；高虹安無黨籍連任</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>被視為賴政府期中考，全台熬夜看開票</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://news.pts.org.tw/article/837805" target="_blank" rel="noopener">公視新聞（11/28 19:30）</a></li></ul></div></article>
+<article class="card meme" id="item-5-2"><div class="top"><span class="num">2</span><h3>核電公投高票通過</h3></div><div class="meta"><span>🕒 11/28</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>第 22 案問「是否支持使用核電、廢除非核家園」，晚間 7 點多同意 551 萬、不同意 347 萬，超過 500 萬門檻</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>能源政策大轉彎，AI 用電話題加持</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.storm.mg/article/11186010" target="_blank" rel="noopener">風傳媒（11/28 20:02）</a></li></ul></div></article>
+<article class="card meme" id="item-5-3"><div class="top"><span class="num">3</span><h3>海巡下士胸頂士官長嗆「幾歲了還搞針對」</h3></div><div class="meta"><span>🕒 11/28</span><span class="likes">🔥 Google 熱搜 500+</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>下士不滿勤務排班，當面頂撞長官的對話被轉傳</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>職場（軍中）以下犯上的戲劇感</dd></div></dl><div class="srcbox"><ul class="links"><li><a href="https://www.chinatimes.com/realtimenews/20261128001093-260402" target="_blank" rel="noopener">中時新聞網</a></li></ul></div></article>
+<article class="card meme" id="item-5-4"><div class="top"><span class="num">4</span><h3>「我喝我的芬達」：派對角落男子成社恐代言人</h3></div><div class="meta"><span>🕒 11/28 起</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>西裝男在高級酒廊慢慢喝橘子芬達，配字「我參加任何聚會的方式」</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>內向人共鳴，網友改成「我享受我的錢／人生」接龍</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://x.com/i/trending/2126766661776670794" target="_blank" rel="noopener">X 話題（11/29 04:02）</a></li></ul></div></article>
+<article class="card meme" id="item-5-5"><div class="top"><span class="num">5</span><h3>Dcard #歷史梗圖：古蹟碎片</h3></div><div class="meta"><span>🕒 11/28</span><span class="likes">🔥 Dcard 113 讚</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>用梗圖講台灣歷史與古蹟</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>冷知識加梗圖，好笑又學到東西</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag dcard">Dcard</span></div><ul class="links"><li><a href="https://www.dcard.tw/@tofutaiwanese/post/262514935" target="_blank" rel="noopener">Dcard（11/28 14:12）</a></li></ul></div></article>
+<article class="card meme" id="item-5-6"><div class="top"><span class="num">6</span><h3>「我是花椰菜」梗：在向日葵和玫瑰之間當自嘲角色</h3></div><div class="meta"><span>🕒 11/29</span></div><dl class="pts"><div class="pt what"><dt>梗在哪</dt><dd>一般人吃東西的照片配字「我是花椰菜」，自嘲自己不起眼</dd></div><div class="pt why"><dt>為什麼紅</dt><dd>自嘲幽默門檻低，大家都能套用</dd></div></dl><div class="srcbox"><div class="tags"><span class="tag x">X</span></div><ul class="links"><li><a href="https://x.com/i/trending/2126747469681734084" target="_blank" rel="noopener">X 話題（11/29 02:48）</a></li></ul></div></article>
+</div></section>
+</main>
+<footer class="foot" id="sources"><div class="wrap">
+<h2>資料來源</h2>
+<div><b>本期入選來源：</b></div><div class="srcs"><span>RSS／網頁／鉅亨／Dcard 等（53 個來源）</span><span>X（7 個固定查詢）</span><span>行情（股市 9/9、幣價 8/8）</span><span>agy（Google 搜尋補漏，已逐則打開確認）</span></div>
+<div><b>有抓取但未入選：</b></div><div class="srcs"><span>YouTube AI</span></div>
+<div><b>本期失敗：</b></div><div class="srcs fail"><span>PTT（5 個看板）：✗ 失敗（PTT 回傳 HTTP 5xx）</span><span>Reddit（6 個看板）：✗ 失敗（Reddit 回傳 404）</span><span>Meta Muse（Threads／IG）：✗ 失敗（需要重新登入：muse.ai 只顯示登入頁，問題未送出）</span></div>
+<h3>各來源貢獻與失敗紀錄</h3><div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>採用</th></tr></thead><tbody><tr><td>RSS／網頁／鉅亨／Dcard 等（53 個來源）</td><td>✓ 53 成功（omnicrawl 虛擬環境遺失，已重建後重跑）</td><td>29</td></tr><tr><td>PTT（5 個看板）</td><td>✗ 失敗（PTT 回傳 HTTP 5xx）</td><td>0</td></tr><tr><td>Reddit（6 個看板）</td><td>✗ 失敗（Reddit 回傳 404）</td><td>0</td></tr><tr><td>YouTube AI</td><td>停用</td><td>0</td></tr><tr><td>X（7 個固定查詢）</td><td>✓ 7/7 有結果（官方帳號查詢只回 1 則）</td><td>7</td></tr><tr><td>Meta Muse（Threads／IG）</td><td>✗ 失敗（需要重新登入：muse.ai 只顯示登入頁，問題未送出）</td><td>0</td></tr><tr><td>行情（股市 9/9、幣價 8/8）</td><td>✓</td><td>2 表</td></tr><tr><td>agy（Google 搜尋補漏，已逐則打開確認）</td><td>✓ 3/3 提示詞（ETF 流出、九合一、核電公投、Durov 示警開原文確認後採用）</td><td>4</td></tr></tbody></table></div>
+<p>未收錄（前幾天早報已寫）：AI 證明黎曼猜想、1Password 被駭。</p><p class="gen">由 digest_to_html.py 產生（來源檔：summary.md）。所有內容皆取自當日 digest，未另行增補。</p>
+</div></footer>
+</body>
+</html>
