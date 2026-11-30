@@ -180,7 +180,7 @@ footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-t
 footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
 footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
 .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
 .srcs.fail span{color:var(--up);border-radius:10px}
 footer .tablewrap{margin-top:8px}
 footer table{font-size:13px}
@@ -188,6 +188,20 @@ footer ul{padding-left:18px;margin:4px 0}
 .colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 .colophon a{color:var(--muted)}
 
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
 @media (max-width:880px){.grid{grid-template-columns:1fr}}
 @media (max-width:600px){
   .wrap{padding:0 16px}
@@ -233,6 +247,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <p class="kicker">Daily Briefing</p>
 <h1>每日早報</h1>
 <p class="dateline"><span>2026 年 11 月 17 日（週二）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
+<!--NAVTOP--><nav class="topnav" aria-label="網站"><a href="archive.html">歷期晨報</a></nav><!--/NAVTOP-->
 <div class="pre"><p>今天的焦點仍是輝達：台股昨天（11/16）暴跌 2,635 點、創史上第二大跌點，美股費半也重挫 5.28%；輝達週二（美東）盤後公布財報，約台灣週三清晨。</p><p>台股、美股行情表是 11/16 收盤；加密貨幣 24 小時交易，幣價表是 07:44（台北）抓取的值。Meta Muse 今天沒有回覆，Threads／IG 熱門貼文這期從缺。</p></div>
 <div class="legend"><span class="tag rep">據報導</span><span>灰色標籤 = 新聞提及、未找到原始貼文</span></div>
 </div></div><div class="wrap lift">
@@ -301,6 +316,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <article class="card panel" id="item-5-6" aria-labelledby="item-5-6-t"><div class="hd"><span class="no">06</span><h3 id="item-5-6-t">「Tom Pearl 目擊」系列影片在 TikTok 爆紅</h3></div><div class="meta"><span>11/13 起</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>一名據稱是 Tom Pearl 的男子，從家門窗戶往外偷看、在車裡被質問的影片被瘋狂二創成「目擊回報」。</p><p>短片好剪好接，網友持續上傳「新目擊」。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">KYM</span><span class="tag rep" title="新聞提及、未找到原始貼文">據報導：TikTok</span></div><ul class="links"><li><a href="https://knowyourmeme.com/memes/tom-pearl-sightings" target="_blank" rel="noopener">Know Your Meme</a></li></ul></div></article>
 </div></section>
 </main>
+<div class="wrap"><!--NAV--><nav class="issues" aria-label="其他期"><a class="prev" href="2026-11-16.html" rel="prev"><span class="k">← 上一期</span><span class="d">11/16（週一）</span></a><a class="next" href="2026-11-18.html" rel="next"><span class="k">下一期 →</span><span class="d">11/18（週三）</span></a><a class="latest" href="./">回到最新一期</a><a class="all" href="archive.html">所有歷期晨報</a></nav><!--/NAV--></div>
 <footer class="foot" id="sources"><div class="wrap">
 <h2>資料來源</h2>
 <h3>本期入選來源</h3><div class="srcs"><span>RSS／網頁（iThome、TechNews、鉅亨、經濟日報、BleepingComputer、SecurityWeek、CoinDesk、The Block、Decrypt、動區、鏈新聞、Zombit、KYM 等，共 64 個 job）</span><span>Hacker News</span><span>PTT／Dcard／Reddit</span><span>X（7 個固定查詢）</span><span>行情（TWSE／Yahoo／CoinGecko／alternative.me）</span><span>agy（Google 搜尋補漏，已逐則打開確認）</span></div>

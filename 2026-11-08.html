@@ -180,7 +180,7 @@ footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-t
 footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
 footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
 .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
 .srcs.fail span{color:var(--up);border-radius:10px}
 footer .tablewrap{margin-top:8px}
 footer table{font-size:13px}
@@ -188,6 +188,20 @@ footer ul{padding-left:18px;margin:4px 0}
 .colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 .colophon a{color:var(--muted)}
 
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
 @media (max-width:880px){.grid{grid-template-columns:1fr}}
 @media (max-width:600px){
   .wrap{padding:0 16px}
@@ -233,6 +247,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <p class="kicker">Daily Briefing</p>
 <h1>每日早報</h1>
 <p class="dateline"><span>2026 年 11 月 8 日（週日）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
+<!--NAVTOP--><nav class="topnav" aria-label="網站"><a href="archive.html">歷期晨報</a></nav><!--/NAVTOP-->
 <div class="pre"><p>涵蓋 11/07 07:47 到 11/08 07:47（台北時間）。今天週日，台股、美股都休市。上週五台股再摔、一周跌逾五千點，國安基金週一進場、限空令也將上路；同一天美股晶片反彈，台積電 ADR 大漲。資安有法國銀行遭駭、Linux 核心高分漏洞，以及台灣家扶基金會的捐款人資料事件。加密貨幣這邊，美國財政部要切斷交易所 MEXC，幣安也通知部分歐洲用戶年底關戶。</p></div>
 <div class="legend"><span class="tag rep">據報導</span><span>灰色標籤 = 新聞提及、未找到原始貼文</span></div>
 </div></div><div class="wrap lift">
@@ -294,6 +309,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <article class="card panel" id="item-5-6" aria-labelledby="item-5-6-t"><div class="hd"><span class="no">06</span><h3 id="item-5-6-t">Face Card Never Declines：臉就是通行證</h3></div><div class="meta"><span class="badge">舊梗回流</span><span class="dot" aria-hidden="true">·</span><span>11/07 起在 X 上再一波</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>Face card 原指「臉這個信用卡永遠不會刷不過」，用來誇人長得好看；BLACKPINK 的 Jennie 自拍配上類似稱讚後又帶起一波。</p><p>句子短、好跟風，自拍配一句就能參與。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span><span class="tag rep" title="新聞提及、未找到原始貼文">據報導：IG</span></div><ul class="links"><li><a href="https://x.com/i/trending/2118604094151565523" target="_blank" rel="noopener">X 新聞（11/07 21:33）</a></li></ul></div></article>
 </div></section>
 </main>
+<div class="wrap"><!--NAV--><nav class="issues" aria-label="其他期"><a class="prev" href="2026-11-07.html" rel="prev"><span class="k">← 上一期</span><span class="d">11/7（週六）</span></a><a class="next" href="2026-11-09.html" rel="next"><span class="k">下一期 →</span><span class="d">11/9（週一）</span></a><a class="latest" href="./">回到最新一期</a><a class="all" href="archive.html">所有歷期晨報</a></nav><!--/NAV--></div>
 <footer class="foot" id="sources"><div class="wrap">
 <h2>資料來源</h2>
 <h3>本期入選來源</h3><div class="srcs"><span>RSS／網站／論壇（63 成功／1 失敗 rd_ootl Reddit 403；yt_ai 停用）</span><span>X（7 個固定查詢）</span><span>Meta Muse（Threads／Instagram）</span><span>agy（Google 搜尋補漏，已逐則打開確認）</span><span>market.py 行情／幣價</span></div>

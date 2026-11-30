@@ -180,7 +180,7 @@ footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-t
 footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
 footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
 .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
 .srcs.fail span{color:var(--up);border-radius:10px}
 footer .tablewrap{margin-top:8px}
 footer table{font-size:13px}
@@ -188,6 +188,20 @@ footer ul{padding-left:18px;margin:4px 0}
 .colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
 .colophon a{color:var(--muted)}
 
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
 @media (max-width:880px){.grid{grid-template-columns:1fr}}
 @media (max-width:600px){
   .wrap{padding:0 16px}
@@ -233,6 +247,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <p class="kicker">Daily Briefing</p>
 <h1>每日早報</h1>
 <p class="dateline"><span>2026 年 11 月 9 日（週一）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
+<!--NAVTOP--><nav class="topnav" aria-label="網站"><a href="archive.html">歷期晨報</a></nav><!--/NAVTOP-->
 <div class="pre"><p>涵蓋台北時間 11/08 07:45 到 11/09 07:45。今天是週一早上，台股、美股的行情表是上週五（11/06）收盤；幣價是今早 07:45 抓的即時值。</p></div>
 </div></div><div class="wrap lift">
 <section class="brief panel" aria-labelledby="hl-h"><h2 id="hl-h">今日重點</h2><ol class="hl"><li class="th-ai"><a href="#item-1-1"><span class="s"><span class="pill">AI</span></span><span class="t">輝達董事會調查黃仁勳：他坦承婚外情，對象疑涉中國間諜</span></a></li><li class="th-sec"><a href="#item-2-1"><span class="s"><span class="pill">資安</span></span><span class="t">Claude Code 的「別再問我」會把密碼存進設定檔，上千份被推上 GitHub</span></a></li><li class="th-mkt"><a href="#item-3-1"><span class="s"><span class="pill">股市</span></span><span class="t">國安基金今天進場護盤，金管會限空令也從今天上路</span></a></li><li class="th-chain"><a href="#item-4-1"><span class="s"><span class="pill">區塊鏈與加密貨幣</span></span><span class="t">幣安駭案後續：開放 HYPE、APT 提款，財務長也換人</span></a></li><li class="th-meme"><a href="#item-5-1"><span class="s"><span class="pill">流行與迷因</span></span><span class="t">「安全帶狗狗」：繫好安全帶的小傑克羅素，成了 X 上擴散最快的梗</span></a></li></ol></section>
@@ -297,6 +312,7 @@ footer ul{padding-left:18px;margin:4px 0}
 <article class="card panel" id="item-5-7" aria-labelledby="item-5-7-t"><div class="hd"><span class="no">07</span><h3 id="item-5-7-t">Temu POV 梗：貨船在暴風雨裡拚命，只為送你 2 美元手機殼</h3></div><div class="meta"><span>11/08</span><span class="dot" aria-hidden="true">·</span><span>IG 約 790 讚</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>把便宜網購的物流誇張成史詩級冒險。</p><p>大家都有「便宜到不好意思」的網購經驗。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">IG</span></div><ul class="links"><li><a href="https://www.instagram.com/reel/Dfdsw22iYrE/" target="_blank" rel="noopener">Instagram @frazierkay</a></li></ul></div></article>
 </div></section>
 </main>
+<div class="wrap"><!--NAV--><nav class="issues" aria-label="其他期"><a class="prev" href="2026-11-08.html" rel="prev"><span class="k">← 上一期</span><span class="d">11/8（週日）</span></a><a class="next" href="2026-11-10.html" rel="next"><span class="k">下一期 →</span><span class="d">11/10（週二）</span></a><a class="latest" href="./">回到最新一期</a><a class="all" href="archive.html">所有歷期晨報</a></nav><!--/NAV--></div>
 <footer class="foot" id="sources"><div class="wrap">
 <h2>資料來源</h2>
 <h3>本期入選來源</h3><div class="srcs"><span>RSS／網站／社群爬蟲（64 個 job）</span><span>行情（TWSE／Yahoo）</span><span>幣價（CoinGecko／alternative.me）</span><span>X（7 個固定查詢）</span><span>Meta Muse（Threads／IG）</span><span>agy（Google 搜尋補漏，已逐則打開確認）</span></div>
