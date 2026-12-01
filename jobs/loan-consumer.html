@@ -169,31 +169,36 @@ table.srct{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px}
 @media (max-width:600px){.tb thead{display:none}.tb tr{display:block;border-top:1px solid var(--line2);padding:6px 0}.tb tr:first-child{border-top:0}
 .tb td{display:block;border:0;padding:6px 14px}.tb td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;color:var(--sa-text);letter-spacing:.05em}}
 
-details.more,details.srcfold{position:relative}
-details.more{border-top:1px dashed var(--line2);padding-top:0;margin:4px -16px 0;width:calc(100% + 32px)}
-@media (max-width:600px){details.more{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px)}}
+details.more,details.srcfold{position:relative;margin:8px 0 4px;width:100%;padding:0;border:0;background:transparent;overflow:visible}
+details.more{border-top:0}
 details.more>summary,details.srcfold>summary,button.fold-close{
   display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;
-  gap:8px;min-height:44px;padding:10px 16px;margin:0;cursor:pointer;
-  list-style:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--sa-text);
-  background:var(--fill);border:0;text-align:left;
+  gap:10px;min-height:44px;padding:10px 14px;margin:0;cursor:pointer;
+  list-style:none;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--sa-text);
+  background:var(--sa-soft);border:0;border-radius:12px;text-align:left;
+  transition:background .18s ease,box-shadow .18s ease,color .18s ease,opacity .18s ease;
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-details.more>summary:hover,details.srcfold>summary:hover,button.fold-close:hover{background:var(--fill)}
+details.more>summary:hover,details.srcfold>summary:hover{
+  box-shadow:inset 0 0 0 1.5px var(--sa)}
+details.more>summary:active,details.srcfold>summary:active,button.fold-close:active{opacity:.88}
 details.more>summary::-webkit-details-marker,details.srcfold>summary::-webkit-details-marker{display:none}
-details.more>summary::marker,details.srcfold>summary::marker{content:""}
-details.more>summary::after,details.srcfold>summary::after,button.fold-close::after{
-  content:"＋";flex:none;font-size:16px;font-weight:800;line-height:1}
-details.more[open]>summary::after,details.srcfold[open]>summary::after,button.fold-close::after{content:"－"}
+details.more>summary::marker,details.srcfold>summary::marker{content:"";display:none}
+details.more>summary::after,details.srcfold>summary::after,button.fold-close::after{content:none;display:none}
 details.more>summary .when-open,details.srcfold>summary .when-open{display:none}
 details.more[open]>summary .when-closed,details.srcfold[open]>summary .when-closed{display:none}
 details.more[open]>summary .when-open,details.srcfold[open]>summary .when-open{display:inline}
-.more-body{display:grid;gap:14px;padding:8px 16px 4px}
-button.fold-close{border-top:1px dashed var(--line2);color:var(--sa-text);margin:4px 0 0}
-details.srcfold{border:1px solid var(--line2);border-radius:12px;padding:0 0 8px;background:var(--panel);margin:8px 0 16px;overflow:hidden}
-details.srcfold>summary{font-size:14.5px;color:var(--text);background:var(--fill);border-radius:12px}
-details.srcfold[open]>summary{border-radius:12px 12px 0 0;border-bottom:1px solid var(--line2)}
-details.srcfold .tbwrap,details.srcfold>p{padding:8px 14px 0}
-details.srcfold>button.fold-close{padding-left:14px;padding-right:14px}
+.chev{flex:none;width:16px;height:16px;display:block;transition:transform .2s ease}
+details.more[open]>summary .chev,details.srcfold[open]>summary .chev,button.fold-close .chev{transform:rotate(180deg)}
+.more-body{display:grid;gap:14px;padding:12px 2px 8px}
+.more-body .when{font-size:12px;color:var(--faint)}
+details.more>summary:focus,details.srcfold>summary:focus,button.fold-close:focus{outline:none}
+details.more>summary:focus-visible,details.srcfold>summary:focus-visible,button.fold-close:focus-visible{box-shadow:inset 0 0 0 1.5px var(--sa)}
+button.fold-close{background:color-mix(in srgb,var(--sa-soft) 50%,transparent);color:var(--muted);box-shadow:none;font-weight:500;margin:8px 0 0}
+button.fold-close:hover{background:var(--sa-soft);color:var(--sa-text);box-shadow:none}
+details.srcfold{margin:12px 0 16px}
+details.srcfold>summary{font-size:14px}
+details.srcfold .tbwrap,details.srcfold>p{padding:10px 2px 0}
+details.srcfold>button.fold-close{margin-top:10px}
 </style></head>
 <body class="th-loan"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
@@ -254,10 +259,10 @@ details.srcfold>button.fold-close{padding-left:14px;padding-right:14px}
 </main>
 <footer class="foot" id="sources"><div class="wrap">
 <h2>資料來源</h2>
-<details class="srcfold"><summary><span class="when-closed">收錄規則與來源表</span><span class="when-open">收起來源表</span></summary>
+<details class="srcfold"><summary><span class="when-closed">收錄規則與來源表</span><span class="when-open">收起來源表</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></summary>
 <p>收錄範圍：台北時間 2026-11-14 至 2026-12-01，以近 7 天為主（較早的項目已在日期註明；法規與官方常見問答為現行規定）。新聞皆開啟原文核對標題與日期；X 貼文以 ID 回查；Threads／Instagram 由 Meta Muse 收集並逐一開啟連結確認可連上。本頁共 12 則。</p>
 <div class="tbwrap"><table class="srct"><thead><tr><th>來源</th><th>收集</th><th>本頁採用</th><th>狀態</th></tr></thead><tbody><tr><td>新聞（Google 新聞 RSS 關鍵字搜尋＋原文核對）</td><td>約 40 組關鍵字</td><td>12</td><td class="ok">成功</td></tr><tr><td>X（關鍵字搜尋：信貸、整合、卡循、房貸利率等）</td><td>5 組搜尋，逐則以 ID 回查</td><td>1</td><td class="ok">成功</td></tr><tr><td>Threads／Instagram（Meta Muse）</td><td>15 則（Threads 8、IG 7）</td><td>3</td><td class="ok">成功；多則為業務廣告，數字為貼文說法</td></tr><tr><td>Gemini（Google 搜尋補漏）</td><td>18 則線索，逐一開啟原文</td><td>2</td><td class="ok">成功；卡片顯示原始來源</td></tr><tr><td>官方與銀行官網（金管會法規、銀行公會、教育部、銀行／車商活動頁）</td><td>—</td><td>8</td><td class="ok">成功</td></tr></tbody></table></div>
-<button type="button" class="fold-close">收起</button>
+<button type="button" class="fold-close">收起<svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
 </details>
 <h3>無法取得或已剔除</h3><ul><li>自由時報／自由財經：對本機回傳 403，未採用</li><li>PChome 新聞（房貸利息扣除、10 月新承做房貸、貸款整合等報導）：對本機回傳 403，無法核對原文，未採用</li><li>三立新聞兩則青安 3.0 圖解：搜尋結果顯示 11/28，原文其實是 2026/7/16，已剔除</li><li>好房網：網站擋自動化檢查，未採用</li><li>全國法規資料庫（銀行法條文）：連線被中斷；改用金管會銀行局法規查詢核對第 47-1 條</li><li>X 上一則「10 月五大銀行新承做房貸」數據貼文：找不到可開啟的新聞原文核對，未採用</li></ul>
 <p class="disclaimer">本日報為測試版，整理自公開新聞、社群貼文與主管機關資料並附原始連結，僅供參考，不構成投資、法律或財務建議；社群貼文中的利率、金額為貼文作者說法，未經另外查證。實際貸款條件以各金融機構核定為準。</p>
