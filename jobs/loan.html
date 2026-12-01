@@ -1,205 +1,29 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark"><title>信貸業務日報（測試版）— 2026-12-01</title>
-<meta name="description" content="給信貸業務的每日重點：央行利率與銀行放款動態、聯徵與信用、金管會監理與資安，以及詐騙與個資風險。"><style>
-:root{--bg:#f4f5fb;--panel:#fff;--text:#1d1d1f;--text2:#3f3f46;--muted:#62626b;--faint:#6c6c76;
---line:rgba(30,27,75,.10);--line2:rgba(30,27,75,.06);--fill:rgba(79,70,229,.06);
---accent:#15803d;--nav:rgba(250,250,255,.82);--shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
---act-bg:#fff6e6;--act-line:#f59e0b;--act-label:#9a4b00;--band:linear-gradient(120deg,#065f46 0%,#15803d 36%,#65a30d 66%,#ca8a04 100%);--sa:#4f46e5;--sa-text:#4f46e5;--sa-soft:rgba(79,70,229,.09)}
-@media (prefers-color-scheme: dark){:root{--bg:#0c0c14;--panel:#17172a;--text:#f4f4f8;--text2:#d4d4de;--muted:#a8a8b8;--faint:#8e8ea0;
---line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);--fill:rgba(165,161,255,.10);--accent:#86efac;--nav:rgba(18,18,32,.82);
---shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--act-bg:rgba(251,191,36,.12);--act-line:#fbbf24;--act-label:#fcd34d;--band:linear-gradient(120deg,#064e3b 0%,#14532d 40%,#3f6212 70%,#713f12 100%)}}
-.th-a{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
-.th-b{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
-.th-c{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
-.th-d{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
-.th-fz{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
-.th-ins{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
-.th-pet{--sa:#ea580c;--sa-text:#c2410c;--sa-soft:rgba(234,88,12,.10)}
-.th-loan{--sa:#16a34a;--sa-text:#15803d;--sa-soft:rgba(22,163,74,.10)}
-@media (prefers-color-scheme: dark){
-.th-a{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}
-.th-b{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}
-.th-c{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}
-.th-d{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
-.th-fz{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}
-.th-ins{--sa:#93b4ff;--sa-text:#b6ccff;--sa-soft:rgba(147,180,255,.15)}
-.th-pet{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
-.th-loan{--sa:#4ade80;--sa-text:#86efac;--sa-soft:rgba(74,222,128,.14)}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}.skip:focus{left:12px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-.band{background:var(--band);color:#fff;padding:44px 0 92px;position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
-.band .wrap{position:relative;z-index:1}
-.topline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:0}
-.beta{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);padding:2px 10px;border-radius:999px}
-.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
-.dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
-.dateline a,.mast .lead a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
-.mast .lead{margin:10px 0 0;font-size:14.5px;color:rgba(255,255,255,.9);max-width:46em}
-.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px}
-.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
-.topnav a[aria-current="page"]{background:#fff;color:#1d1d1f;border-color:#fff}
-.lift{margin-top:-64px;position:relative;z-index:2}
-.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
-.brief{margin:0 0 14px;padding:8px 22px 6px}
-.brief h2,.talk h2{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
-ol.hl{list-style:none;margin:0;padding:0;counter-reset:n}
-ol.hl li{border-top:1px solid var(--line2)}ol.hl li:first-child{border-top:none}
-ol.hl a{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:13px 0;color:var(--text)}
-ol.hl a:hover{text-decoration:none}ol.hl a:hover .t{color:var(--accent)}
-ol.hl .n{counter-increment:n;width:28px;height:28px;border-radius:9px;background:var(--sa-soft);color:var(--sa-text);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
-ol.hl .n::before{content:counter(n)}
-ol.hl .t{font-size:16.5px;font-weight:650;line-height:1.5;display:block}
-ol.hl .d{font-size:14.5px;color:var(--text2);line-height:1.6;display:block;margin-top:2px}
-.talk{margin:0 0 8px;padding:6px 22px 14px;border-left:4px solid var(--act-line)}
-.talk h2{color:var(--act-label)}
-.talk p.note{margin:0 0 8px;font-size:13px;color:var(--faint)}
-.talk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.talk li{background:var(--act-bg);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.65}
-.talk li b{display:block;margin-bottom:4px;color:var(--text)}
-.talk li .src{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
-nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
-nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.toc ol::-webkit-scrollbar{display:none}
-nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
-nav.toc a:hover{color:var(--text);text-decoration:none}
-nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px}
-nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px}
-section.sec{padding:44px 0 8px}
-.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
-.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
-@media (prefers-color-scheme: dark){.sec-head .idx{color:#0c0c14;background:var(--sa)}}
-.sec-head h2{margin:0;font-size:26px;line-height:1.2;font-weight:700}
-.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint);white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
-.card .hd{display:flex;gap:12px;align-items:baseline}
-.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);min-width:1.4em}
-.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;overflow-wrap:anywhere}
-.card .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted);margin-top:-6px}
-.badge{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
-dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
-dl.f .imp dt{color:var(--muted);background:var(--fill)}
-dl.f dd{margin:0;font-size:15.5px;line-height:1.78;overflow-wrap:anywhere}
-dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
-dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
-.src{border-top:1px solid var(--line2);padding-top:12px;margin-top:auto}
-ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:2px 14px}
-ul.links li{display:flex;flex-wrap:wrap;gap:0 6px}ul.links a{color:var(--sa-text);overflow-wrap:anywhere}
-ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
-ul.links .h{color:var(--faint)}
-footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:32px 0 56px;color:var(--muted);font-size:13.5px}
-footer h2{font-size:20px;color:var(--text);margin:0 0 12px;font-weight:700}
-footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:18px 0 8px}
-footer ul{padding-left:18px;margin:4px 0}
-.srcs{display:flex;flex-wrap:wrap;gap:6px}.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
-.disclaimer{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--fill);color:var(--text2);font-size:13px}
-.colophon{margin-top:24px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
-.colophon a{color:var(--muted)}
-nav.issues{margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-nav.issues a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:inset 0 3px 0 var(--sa),var(--shadow);color:var(--text)}
-nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--sa),var(--shadow)}
-nav.issues .k{font-size:12.5px;font-weight:600;color:var(--sa-text)}nav.issues .d{font-size:16px;font-weight:600}
-/* landing */
-.cards3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pcard{display:flex;flex-direction:column;overflow:hidden;color:var(--text)}
-.pcard:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--sa),var(--shadow)}
-.pcard .pb{background:var(--pband);color:#fff;padding:18px 20px 16px}
-.pcard .pb .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
-.pcard .pb h2{margin:4px 0 0;font-size:24px;line-height:1.25}
-.pcard .pb p{margin:6px 0 0;font-size:13.5px;opacity:.92}
-.pcard .body{padding:14px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pcard .body h3{margin:0;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600}
-.pcard ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6}
-.pcard ol li{margin:4px 0}
-.pcard .secs{display:flex;flex-wrap:wrap;gap:6px}
-.pcard .secs span{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text)}
-.pcard .go{margin-top:auto;font-weight:600;color:var(--sa-text);font-size:14.5px}
-.intro3{margin:0 0 16px;padding:18px 22px}
-.intro3 p{margin:4px 0;font-size:15.5px;color:var(--text2)}
-.intro3 ul{margin:8px 0 2px;padding-left:20px;font-size:14.5px;color:var(--text2)}
-@media (max-width:880px){.grid,.cards3{grid-template-columns:1fr}.talk ul{grid-template-columns:1fr}}
-@media (max-width:600px){.wrap{padding:0 16px}.mast h1{font-size:34px}.band{padding:34px 0 84px}.lift{margin-top:-60px}
-.brief,.talk{padding-left:18px;padding-right:18px}nav.toc{margin-top:16px}nav.toc a{padding:12px 9px 10px}
-section.sec{padding-top:34px}.sec-head h2{font-size:22px}.sec-head .cnt{display:none}article.card{padding:18px 18px 14px;border-radius:16px}
-.card h3{font-size:17px}nav.issues{grid-template-columns:1fr}}
-@media print{nav.toc{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}}
-</style></head>
-<body class="th-loan"><a class="skip" href="#main">跳到內容</a>
-<header class="mast"><div class="band"><div class="wrap">
-<div class="topline"><p class="kicker">Consumer Lending Daily</p><span class="beta">測試版</span></div>
-<h1>信貸業務日報</h1>
-<p class="dateline"><span>2026 年 12 月 1 日（週二）</span><span>台北時間（UTC+8）</span><span>給：銀行與融資公司放款業務、貸款顧問</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
-<p class="lead">給信貸業務的每日重點：央行利率與銀行放款動態、聯徵與信用、金管會監理與資安，以及詐騙與個資風險。</p>
-<nav class="topnav" aria-label="切換職業"><a href="../">← 首頁</a><a href="../latest.html">每日早報</a><a href="index.html">全部職業</a><a href="fangzhong.html">房仲日報</a><a href="insurance.html">保險業務日報</a><a href="pet.html">寵物業者日報</a><a href="loan.html" aria-current="page">信貸業務日報</a></nav>
-</div></div>
-<div class="wrap lift">
-<section class="brief panel th-loan" aria-labelledby="three-h"><h2 id="three-h">今日三件事</h2><ol class="hl"><li><a href="#s1-2"><span class="n"></span><span><span class="t">銀行開始收緊理財型貸款</span><span class="d">部分大型民營銀行提高理財型房貸、個人理財週轉金審核標準，既有循環額度到期不續約。</span></span></a></li><li><a href="#s1-1"><span class="n"></span><span><span class="t">12 月升息半碼看法分歧</span><span class="d">公股銀高層預期央行「預防性升息」半碼，合庫金估機率約 7 成；一銀則認為年底應會維持不變。</span></span></a></li><li><a href="#s2-1"><span class="n"></span><span><span class="t">跨業聯徵已上線</span><span class="d">銀行審貸可查到客戶在券商的融資與借貸明細，新申辦案件才適用。</span></span></a></li></ol></section>
-<section class="talk panel" aria-labelledby="talk-h"><h2 id="talk-h">跟客戶聊什麼</h2><p class="note">以下話題皆整理自本期引用的報導，可直接用在 LINE 或面談開場。</p><ul><li><b>「現在借會不會比較貴？」</b>放款利率已在小幅上升（中信銀第 3 季台幣放款利率 +0.03 個百分點），12 月央行是否升息半碼看法分歧，可先試算兩種情境。<span class="src">依據：聯合新聞網、工商時報</span></li><li><b>「理財型額度會不會被收？」</b>部分大型民營銀行已對理財型房貸循環額度到期不續約，到期日前最好先準備替代方案。<span class="src">依據：聯合新聞網</span></li><li><b>「你們會跟我要驗證碼嗎？」</b>正規業務不會索取網銀密碼或簡訊驗證碼；近期假貸款網站與個資外洩事件頻傳，有疑慮可直接打銀行客服查證。<span class="src">依據：樂屋網、鏡週刊</span></li></ul></section>
-</div></header>
-<nav class="toc" aria-label="版塊"><ol><li class="th-a"><a href="#s1">央行利率與銀行放款<span class="n">3</span></a></li><li class="th-b"><a href="#s2">聯徵與信用<span class="n">2</span></a></li><li class="th-c"><a href="#s3">金管會與金融資安<span class="n">2</span></a></li><li class="th-d"><a href="#s4">詐騙與個資風險<span class="n">2</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav>
-<main id="main"><section class="sec th-a" id="s1" aria-labelledby="s1-h"><div class="wrap">
-<div class="sec-head"><span class="idx">1</span><h2 id="s1-h">央行利率與銀行放款</h2><span class="cnt">3 則</span></div>
-<div class="grid"><article class="card panel" id="s1-1">
-<div class="hd"><span class="no">01</span><h3>央行 12 月會不會升息半碼？公股銀預期「預防性升息」，也有銀行看不升</h3></div>
-<div class="meta"><span class="badge">12/01</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>公股銀行高層分析，經濟成長強勁、今年第四季與明年第一季 CPI（消費者物價指數）年增率預估約 2.45%、2.46%，預期央行年底會「預防性升息」半碼（0.125 個百分點），明年第一季暫時不動的機率較高。合庫金首席經濟學家 11/30 估升息機率約 7 成；中信金則認為長期升息趨勢不變，12 月不升、明年上半年仍可能升。但第一銀行副總經理廖文偉認為，年底利率基本上應會維持不變，除非台美利差擴大、出現輸入性通膨壓力。</dd></div><div class="imp"><dt>對你的影響</dt><dd>升息會直接墊高信貸、房貸的指數型利率，客戶的月付金和可借額度都會受影響。</dd></div><div class="act"><dt>建議行動</dt><dd>替有意申貸的客戶試算「升息半碼前後」的月付金；12 月中央行會議前，可以提醒猶豫中的客戶先比較方案。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">工商時報</span><a href="https://www.ctee.com.tw/news/20261201700099-439901" target="_blank" rel="noopener">ctee.com.tw</a></li><li><span class="h">經濟日報（合庫金）</span><a href="https://money.udn.com/money/amp/story/5613/9911352" target="_blank" rel="noopener">money.udn.com</a></li><li><span class="h">鉅亨網（中信金）</span><a href="https://news.cnyes.com/news/id/6675506" target="_blank" rel="noopener">news.cnyes.com</a></li></ul></div></article><article class="card panel" id="s1-2">
-<div class="hd"><span class="no">02</span><h3>銀行收緊理財型貸款：循環額度到期不續約</h3></div>
-<div class="meta"><span class="badge">11/30</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>銀行主管透露，為維持 LCR（流動性覆蓋比率，衡量銀行能否撐過 30 天資金流出的指標，法定最低 100%），近一個月部分大型民營銀行已提高理財型房貸、個人理財週轉金的審核標準，或對既有循環額度採到期不續約，分行也開始通知客戶。金管會要求銀行不得以 LCR 為由排擠中小企業與首購自住房貸，因此投資理財性質的貸款成為優先緊縮對象。截至 9 月底國銀平均 LCR 約 120%。</dd></div><div class="imp"><dt>對你的影響</dt><dd>用途寫「投資理財」或額度用於股市的案件，核貸與續約難度明顯提高；既有客戶可能突然被通知不續約。</dd></div><div class="act"><dt>建議行動</dt><dd>盤點手上理財型額度即將到期的客戶，提早告知可能不續約並準備替代方案；新案件據實說明資金用途。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">聯合新聞網</span><a href="https://udn.com/news/story/7251/9909611" target="_blank" rel="noopener">udn.com</a></li></ul></div></article><article class="card panel" id="s1-3">
-<div class="hd"><span class="no">03</span><h3>放款利率走揚：中信銀第 3 季新台幣放款利率升 3 個基本點</h3></div>
-<div class="meta"><span class="badge">11/30</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>中信銀在法說會表示，銀行業積極提高存款利率搶資金，資金成本上升後反映在放款利率，第 3 季新台幣放款利率較第 2 季增加 3 個基本點（0.03 個百分點）、外幣增加 8 個基本點；今年放款仍維持兩位數成長。工商時報引銀行主管指出，即使央行不升息，銀行也可能依資金供需與客戶條件調整存放款定價，存放利差預期進一步擴大。</dd></div><div class="imp"><dt>對你的影響</dt><dd>信貸報價正在慢慢往上，同一位客戶隔幾週重送，條件可能就不一樣。</dd></div><div class="act"><dt>建議行動</dt><dd>報價時註明有效期限；請客戶留意銀行可能依資金成本調整利率。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">聯合新聞網</span><a href="https://udn.com/news/amp/story/7239/9911202" target="_blank" rel="noopener">udn.com</a></li><li><span class="h">工商時報</span><a href="https://www.ctee.com.tw/news/20261130700053-439901" target="_blank" rel="noopener">ctee.com.tw</a></li></ul></div></article></div></div></section><section class="sec th-b" id="s2" aria-labelledby="s2-h"><div class="wrap">
-<div class="sec-head"><span class="idx">2</span><h2 id="s2-h">聯徵與信用</h2><span class="cnt">2 則</span></div>
-<div class="grid"><article class="card panel" id="s2-1">
-<div class="hd"><span class="no">01</span><h3>跨業聯徵已上線：銀行審貸可查客戶在券商的融資與借貸</h3></div>
-<div class="meta"><span class="badge">10/31 上線｜11/30 解析</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>金管會推動的「金融機構與證券業跨業信用資料查詢機制」於 2026 年 10 月 31 日上線（券商端 11/2 啟動）。經客戶同意後，銀行可查到客戶在券商的融資融券與「不限用途款項借貸」明細，券商也能看到客戶在銀行的往來家數、授信總額與借款餘額；過去只看得到逾期等負面紀錄。新制不溯及既往，只適用上線後的新申辦案件。</dd></div><div class="imp"><dt>對你的影響</dt><dd>客戶在券商的槓桿不再是看不見的資訊，信貸審核時的總負債評估會更完整，也更嚴格。</dd></div><div class="act"><dt>建議行動</dt><dd>申貸前先請客戶完整揭露在券商的融資、質押與借貸，避免審核時才被查到而影響核貸。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">StockFeel 股感</span><a href="https://www.stockfeel.com.tw/%E8%B7%A8%E6%A5%AD%E8%81%AF%E5%BE%B5-%E5%9B%9B%E8%B2%B8%E5%90%8C%E5%A0%82-%E6%8A%95%E8%B3%87/" target="_blank" rel="noopener">stockfeel.com.tw</a></li></ul></div></article><article class="card panel" id="s2-2">
-<div class="hd"><span class="no">02</span><h3>「四貸同堂」回顧：週轉金貸款前三季增加近 4 兆元</h3></div>
-<div class="meta"><span class="badge">12/01</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>工商時報年度回顧指出，2026 年在 AI 與台股熱潮下，不少投資人以房貸、信貸、車貸與股票質押層層加槓桿進場，形成「四貸同堂」。金管會統計，最可能流入股市的週轉金貸款前三季增加近 4 兆元（含企業與個人），整體授信風險仍屬可控；8 月起市場傳出部分銀行資金偏緊，金管會強調是個別銀行資產配置問題，國銀 9 月底 LCR 為 120.61%。</dd></div><div class="imp"><dt>對你的影響</dt><dd>主管機關與銀行都在盯「借錢買股」，信貸資金用途會被問得更細。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">工商時報</span><a href="https://www.ctee.com.tw/news/20261201700048-430301" target="_blank" rel="noopener">ctee.com.tw</a></li></ul></div></article></div></div></section><section class="sec th-c" id="s3" aria-labelledby="s3-h"><div class="wrap">
-<div class="sec-head"><span class="idx">3</span><h2 id="s3-h">金管會與金融資安</h2><span class="cnt">2 則</span></div>
-<div class="grid"><article class="card panel" id="s3-1">
-<div class="hd"><span class="no">01</span><h3>簡訊 OTP 可能退場：金管會盼 2027 年第一季推新認證</h3></div>
-<div class="meta"><span class="badge">11/30</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>近期有人以手機木馬程式攔截 OTP（一次性簡訊驗證碼）盜刷、盜轉。金管會 11/30 表示已要求銀行公會全面檢討，朝停用 OTP、改採更高階數位身分認證（例如生物辨識）推動，計畫在 2027 年第一季推出新的認證方式逐步取代。業者擔心不熟悉指紋、臉部辨識的客戶線上操作會更困難。</dd></div><div class="imp"><dt>對你的影響</dt><dd>線上申貸、撥貸、對保的驗證流程明年可能改變，年長客戶或不熟手機操作的客戶需要更多協助。</dd></div><div class="act"><dt>建議行動</dt><dd>提醒客戶不要安裝來路不明的 App、不把驗證碼交給任何人，包括自稱銀行或代辦的人員。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">公視新聞</span><a href="https://news.pts.org.tw/article/838017" target="_blank" rel="noopener">news.pts.org.tw</a></li></ul></div></article><article class="card panel" id="s3-2">
-<div class="hd"><span class="no">02</span><h3>永豐銀遭駭盜轉案：金管會稱事實明確就會裁罰</h3></div>
-<div class="meta"><span class="badge">11/30</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>永豐銀 11 月 3 日發生異常轉帳 4,176 萬元、影響 418 人，原因是外部駭客利用新網銀系統供應商的安全設定。金管會主委彭金隆表示事實明確就會裁罰；銀行局長童政彰說已收到陳述意見書，年底前裁罰不太可能，並指出銀行須做好供應商盡職調查。</dd></div><div class="imp"><dt>對你的影響</dt><dd>客戶對網銀與數位貸款的信任受影響；銀行端也會更嚴格要求外部供應商與合作通路的資安。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">壹蘋新聞網</span><a href="https://news.nextapple.com/finance/20261130/403D7ACDA79CFAEE3E4F08B76A73F3AB" target="_blank" rel="noopener">news.nextapple.com</a></li></ul></div></article></div></div></section><section class="sec th-d" id="s4" aria-labelledby="s4-h"><div class="wrap">
-<div class="sec-head"><span class="idx">4</span><h2 id="s4-h">詐騙與個資風險</h2><span class="cnt">2 則</span></div>
-<div class="grid"><article class="card panel" id="s4-1">
-<div class="hd"><span class="no">01</span><h3>一週新增 578 個可疑網站，「假貸款掃碼」是常見手法</h3></div>
-<div class="meta"><span class="badge">11/28</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>數位發展部數位產業署公布，11 月 14 日至 20 日一頁式網頁聯防通報平台新增 578 個可疑網站，主要手法包括假冒投資專家拉 LINE 群組，以及假借協助貸款、誘導民眾掃描 QR Code 填寫個資。專家提醒，網站要求身分證資料、銀行帳號、網銀密碼或一次性驗證碼時應立即停止。</dd></div><div class="imp"><dt>對你的影響</dt><dd>假貸款網站會讓真正的貸款顧問更難取得客戶信任，客戶也可能把正規業務誤認為詐騙。</dd></div><div class="act"><dt>建議行動</dt><dd>主動提供可查證的身分（公司官網、市話、分行地址），並明說不會要求網銀密碼或驗證碼。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">樂屋網（M 傳媒）</span><a href="https://extra.rakuya.com.tw/house_news/96058.html" target="_blank" rel="noopener">extra.rakuya.com.tw</a></li></ul></div></article><article class="card panel" id="s4-2">
-<div class="hd"><span class="no">02</span><h3>貸款比較平台袋鼠金融遭駭，約 1 成會員資料外洩</h3></div>
-<div class="meta"><span class="badge">11/29</span></div>
-<dl class="f"><div><dt>摘要</dt><dd>Whoscall 開發商走著瞧（Gogolook）11/26 發布重大訊息，旗下提供信用卡、貸款申辦比較的「袋鼠金融」遭駭客以 AI 自動化手法入侵「禮物兌換」功能，部分使用者個資外洩，初估約占全體會員 10%。公司已暫停全站服務、通知受影響者並加強反詐宣導。</dd></div><div class="imp"><dt>對你的影響</dt><dd>外洩個資可能被拿來冒充貸款業者聯繫客戶，二次詐騙風險升高。</dd></div><div class="act"><dt>建議行動</dt><dd>若客戶曾使用該平台，提醒近期接到「貸款核准、需先付費」之類來電要特別小心。</dd></div></dl>
-<div class="src"><ul class="links"><li><span class="h">鏡週刊</span><a href="https://www.mirrormedia.mg/story/20261129-178fin-225926" target="_blank" rel="noopener">mirrormedia.mg</a></li></ul></div></article></div></div></section>
-<div class="wrap"><nav class="issues" aria-label="其他職業"><a class="th-fz" href="fangzhong.html"><span class="k">其他職業</span><span class="d">房仲日報</span></a><a class="th-ins" href="insurance.html"><span class="k">其他職業</span><span class="d">保險業務日報</span></a><a class="th-pet" href="pet.html"><span class="k">其他職業</span><span class="d">寵物業者日報</span></a><a class="th-loan" href="index.html"><span class="k">回到</span><span class="d">產品首頁</span></a></nav></div>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=loan-sales.html">
+<link rel="canonical" href="loan-sales.html">
+<title>信貸日報已更新 — 業務版與個人版</title>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#f6f7f4;color:#1a1c16;line-height:1.7;padding:48px 20px}
+  main{max-width:36rem;margin:0 auto;background:#fff;border:1px solid #e3e6de;border-radius:16px;padding:28px 24px;box-shadow:0 8px 24px rgba(20,24,16,.06)}
+  h1{font-size:22px;margin:0 0 10px}
+  p{margin:0 0 12px;color:#3f4638}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  a{display:inline-block;background:#15803d;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px}
+  a.alt{background:#fff;color:#15803d;box-shadow:inset 0 0 0 1.5px #15803d}
+</style>
+</head>
+<body>
+<main>
+<h1>信貸日報已分成兩個版本</h1>
+<p>原本的「信貸業務日報」已改為業務版；另外也有給一般民眾的個人版。正在帶你到業務版，也可自行選擇：</p>
+<p class="links">
+  <a href="loan-sales.html">閱讀業務版 →</a>
+  <a class="alt" href="loan-consumer.html">閱讀個人版 →</a>
+</p>
 </main>
-<footer class="foot" id="sources"><div class="wrap">
-<h2>資料來源</h2>
-<p>本期共 9 則，收錄 2026-11-28 至 2026-12-01（跨業聯徵為 10/31 上線、11/30 解析）（台北時間）的報導，以近 72 小時為主，較早的項目已在日期標籤註明。每則皆開啟原文核對標題與日期。</p>
-<h3>本期使用的來源</h3><div class="srcs"><span>Google 新聞 RSS（關鍵字：信貸、聯徵、跨業聯徵、央行升息、金管會銀行局、貸款詐騙、理財型貸款等；部分放寬到 7 天）</span><span>工商時報</span><span>經濟日報／聯合新聞網</span><span>鉅亨網</span><span>StockFeel 股感</span><span>公視新聞</span><span>壹蘋新聞網</span><span>樂屋網</span><span>鏡週刊</span></div>
-<h3>無法取得或已剔除</h3><ul><li>三立新聞兩則（「四貸同堂驚動金管會」、「雙貸族 42.3 萬人」）：搜尋結果顯示近期，原文其實是 9 月與 8 月，已剔除</li><li>Business Insider Taiwan：網站擋自動化檢查（403），OTP 新聞改用公視</li><li>自由財經：對本機回傳 403，未採用</li></ul>
-<h3>暫不收錄</h3><ul><li>代辦業者糾紛、消債協商：近 7 天未見台灣相關新聞，本期從缺</li><li>銀行信貸撥貸抽獎等促銷新聞：屬廣告性質，不收錄</li></ul>
-<p class="disclaimer">本日報為測試版，內容整理自公開新聞報導並附原始連結，僅供參考，不構成投資、法律、稅務或保險建議；實際規定請以主管機關公告為準。</p>
-<div class="colophon"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>職業別日報・測試版・2026-12-01</span></div>
-</div></footer></body></html>
+</body>
+</html>

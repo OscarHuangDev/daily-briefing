@@ -123,6 +123,7 @@ nav.issues .k{font-size:12.5px;font-weight:600;color:var(--sa-text)}nav.issues .
 .pcard ol li{margin:4px 0}
 .pcard .secs{display:flex;flex-wrap:wrap;gap:6px}
 .pcard .secs span{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text)}
+.vbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.vbtns .go{margin-top:0;padding:6px 14px;border-radius:999px;background:var(--sa-soft)}.vbtns .go:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--sa)}
 .pcard .go{margin-top:auto;font-weight:600;color:var(--sa-text);font-size:14.5px}
 .intro3{margin:0 0 16px;padding:18px 22px}
 .intro3 p{margin:4px 0;font-size:15.5px;color:var(--text2)}
@@ -140,7 +141,7 @@ section.sec{padding-top:34px}.sec-head h2{font-size:22px}.sec-head .cnt{display:
 <h1>職業別日報</h1>
 <p class="dateline"><span>2026 年 12 月 1 日（週二）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
 <p class="lead">同一天的新聞，對不同職業的意義不一樣。職業別日報每天從公開新聞中挑出跟你工作有關的 6 到 10 則，用白話寫清楚「發生什麼、對你有什麼影響、可以怎麼做」，並附上原始連結。</p>
-<nav class="topnav" aria-label="切換職業"><a href="../">← 首頁</a><a href="../latest.html">每日早報</a><a href="index.html">全部職業</a><a href="fangzhong.html">房仲日報</a><a href="insurance.html">保險業務日報</a><a href="pet.html">寵物業者日報</a><a href="loan.html">信貸業務日報</a></nav>
+<nav class="topnav" aria-label="切換職業"><a href="../">← 首頁</a><a href="../latest.html">每日早報</a><a href="index.html">全部職業</a><a href="fangzhong.html">房仲日報</a><a href="insurance.html">保險業務日報</a><a href="pet.html">寵物業者日報</a><a href="loan-sales.html">信貸・業務版</a><a href="loan-consumer.html">信貸・個人版</a></nav>
 </div></div>
 <div class="wrap lift"><div class="intro3 panel"><p>這是第一版測試，先做四個職業。每一期都有：</p>
 <ul><li><b>今日三件事</b>：30 秒看完當天最重要的事</li><li><b>依職業設計的版塊</b>：例如房仲看信用管制與行情，保險業務看裁罰與理賠爭議</li><li><b>跟客戶聊什麼</b>：從當期報導整理出可以直接用的開場話題</li></ul></div>
@@ -150,9 +151,11 @@ section.sec{padding-top:34px}.sec-head h2{font-size:22px}.sec-head .cnt{display:
 <div class="pb"><div class="k">Insurance Advisor Daily</div><h2>保險業務日報</h2><p>給壽險、產險業務與保經代・本期 10 則</p></div>
 <div class="body"><h3>今日三件事</h3><ol><li>金管會連罰兩大壽險</li><li>「必要性醫療」仍是理賠第一大爭議</li><li>12 月美元利變宣告利率調升潮</li></ol><h3>版塊</h3><div class="secs"><span>監理與裁罰</span><span>理賠爭議</span><span>商品與利率</span><span>健保與社會保險</span></div><span class="go">閱讀今日 保險業務日報 →</span></div></a><a class="pcard panel th-pet" href="pet.html" style="--pband:linear-gradient(120deg,#c2410c 0%,#ea580c 30%,#e11d48 66%,#db2777 100%)">
 <div class="pb"><div class="k">Pet Business Daily</div><h2>寵物業者日報</h2><p>給寵物店、美容師、動物醫院、寵物食品業者・本期 9 則</p></div>
-<div class="body"><h3>今日三件事</h3><ol><li>寵物展「自動洗狗機」引爆爭議</li><li>國稅局盯寵物商品稅務</li><li>雙北公布特定寵物業評鑑</li></ol><h3>版塊</h3><div class="secs"><span>法規與稅務</span><span>展會與社群熱議</span><span>市場與品牌</span><span>可以跟飼主分享的提醒</span></div><span class="go">閱讀今日 寵物業者日報 →</span></div></a><a class="pcard panel th-loan" href="loan.html" style="--pband:linear-gradient(120deg,#065f46 0%,#15803d 36%,#65a30d 66%,#ca8a04 100%)">
-<div class="pb"><div class="k">Consumer Lending Daily</div><h2>信貸業務日報</h2><p>給銀行與融資公司放款業務、貸款顧問・本期 9 則</p></div>
-<div class="body"><h3>今日三件事</h3><ol><li>銀行開始收緊理財型貸款</li><li>12 月升息半碼看法分歧</li><li>跨業聯徵已上線</li></ol><h3>版塊</h3><div class="secs"><span>央行利率與銀行放款</span><span>聯徵與信用</span><span>金管會與金融資安</span><span>詐騙與個資風險</span></div><span class="go">閱讀今日 信貸業務日報 →</span></div></a></div></main></div></header>
+<div class="body"><h3>今日三件事</h3><ol><li>寵物展「自動洗狗機」引爆爭議</li><li>國稅局盯寵物商品稅務</li><li>雙北公布特定寵物業評鑑</li></ol><h3>版塊</h3><div class="secs"><span>法規與稅務</span><span>展會與社群熱議</span><span>市場與品牌</span><span>可以跟飼主分享的提醒</span></div><span class="go">閱讀今日 寵物業者日報 →</span></div></a><div class="pcard panel th-loan" style="--pband:linear-gradient(120deg,#065f46 0%,#15803d 36%,#65a30d 66%,#ca8a04 100%)">
+<div class="pb"><div class="k">Consumer Lending Daily</div><h2>信貸日報</h2><p>同一批新聞，兩種讀者・業務版 6 個版塊／個人版 6 類</p></div>
+<div class="body"><h3>業務版：給銀行信貸專員</h3><ol><li>今日速覽，一眼看完今天和這週的重點</li><li>每則有發生什麼、可以怎麼用</li><li>需要時再展開細節與來源</li></ol>
+<h3>個人版：給一般民眾</h3><div class="secs"><span>信貸</span><span>房貸</span><span>車貸</span><span>學貸</span><span>債務整合</span><span>防詐</span></div>
+<div class="vbtns"><a class="go" href="loan-sales.html">閱讀業務版 →</a><a class="go" href="loan-consumer.html">閱讀個人版 →</a></div></div></div></div></main></div></header>
 <footer class="foot"><div class="wrap">
 <p class="disclaimer">測試版內容整理自公開新聞報導並附原始連結，僅供參考，不構成投資、法律、稅務或保險建議。</p>
 <div class="colophon"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>職業別日報・測試版・2026-12-01</span></div></div></footer></body></html>
