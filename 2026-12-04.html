@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="author" content="@OscarHuangDev">
+<meta property="og:title" content="每日早報 2026-12-04">
+<meta name="description" content="AI／資安／股市／區塊鏈與加密貨幣／社群熱議">
+<title>每日早報 2026-12-04</title>
+<style>
+:root{
+  --bg:#f4f5fb; --panel:#ffffff; --text:#1d1d1f; --text2:#3f3f46; --muted:#62626b; --faint:#6c6c76;
+  --line:rgba(30,27,75,.10); --line2:rgba(30,27,75,.06); --fill:rgba(79,70,229,.06);
+  --accent:#4f46e5; --accent-soft:rgba(79,70,229,.08); --up:#d92d20; --down:#067647;
+  --nav:rgba(250,250,255,.80); --shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+  --act-bg:#fff6e6; --act-line:#f59e0b; --act-label:#9a4b00;
+  --band:linear-gradient(120deg,#4338ca 0%,#7c3aed 32%,#c026d3 62%,#f97316 100%);
+  --sa:#4f46e5; --sa-text:#4f46e5; --sa-soft:rgba(79,70,229,.09);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }
+}
+.th-ai{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-sec{--sa:#e5484d;--sa-text:#c62a2f;--sa-soft:rgba(229,72,77,.09)}
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-chain{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-meme{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+@media (prefers-color-scheme: dark){
+  .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}
+  .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}
+  .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}
+  .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}
+  .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+}
+.subpill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sub-bg);color:var(--sub-text);white-space:nowrap;letter-spacing:.02em}
+.sub-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+.sub-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){
+  .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}
+  .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+}
+.hd-chips{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.topic{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--top-bg);color:var(--top-text);white-space:nowrap;letter-spacing:.02em}
+.topic-celeb{--top-bg:rgba(180,130,20,.12);--top-text:#92650a}
+.topic-pol{--top-bg:rgba(185,28,28,.10);--top-text:#b42318}
+.topic-ent{--top-bg:rgba(190,24,93,.10);--top-text:#be185d}
+.topic-sport{--top-bg:rgba(21,128,61,.10);--top-text:#15803d}
+.topic-tech{--top-bg:rgba(3,105,161,.10);--top-text:#0369a1}
+.topic-life{--top-bg:rgba(13,148,136,.10);--top-text:#0f766e}
+.topic-odd{--top-bg:rgba(124,45,18,.10);--top-text:#9a3412}
+@media (prefers-color-scheme: dark){
+  .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}
+  .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}
+  .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}
+  .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}
+  .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}
+  .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}
+  .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--fill);padding:.08em .35em;border-radius:5px;word-break:break-all}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:0}
+.band{background:var(--band);color:#fff;padding:52px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.mast .dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mast .dateline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .pre{margin-top:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.mast .pre p{margin:2px 0}
+.mast .pre code{background:rgba(255,255,255,.18);color:#fff}
+.mast .legend{color:rgba(255,255,255,.85)}
+.mast .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.6)}
+.lift{margin-top:-64px;position:relative;z-index:2}
+/* summary panels */
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px}
+.brief h2,.actions summary{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0}
+ol.hl li{border-top:1px solid var(--line2)}
+ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:12px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}
+ol.hl a:hover .t{color:var(--accent)}
+ol.hl .s{padding-top:3px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);white-space:nowrap}
+ol.hl .t{font-size:16px;font-weight:500;line-height:1.55}
+.actions{margin:0 0 8px;padding:0 22px}
+.actions summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:16px 0}
+.actions summary::-webkit-details-marker{display:none}
+.actions summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .2s}
+.actions[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.actions summary .c{font-weight:600;color:var(--act-label);background:var(--act-bg);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.actions summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act-line)}
+.actions ul{list-style:none;margin:0 0 12px;padding:0}
+.actions li{border-top:1px solid var(--line2);padding:11px 0;font-size:14.5px;line-height:1.65}
+.actions li a{color:var(--text);font-weight:600}
+.actions li a:hover{color:var(--accent)}
+.actions li .s{display:block;margin-bottom:3px}
+.actions li p{margin:2px 0 0;color:var(--text2)}
+
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a[aria-current="true"]{color:var(--sa-text);border-bottom-color:var(--sa);font-weight:600}
+nav.toc li:not([class^="th-"]){--sa-text:var(--text);--sa:var(--text)}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px;opacity:.9}
+nav.toc li:last-child a::before{display:none}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;font-weight:400}
+
+/* sections */
+main{padding-bottom:24px}
+section.sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){.sec-head .idx{color:#0c0c14;background:var(--sa)}}
+.sec-head h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--text)}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.sec-head .cnt a{color:var(--faint);margin-left:10px}
+h3.grp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sa-text);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp:first-of-type{margin-top:4px}
+h3.grp .grpc{display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sub-bg,var(--sa-soft));color:var(--sub-text,var(--sa-text))}
+h3.grp.grp-tw,h3.grp.grp-world{letter-spacing:0}
+h3.grp.grp-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+h3.grp.grp-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){
+  h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}
+  h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+}
+dl.f .say dt{color:var(--muted);background:transparent;border:1px dashed var(--line);padding:0 8px}
+.card .hd .subpill{flex:none}
+p.intro{margin:0 0 16px;font-size:15.5px;color:var(--text2);line-height:1.75;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+
+/* cards */
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);font-variant-numeric:tabular-nums;min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;letter-spacing:.005em;overflow-wrap:anywhere}
+.card .lede{margin:-6px 0 0;color:var(--text2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.card .meta .dot{color:var(--faint)}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;color:var(--text);overflow-wrap:anywhere}
+dl.f dd p{margin:0}
+dl.f dd p+p{margin-top:4px}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--sa-text);background:var(--sa-soft)}
+.tag.rep{background:transparent;border:1px dashed var(--line);font-weight:500}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+ul.links li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 0}
+ul.links a{overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links a{color:var(--sa-text)}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+.legend{margin-top:10px;font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+
+/* market tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;margin:0 0 16px}
+.mkt{box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.mkt thead th{background:var(--sa-soft);color:var(--sa-text)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.mkt td{font-variant-numeric:tabular-nums}
+.mkt td.v{font-weight:600;white-space:nowrap}
+.mkt td.ch{white-space:nowrap}
+.mkt .k{font-weight:600;color:var(--text);font-size:14px;letter-spacing:0;white-space:nowrap}
+.mkt td.m{color:var(--muted);font-size:13px}
+.mkt td.m a{color:var(--muted)}
+td.up{color:var(--up)} td.down{color:var(--down)} td.na{color:var(--faint);font-style:italic}
+.mkt-note{display:none;font-size:12px;color:var(--faint);margin:0;padding:10px 16px 12px;border-top:1px solid var(--line2)}
+.mkt-note a{color:var(--muted)}
+
+/* footer */
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:36px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.srcs.fail span{color:var(--up);border-radius:10px}
+footer .tablewrap{margin-top:8px}
+footer table{font-size:13px}
+footer ul{padding-left:18px;margin:4px 0}
+.colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .mast h1{font-size:34px}
+  .brief{padding:4px 18px}
+  .band{padding:38px 0 84px}
+  .lift{margin-top:-60px}
+  .actions{padding:0 18px}
+  ol.hl a{grid-template-columns:1fr;gap:0;padding:11px 0}
+  ol.hl .s{padding:0 0 4px}
+  ol.hl .t{font-size:15.5px}
+  nav.toc{margin-top:16px}
+  nav.toc ol{padding:0 8px}
+  nav.toc a{padding:12px 9px 10px;font-size:14px}
+  section.sec{padding-top:36px}
+  .sec-head h2{font-size:26px}
+  .grid{gap:12px}
+  article.card{padding:18px 18px 14px;border-radius:16px}
+  .card h3{font-size:17px}
+  dl.f dd{font-size:15.5px}
+  /* market tables become stacked rows */
+  .mkt table,.mkt tbody{display:block}
+  .mkt thead{display:none}
+  .mkt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:1px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+  .mkt tr:last-child{border-bottom:none}
+  .mkt th,.mkt td{border:none;padding:0}
+  .mkt .k{grid-row:1;grid-column:1;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:0;white-space:normal}
+  .mkt td.v{grid-row:1;grid-column:2/4;text-align:right;font-size:15px}
+  .mkt td.m{grid-row:2;grid-column:1;font-size:12px}
+  .mkt td.c2{grid-row:2;grid-column:2;text-align:right;font-size:13px}
+  .mkt td.c3{grid-row:2;grid-column:3;text-align:right;font-size:13px}
+  .mkt td.srcc{display:none}
+  .mkt .mkt-note{display:block}
+  footer .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 10px}
+}
+@media print{nav.toc,.actions{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<p class="kicker">Daily Briefing</p>
+<h1>每日早報</h1>
+<p class="dateline"><span>2026 年 12 月 4 日（週五）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span></p>
+<!--NAVTOP--><nav class="topnav" aria-label="網站"><a href="./">← 首頁</a><a href="archive.html">歷期晨報</a></nav><!--/NAVTOP-->
+<div class="pre"><p>視窗：台北時間 12/03 06:36 至 12/04 06:36。行情與幣價數字只取自自動抓取的行情表。</p><p>今日主軸：八大科技公司聯名呼籲加速改用後量子密碼，引發比特幣單日重挫與資安股大漲；輝達執行長黃仁勳出席美國參院聽證。</p></div>
+<div class="legend"><span class="tag rep">據報導</span><span>灰色標籤 = 新聞提及、未找到原始貼文</span></div>
+</div></div><div class="wrap lift">
+<section class="brief panel" aria-labelledby="hl-h"><h2 id="hl-h">今日重點</h2><ol class="hl"><li class="th-ai"><a href="#item-1-1"><span class="s"><span class="pill">AI</span></span><span class="t">MiniMax 發表約 2.7 兆參數的 M4 模型，主打在華為昇騰晶片上運行</span></a></li><li class="th-sec"><a href="#item-2-1"><span class="s"><span class="pill">資安</span></span><span class="t">Amazon、Apple、Google、微軟、OpenAI 等八大科技公司聯名呼籲盡快改用後量子密碼</span></a></li><li class="th-mkt"><a href="#item-3-1"><span class="s"><span class="pill">股市</span></span><span class="t">美股：費半漲 3.9% 重返萬點，資安股飆漲，道瓊結束七連漲</span></a></li><li class="th-chain"><a href="#item-4-1"><span class="s"><span class="pill">區塊鏈與加密貨幣</span></span><span class="t">比特幣一度重挫約 15%、跌破 5.2 萬美元，創 2024 年以來新低，清算逾 20 億美元</span></a></li><li class="th-meme"><a href="#item-5-1"><span class="s"><span class="pill">社群熱議</span><span class="subpill sub-tw">台灣</span></span><span class="t">張嘉郡開通 Threads 嗆網軍，首篇貼文不到一天約 79 萬次瀏覽</span></a></li><li class="th-meme"><a href="#item-5-6"><span class="s"><span class="pill">社群熱議</span><span class="subpill sub-world">國際</span></span><span class="t">黃仁勳出席美國參院聽證，承認婚外情並稱輝達晶片曾隨組裝電腦遭走私至中國</span></a></li></ol></section>
+<details class="actions panel"><summary>建議行動一覽 <span class="c">7 則</span></summary><ul><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-1">Amazon、Apple、Google、微軟、OpenAI 等八大科技公司聯名呼籲盡快改用後量子密碼</a><p>企業 IT 盤點使用中的加密演算法並規劃後量子遷移；一般使用者保持裝置與瀏覽器更新即可。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-2">Linux 核心潛藏 21 年的重大漏洞，可用特製 IPv6 封包繞過防火牆（CVE-2026-139281）</a><p>Linux 伺服器管理者更新至已修補的核心版本；暫無修補者可評估阻擋分段 IPv6 流量。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-3">論壇軟體 vBulletin 重大漏洞攻擊程式已公開，免登入即可執行系統指令（CVE-2026-137330）</a><p>更新到 6.2.2、6.2.3 或 6.2.4 對應的 Patch Level 1，舊版本請升級至 6.2.4 Patch Level 1。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-4">JetBrains TeamCity 地端版重大漏洞，未登入即可劫持建置代理（CVE-2026-136858，CVSS 9.1）</a><p>使用 TeamCity 地端版者依 JetBrains 公告盡快更新；雲端版不受影響。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-5">GitHub 出現偽裝成交易所工具的惡意 MCP 伺服器，鎖定 Claude、Cursor 使用者</a><p>只安裝來源可信的 MCP 伺服器，安裝前檢查儲存庫作者與程式碼。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-6">DoorDash 證實駭客以 AI 工具入侵，用戶姓名、電話與送餐地址外洩</a><p>DoorDash 用戶留意冒用名義的簡訊與郵件。</p></li><li class="th-sec"><span class="s"><span class="pill">資安</span></span><a href="#item-2-7">新光人壽電子保單下載系統遭異常存取，500 多名要保人受影響</a><p>新壽保戶留意冒用名義的電話、簡訊與郵件，需要保單可改由客服或會員專區查詢。</p></li></ul></details>
+</div></header>
+<nav class="toc" aria-label="章節"><ol><li class="th-ai"><a href="#sec-1">AI<span class="n">9</span></a></li><li class="th-sec"><a href="#sec-2">資安<span class="n">8</span></a></li><li class="th-mkt"><a href="#sec-3">股市<span class="n">7</span></a></li><li class="th-chain"><a href="#sec-4">區塊鏈與加密貨幣<span class="n">7</span></a></li><li class="th-meme"><a href="#sec-5">社群熱議<span class="n">10</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav>
+<main id="main" class="wrap">
+<section class="sec th-ai" id="sec-1" aria-labelledby="sec-1-h"><div class="sec-head"><span class="idx">01</span><h2 id="sec-1-h">AI</h2><span class="cnt">9 則</span></div>
+<h3 class="grp">模型與產品</h3><div class="grid">
+<article class="card panel" id="item-1-1" aria-labelledby="item-1-1-t"><div class="hd"><span class="no">01</span><h3 id="item-1-1-t">MiniMax 發表約 2.7 兆參數的 M4 模型，主打在華為昇騰晶片上運行</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>M4 為原生多模態的 MoE（混合專家架構，每次只啟用部分參數）模型；公司稱完成安全評估後數週內開放權重，港股當天收漲 19%。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>美國收緊中國取得 AI 晶片後，中國實驗室首個重大模型升級，顯示本土算力路線持續推進；效能宣稱彭博尚未獨立驗證。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">GitHub</span><span class="tag">HN</span><span class="tag">Threads</span></div><ul class="links"><li><a href="https://news.cnyes.com/news/id/6679815" target="_blank" rel="noopener">鉅亨（12/04 02:34）</a><a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">GitHub 技術報告</a></li><li><a href="https://news.ycombinator.com/item?id=50747624" target="_blank" rel="noopener">Hacker News 討論（366 分）</a><a href="https://www.threads.com/@pricepertoken/post/Dgfi7LXlPd4" target="_blank" rel="noopener">Threads @pricepertoken（12/04 00:21）</a></li></ul></div></article>
+<article class="card panel" id="item-1-2" aria-labelledby="item-1-2-t"><div class="hd"><span class="no">02</span><h3 id="item-1-2-t">歐洲 OpenEuroLLM 聯盟發表首個完全開放模型 Prelude 9B</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>模型權重、訓練資料、程式碼與訓練紀錄全部以 Apache 2.0 釋出；在義大利超級電腦 Leonardo 以 1,024 張 GPU 訓練約 10 兆 token，涵蓋 35 種語言。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>歐洲首次有從資料到權重都可檢驗的自製基礎模型，指令微調版尚未推出；Hacker News 650 分。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">HN</span></div><ul class="links"><li><a href="https://openeurollm.eu/blog/prelude-announcement" target="_blank" rel="noopener">OpenEuroLLM 官方（12/04）</a><a href="https://news.ycombinator.com/item?id=50749376" target="_blank" rel="noopener">Hacker News 討論（650 分）</a></li></ul></div></article>
+<article class="card panel" id="item-1-3" aria-labelledby="item-1-3-t"><div class="hd"><span class="no">03</span><h3 id="item-1-3-t">Google DeepMind 推出醫療開放模型 MedGemma 2</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>建立在 Gemma 4 上的多模態醫療模型，提供 26B 混合專家版等版本，可讓開發者做出能離線查詢病歷、引用院內指引的工具。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>醫院可在不把病歷送上雲端的前提下自建 AI 輔助工具，但仍需臨床人員把關。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span><span class="tag">Reddit</span></div><ul class="links"><li><a href="https://x.com/GoogleDeepMind/status/2128536778009108496" target="_blank" rel="noopener">X @GoogleDeepMind（12/04 01:08）</a><a href="https://www.blocktempo.com/google-medgemma-2-open-healthcare-model-offline-clinical-tools/" target="_blank" rel="noopener">動區（12/04 02:04）</a></li><li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yc01wy/" target="_blank" rel="noopener">Reddit r/LocalLLaMA（101 讚）</a></li></ul></div></article>
+<article class="card panel" id="item-1-4" aria-labelledby="item-1-4-t"><div class="hd"><span class="no">04</span><h3 id="item-1-4-t">Mistral 發表首個物理基礎模型 Crashtral，數秒內預測車輛撞擊過程</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>模型可預測車輛在碰撞中的完整變形軌跡，目標是取代部分耗時的傳統撞擊模擬運算。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>AI 從語言、圖像延伸到工程模擬，汽車業的設計測試流程可能縮短。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span><span class="tag">Threads</span></div><ul class="links"><li><a href="https://x.com/MistralAI/status/2128490064321679480" target="_blank" rel="noopener">X @MistralAI（12/03 22:02）</a><a href="https://mistral.ai/news/mistral-crash-dynamics/" target="_blank" rel="noopener">Mistral 官方</a></li><li><a href="https://www.threads.com/@techmeme/post/DgfW7jfG63t" target="_blank" rel="noopener">Threads @techmeme（12/03 22:36）</a></li></ul></div></article>
+<article class="card panel" id="item-1-5" aria-labelledby="item-1-5-t"><div class="hd"><span class="no">05</span><h3 id="item-1-5-t">阿里巴巴 Qwen 4 出現上線跡象：transformers 與 llama.cpp 已加入支援</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Hugging Face transformers 新增 Qwen 4 的程式碼合併請求，llama.cpp（在個人電腦跑模型的熱門工具）也已合併支援，阿里巴巴尚未正式發表。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>開源社群普遍視為新模型即將推出的前兆；在本機跑模型的使用者可留意後續釋出。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">Reddit</span></div><ul class="links"><li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yc3q8w/" target="_blank" rel="noopener">Reddit r/LocalLLaMA（llama.cpp 合併，403 讚）</a><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ybtiqu/" target="_blank" rel="noopener">Reddit r/LocalLLaMA（transformers PR，305 讚）</a></li></ul></div></article>
+</div>
+<h3 class="grp">產業與觀點</h3><div class="grid">
+<article class="card panel" id="item-1-6" aria-labelledby="item-1-6-t"><div class="hd"><span class="no">06</span><h3 id="item-1-6-t">Anthropic 宣布新模型訓練完成後須等 14 天才能用於研發下一代，下一代預訓練延至 1 月</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>執行長 Amodei 在隨筆中宣布此等待期，下一代模型預訓練從 11 月延後至少 6 週。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>前沿實驗室首度以具體時間表主動放慢研發節奏，也引發前員工與業界對成效的爭論。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">INSIDE</span><span class="tag">X</span></div><ul class="links"><li><a href="https://www.inside.com.tw/article/43083-anthropic-14-day-waiting-period-delays-next-model-pretraining-january-amodei-rsi" target="_blank" rel="noopener">INSIDE（12/03 18:20）</a><a href="https://x.com/i/trending/2127702995152535794" target="_blank" rel="noopener">X 趨勢</a></li></ul></div></article>
+<article class="card panel" id="item-1-7" aria-labelledby="item-1-7-t"><div class="hd"><span class="no">07</span><h3 id="item-1-7-t">OpenAI 與 SpaceX 達成新協議，OpenAI 模型（含 Astra）續留在 Build（原 Cursor）</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>OpenAI 表示雙方解決技術問題，讓其模型能繼續在 SpaceX 旗下開發工具 Build 中使用。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>Build 使用者先前擔心更名後無法使用 OpenAI 模型，此協議讓多模型選擇得以保留。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://x.com/OpenAI/status/2128275305320399293" target="_blank" rel="noopener">X @OpenAI（12/03 07:49，約 2.3 萬讚）</a></li></ul></div></article>
+<article class="card panel" id="item-1-8" aria-labelledby="item-1-8-t"><div class="hd"><span class="no">08</span><h3 id="item-1-8-t">OpenAI 基金會投入 1 億美元，協助非營利組織導入 AI</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>「Frontier for All」計畫讓非營利組織自選 AI 工具，並由 OpenAI 工程師協助導入。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>非營利與公益團體取得 AI 資源的門檻降低。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://x.com/OpenAI/status/2128580034936087028" target="_blank" rel="noopener">X @OpenAI（12/04 04:00）</a></li></ul></div></article>
+<article class="card panel" id="item-1-9" aria-labelledby="item-1-9-t"><div class="hd"><span class="no">09</span><h3 id="item-1-9-t">非官方《GTA 6》PC 移植版開發者據報因濫用 Claude 漏洞被捕</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Dexerto 報導，該開發者涉嫌利用 Claude 的漏洞取得約 60 萬美元的服務，目前為「據報導」階段。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>濫用 AI 服務計費或存取漏洞，開始出現刑事追訴案例。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">Reddit</span></div><ul class="links"><li><a href="https://www.dexerto.com/gta/dev-behind-unofficial-gta-6-pc-port-allegedly-arrested-over-600000-claude-ai-exploit-3433669/" target="_blank" rel="noopener">Dexerto</a><a href="https://www.reddit.com/r/singularity/comments/1ybzd69/" target="_blank" rel="noopener">Reddit r/singularity（856 讚）</a></li></ul></div></article>
+</div></section>
+<section class="sec th-sec" id="sec-2" aria-labelledby="sec-2-h"><div class="sec-head"><span class="idx">02</span><h2 id="sec-2-h">資安</h2><span class="cnt">8 則</span></div>
+<div class="grid">
+<article class="card panel" id="item-2-1" aria-labelledby="item-2-1-t"><div class="hd"><span class="no">01</span><h3 id="item-2-1-t">Amazon、Apple、Google、微軟、OpenAI 等八大科技公司聯名呼籲盡快改用後量子密碼</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>八家公司表態支持美國政府指引，改用 NIST（美國國家標準暨技術研究院）的後量子演算法；起因是 NSA 警告 AI 業者未公開的新發現可能威脅現行加密。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>NSA 稱「並非立即且廣泛的威脅」，但企業的加密升級時程被大幅提前；此事也引發股市與幣市劇烈波動（見股市、區塊鏈區）。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>企業 IT 盤點使用中的加密演算法並規劃後量子遷移；一般使用者保持裝置與瀏覽器更新即可。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span><span class="tag">Reddit</span></div><ul class="links"><li><a href="https://x.com/AnthropicAI/status/2128328091781226844" target="_blank" rel="noopener">X @AnthropicAI（12/03 11:18，約 8 萬讚）</a><a href="https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no" target="_blank" rel="noopener">BBC（12/03 16:15）</a></li><li><a href="https://www.reddit.com/r/singularity/comments/1ybkgwp/" target="_blank" rel="noopener">Reddit r/singularity（Cloudflare 執行長聲明，1,712 讚）</a></li></ul></div></article>
+<article class="card panel" id="item-2-2" aria-labelledby="item-2-2-t"><div class="hd"><span class="no">02</span><h3 id="item-2-2-t">Linux 核心潛藏 21 年的重大漏洞，可用特製 IPv6 封包繞過防火牆（CVE-2026-139281）</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>漏洞在 Netfilter 連線追蹤重組 IPv6 分段封包的程式碼，Red Hat 評 9.1 分，不需帳密或使用者互動。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>Debian 穩定版修補套件尚未推出、Ubuntu 仍在評估；目前未有公開攻擊紀錄。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>Linux 伺服器管理者更新至已修補的核心版本；暫無修補者可評估阻擋分段 IPv6 流量。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">The Hacker News（12/04 02:23）</a><a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener">BleepingComputer（12/04 03:21）</a></li></ul></div></article>
+<article class="card panel" id="item-2-3" aria-labelledby="item-2-3-t"><div class="hd"><span class="no">03</span><h3 id="item-2-3-t">論壇軟體 vBulletin 重大漏洞攻擊程式已公開，免登入即可執行系統指令（CVE-2026-137330）</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>漏洞名為 vBulletin2Shell，屬 RCE（遠端執行任意程式），官方 11/19 已修補，研究員本週公開完整分析與概念驗證程式。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>攻擊程式公開後，未更新的自架論壇被攻擊的風險大增。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>更新到 6.2.2、6.2.3 或 6.2.4 對應的 Patch Level 1，舊版本請升級至 6.2.4 Patch Level 1。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener">The Hacker News（12/03 17:33）</a><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener">BleepingComputer（12/04 05:04）</a></li></ul></div></article>
+<article class="card panel" id="item-2-4" aria-labelledby="item-2-4-t"><div class="hd"><span class="no">04</span><h3 id="item-2-4-t">JetBrains TeamCity 地端版重大漏洞，未登入即可劫持建置代理（CVE-2026-136858，CVSS 9.1）</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>攻擊者只要能連到 TeamCity 伺服器，就能繞過驗證、接管已授權的建置代理（執行編譯與部署的機器）。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>CI/CD（自動化建置與部署）系統一旦被控制，可在軟體中植入惡意程式碼。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>使用 TeamCity 地端版者依 JetBrains 公告盡快更新；雲端版不受影響。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener">The Hacker News（12/03 14:44）</a></li></ul></div></article>
+<article class="card panel" id="item-2-5" aria-labelledby="item-2-5-t"><div class="hd"><span class="no">05</span><h3 id="item-2-5-t">GitHub 出現偽裝成交易所工具的惡意 MCP 伺服器，鎖定 Claude、Cursor 使用者</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>MCP（讓 AI 代理呼叫外部工具的協定）伺服器偽裝成 Lighter、Aster 交易所工具，AI 編碼代理一啟動就在 Windows 上執行竊密程式與剪貼簿劫持。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>使用者需主動複製並交給代理執行才會中招，但 AI 代理自動安裝工具的習慣正成為新攻擊面。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>只安裝來源可信的 MCP 伺服器，安裝前檢查儲存庫作者與程式碼。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html" target="_blank" rel="noopener">The Hacker News（12/04 01:04）</a></li></ul></div></article>
+<article class="card panel" id="item-2-6" aria-labelledby="item-2-6-t"><div class="hd"><span class="no">06</span><h3 id="item-2-6-t">DoorDash 證實駭客以 AI 工具入侵，用戶姓名、電話與送餐地址外洩</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>DoorDash 稱 11 月發現未授權者以自動化 AI 工具存取用戶、外送員與商家資料，主要為聯絡資訊，密碼、支付卡與完整銀行帳號未外洩。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>又一起 AI 輔助的大型外洩案，外洩的聯絡資料可能被用於釣魚詐騙。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>DoorDash 用戶留意冒用名義的簡訊與郵件。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span><span class="tag">Threads</span></div><ul class="links"><li><a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident" target="_blank" rel="noopener">DoorDash 官方說明</a><a href="https://www.cbc.ca/news/canada/doordash-cyberattack-personal-info-accessed-9.7447175" target="_blank" rel="noopener">CBC</a></li><li><a href="https://x.com/i/trending/2128617296658862533" target="_blank" rel="noopener">X 趨勢（12/04 06:36）</a><a href="https://www.threads.com/@seanbartleymusic/post/DggNsmiEjWO" target="_blank" rel="noopener">Threads（12/04 06:34）</a></li></ul></div></article>
+<article class="card panel" id="item-2-7" aria-labelledby="item-2-7-t"><div class="hd"><span class="no">07</span><h3 id="item-2-7-t">新光人壽電子保單下載系統遭異常存取，500 多名要保人受影響</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>金管會表示，新壽 11/29 通報重大偶發事件，疑似 OTP（一次性簡訊驗證碼）驗證環節遭破解，紀錄來自國外 IP，已暫停電子保單下載服務。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>保險局將請壽險與產險公會檢討只用 OTP 驗證的網路投保服務；新壽須在 12/8 前提交報告。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>新壽保戶留意冒用名義的電話、簡訊與郵件，需要保單可改由客服或會員專區查詢。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">PTT</span></div><ul class="links"><li><a href="https://money.udn.com/money/story/5613/9918598" target="_blank" rel="noopener">經濟日報（中央社，12/03 18:21）</a><a href="https://www.ptt.cc/bbs/Stock/M.1796289325.A.E93.html" target="_blank" rel="noopener">PTT Stock（74 推）</a></li></ul></div></article>
+<article class="card panel" id="item-2-8" aria-labelledby="item-2-8-t"><div class="hd"><span class="no">08</span><h3 id="item-2-8-t">英國宣布禁止公部門與關鍵基礎設施支付勒索軟體贖金</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>醫院、學校、地方政府與電廠等不得付贖金，違者可能受罰；中大型民間企業遭攻擊須強制通報。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>英國成為首個立法禁付贖金的國家，目的是切斷勒索集團的獲利模式。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/" target="_blank" rel="noopener">BleepingComputer（12/03 19:33）</a><a href="https://www.darkreading.com/cybersecurity-operations/uk-ban-ransom-payments-mandate-incident-reporting" target="_blank" rel="noopener">Dark Reading（12/04 05:23）</a></li><li><a href="https://x.com/i/trending/2128467071977538040" target="_blank" rel="noopener">X 趨勢（12/04 05:33）</a></li></ul></div></article>
+</div></section>
+<section class="sec th-mkt" id="sec-3" aria-labelledby="sec-3-h"><div class="sec-head"><span class="idx">03</span><h2 id="sec-3-h">股市</h2><span class="cnt">7 則</span></div>
+<p class="intro">一句話盤勢：12/3 台股加權收 42,043.09 點（+1.92%），台積電收 2,315 元（+0.22%）；美股費城半導體大漲 3.90% 收 10,002.29 點，那斯達克 +0.34%，道瓊 -0.20%，台積電 ADR +1.47%；美國 10 年期公債殖利率 5.076%。</p><div class="tablewrap mkt"><table><thead><tr><th scope="col">指標</th><th scope="col">收盤／最新</th><th scope="col">漲跌</th><th scope="col">漲跌幅</th><th scope="col">日期（狀態）</th><th scope="col">來源</th></tr></thead><tbody><tr><th scope="row" class="k">台股加權指數</th><td class="v">42,043.09</td><td class="ch c2 up">+791.08</td><td class="ch c3 up">+1.92%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">TWSE 臺灣證券交易所</a></td></tr><tr><th scope="row" class="k">台積電 2330</th><td class="v">2,315.00</td><td class="ch c2 up">+5.00</td><td class="ch c3 up">+0.22%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">TWSE 臺灣證券交易所</a></td></tr><tr><th scope="row" class="k">S&amp;P 500</th><td class="v">7,405.98</td><td class="ch c2 up">+4.72</td><td class="ch c3 up">+0.06%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">Nasdaq 綜合</th><td class="v">24,773.02</td><td class="ch c2 up">+84.01</td><td class="ch c3 up">+0.34%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">道瓊工業</th><td class="v">51,156.87</td><td class="ch c2 down">-100.45</td><td class="ch c3 down">-0.20%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/%5EDJI/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">費城半導體 SOX</th><td class="v">10,002.29</td><td class="ch c2 up">+375.49</td><td class="ch c3 up">+3.90%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">台積電 ADR (TSM)</th><td class="v">376.05</td><td class="ch c2 up">+5.44</td><td class="ch c3 up">+1.47%</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/TSM/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">美元/新台幣</th><td class="v">32.920</td><td class="ch c2 up">+0.019</td><td class="ch c3 up">+0.06%</td><td class="m">2026-12-03（最新報價）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/TWD%3DX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr><tr><th scope="row" class="k">美國 10 年期公債殖利率</th><td class="v">5.076%</td><td class="ch c2 down">-0.0 bp</td><td class="ch c3">—</td><td class="m">2026-12-03（收盤）</td><td class="m srcc"><a href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr></tbody></table><p class="mkt-note">資料來源：<a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" target="_blank" rel="noopener">TWSE 臺灣證券交易所</a>、<a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener">Yahoo Finance</a></p></div>
+<div class="grid">
+<article class="card panel" id="item-3-1" aria-labelledby="item-3-1-t"><div class="hd"><span class="no">01</span><h3 id="item-3-1-t">美股：費半漲 3.9% 重返萬點，資安股飆漲，道瓊結束七連漲</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>後量子加密警訊帶動資安與量子概念股強彈，銀行與加密貨幣股遭拋售；美光獲高盛升評漲 5.78%，輝達因黃仁勳聽證收跌約 0.8%。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>記憶體與半導體股走強，有利今日台股電子族群；資金明顯從加密資產轉向資安題材。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6679902" target="_blank" rel="noopener">鉅亨（12/04 05:52）</a><a href="https://news.cnyes.com/news/id/6679951" target="_blank" rel="noopener">鉅亨（12/04 06:30）</a></li></ul></div></article>
+<article class="card panel" id="item-3-2" aria-labelledby="item-3-2-t"><div class="hd"><span class="no">02</span><h3 id="item-3-2-t">台股漲 791 點站上 42,000 點，內外資合計買超逾 500 億元</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>12/3 台股開平走高，內外資聯手買超約 508 億元，權值股領軍。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>法人回補延續跌深反彈，後市關注美國就業數據與下週聯準會會議。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">PTT</span></div><ul class="links"><li><a href="https://money.udn.com/money/story/5607/9919085" target="_blank" rel="noopener">經濟日報（12/04 03:45）</a><a href="https://www.ptt.cc/bbs/Stock/M.1796281833.A.9B3.html" target="_blank" rel="noopener">PTT Stock 三大法人統計（爆推）</a></li></ul></div></article>
+<article class="card panel" id="item-3-3" aria-labelledby="item-3-3-t"><div class="hd"><span class="no">03</span><h3 id="item-3-3-t">川普將首度造訪台積電亞利桑那廠，出席擴建動土典禮</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>川普預定台灣時間 12/5 凌晨抵達鳳凰城廠；黃仁勳是否同台受到關注。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>台積電美國布局再受政策關注，相關消息可能影響今日台積電與供應鏈股。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612040015.aspx" target="_blank" rel="noopener">中央社（12/04 05:21）</a></li></ul></div></article>
+<article class="card panel" id="item-3-4" aria-labelledby="item-3-4-t"><div class="hd"><span class="no">04</span><h3 id="item-3-4-t">Anthropic 股價漲 8%，收盤首度站上 111.50 美元上市價</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Anthropic 11 月完成史上最大 IPO，上市後走勢震盪，週四在資安疑慮升溫下創新高。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>市場將 AI 安全研究能力視為資安需求的受惠題材。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cnbc.com/2026/12/03/anthropic-rises-8percent-closing-above-111point50-debut-price-.html" target="_blank" rel="noopener">CNBC（12/04 05:40）</a><a href="https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1?mod=mw_rss_topstories" target="_blank" rel="noopener">MarketWatch（12/04 05:39）</a></li></ul></div></article>
+<article class="card panel" id="item-3-5" aria-labelledby="item-3-5-t"><div class="hd"><span class="no">05</span><h3 id="item-3-5-t">南亞科 11 月營收 473.28 億元，連續 13 個月創單月新高，年增 365.4%</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>DRAM（電腦記憶體）大廠營收月增 1.8%，反映記憶體需求持續強勁。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>呼應記憶體缺貨行情，記憶體族群基本面持續受市場關注。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://money.udn.com/money/story/5710/9918712" target="_blank" rel="noopener">經濟日報（12/04 00:19）</a></li></ul></div></article>
+<article class="card panel" id="item-3-6" aria-labelledby="item-3-6-t"><div class="hd"><span class="no">06</span><h3 id="item-3-6-t">美國 11 月非農就業今晚公布，市場預估新增 8.6 萬人</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>10 月新增 16.5 萬人；同日公布的 11 月 ISM 服務業指數 55.8，高於預期的 54.6。川普稱聯準會會議前接到華許來電。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>就業數據是下週聯準會利率決策前的關鍵指標，可能左右下週股市方向。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html" target="_blank" rel="noopener">CNBC（12/04 05:28）</a><a href="https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html" target="_blank" rel="noopener">CNBC（12/04 05:13）</a></li><li><a href="https://x.com/i/trending/2128513102802976825" target="_blank" rel="noopener">X 趨勢（ISM）</a></li></ul></div></article>
+<article class="card panel" id="item-3-7" aria-labelledby="item-3-7-t"><div class="hd"><span class="no">07</span><h3 id="item-3-7-t">亞馬遜向藍色起源採購 120 次火箭發射，刷新自家紀錄</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>2029 年起發射逾 5,000 顆第二代 Leo 低軌衛星，合約估值可能逾 100 億美元。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>低軌衛星競賽升溫，衛星供應鏈的長期需求增加。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6679924" target="_blank" rel="noopener">鉅亨（12/04 06:30）</a></li></ul></div></article>
+</div></section>
+<section class="sec th-chain" id="sec-4" aria-labelledby="sec-4-h"><div class="sec-head"><span class="idx">04</span><h2 id="sec-4-h">區塊鏈與加密貨幣</h2><span class="cnt">7 則</span></div>
+<p class="intro">一句話幣市：比特幣約 54,145 美元（24h -8.64%），以太幣約 1,645.36 美元（-0.90%）；總市值 1.94 兆美元（-8.33%），恐懼與貪婪指數 13，處「極度恐懼」。</p><div class="tablewrap mkt"><table><thead><tr><th scope="col">指標</th><th scope="col">最新（美元）</th><th scope="col">24h 漲跌幅</th><th scope="col">抓取時間（台北）</th><th scope="col">來源</th></tr></thead><tbody><tr><th scope="row" class="k">比特幣 BTC</th><td class="v">$54,145.00</td><td class="ch c3 down">-8.64%</td><td class="m">12-04 06:36</td><td class="m srcc"><a href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">以太幣 ETH</th><td class="v">$1,645.36</td><td class="ch c3 down">-0.90%</td><td class="m">12-04 06:36</td><td class="m srcc"><a href="https://www.coingecko.com/en/coins/ethereum" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">Solana SOL</th><td class="v">$70.57</td><td class="ch c3 down">-1.31%</td><td class="m">12-04 06:36</td><td class="m srcc"><a href="https://www.coingecko.com/en/coins/solana" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">BNB（幣安幣）</th><td class="v">$525.99</td><td class="ch c3 down">-6.39%</td><td class="m">12-04 06:36</td><td class="m srcc"><a href="https://www.coingecko.com/en/coins/binancecoin" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">XRP</th><td class="v">$0.8728</td><td class="ch c3 down">-6.47%</td><td class="m">12-04 06:36</td><td class="m srcc"><a href="https://www.coingecko.com/en/coins/ripple" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">加密貨幣總市值</th><td class="v">1.94 兆美元</td><td class="ch c3 down">-8.33%</td><td class="m">12-04 06:27</td><td class="m srcc"><a href="https://www.coingecko.com/en/global-charts" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">比特幣市占率（BTC dominance）</th><td class="v">55.60%</td><td class="ch c3">—</td><td class="m">12-04 06:27</td><td class="m srcc"><a href="https://www.coingecko.com/en/global-charts" target="_blank" rel="noopener">CoinGecko</a></td></tr><tr><th scope="row" class="k">恐懼與貪婪指數（0 極度恐懼–100 極度貪婪）</th><td class="v">13（極度恐懼）</td><td class="ch c3">昨日 12（極度恐懼）</td><td class="m">12-03（每日更新）</td><td class="m srcc"><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></td></tr></tbody></table><p class="mkt-note">資料來源：<a href="https://www.coingecko.com/en/coins/bitcoin" target="_blank" rel="noopener">CoinGecko</a>、<a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></p></div>
+<div class="grid">
+<article class="card panel" id="item-4-1" aria-labelledby="item-4-1-t"><div class="hd"><span class="no">01</span><h3 id="item-4-1-t">比特幣一度重挫約 15%、跌破 5.2 萬美元，創 2024 年以來新低，清算逾 20 億美元</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>後量子加密警訊引發恐慌，比特幣盤中低點約 50,855 美元，之後反彈逾 8%、一度觸及 55,059 美元；衍生品清算逾 20 億美元，其中多頭約 19 億。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>期權市場避險需求升至 FTX 倒閉後高點，短線波動仍大。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">Threads</span></div><ul class="links"><li><a href="https://news.cnyes.com/news/id/6679910" target="_blank" rel="noopener">鉅亨（12/04 05:31）</a><a href="https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears" target="_blank" rel="noopener">CoinDesk（12/03 19:48）</a></li><li><a href="https://www.blocktempo.com/bitcoin-rebounds-from-50855-briefly-tags-55000/" target="_blank" rel="noopener">動區（反彈，12/04 00:53）</a><a href="https://www.threads.com/@etfaction1/post/DggGdJPkoyN" target="_blank" rel="noopener">Threads @etfaction1（ETF 成交量，12/04 05:31）</a></li></ul></div></article>
+<article class="card panel" id="item-4-2" aria-labelledby="item-4-2-t"><div class="hd"><span class="no">02</span><h3 id="item-4-2-t">金融時報：AI 業者的密碼學新發現並未破解 RSA-2048</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Decrypt 引述金融時報，OpenAI 與 Anthropic 的發現涉及其他現行演算法，RSA-2048（網路常用的公鑰加密）仍完好；「RSA 已被攻破」屬誤傳。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>恐慌源頭被部分澄清，但 NSA 未說明哪些系統受影響，市場不確定性仍在。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://decrypt.co/384540/your-coins-are-fine-openai-anthropic-havent-broken-encryption" target="_blank" rel="noopener">Decrypt（12/04 06:06）</a><a href="https://www.blocktempo.com/how-rsa-2048-broken-rumor-spread-bitcoin-crash-panic/" target="_blank" rel="noopener">動區（傳言如何傳歪，12/04 02:00）</a></li><li><a href="https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk" target="_blank" rel="noopener">CoinDesk（12/04 01:03）</a></li></ul></div></article>
+<article class="card panel" id="item-4-3" aria-labelledby="item-4-3-t"><div class="hd"><span class="no">03</span><h3 id="item-4-3-t">Coinbase 執行長下令「紅色警戒」加速後量子防護；趙長鵬等業界領袖呼籲勿恐慌</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Coinbase 將抗量子安全列為最高優先，同時表示客戶資產無立即風險；趙長鵬指出 NSA 談的是「密碼學」而非「加密貨幣」，加密貨幣會在其他系統之後才受影響。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>主要業者一致表態「需要行動、不需恐慌」，Circle 也稱 USDC 已納入後量子準備計畫。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://x.com/brian_armstrong/status/2128548577576104301" target="_blank" rel="noopener">X @brian_armstrong（12/04 01:55）</a><a href="https://x.com/cz_binance/status/2128565603883737582" target="_blank" rel="noopener">X @cz_binance（12/04 03:02）</a></li><li><a href="https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum" target="_blank" rel="noopener">Decrypt（12/04 05:16）</a><a href="https://www.theblock.co/news/ecosystems/2026-12-03-cz-saylor-crypto-leaders-push-back-post-quantum-fears-bitcoin-449700" target="_blank" rel="noopener">The Block（12/04 01:56）</a></li></ul></div></article>
+<article class="card panel" id="item-4-4" aria-labelledby="item-4-4-t"><div class="hd"><span class="no">04</span><h3 id="item-4-4-t">各大公鏈公布後量子時程：Solana 目標 2027 年 3 月，比特幣開發者 1 月底前提方案</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>BNB Chain 預計 1 月上測試網，Zcash 本月推抗量子簽章；StarkWare 提議以抗量子「金庫」取代以太坊作為 Starknet 結算層，STRK 代幣逆勢漲 64%。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>抗量子升級從長期研究變成各鏈短期優先事項，相關敘事帶動部分代幣逆勢上漲。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707" target="_blank" rel="noopener">The Block（12/04 04:25）</a><a href="https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027" target="_blank" rel="noopener">CoinDesk（12/04 05:42）</a></li><li><a href="https://www.blocktempo.com/strk-surges-64-percent-as-starkware-proposes-post-quantum-vault-l1/" target="_blank" rel="noopener">動區（STRK，12/04 02:33）</a><a href="https://x.com/solana/status/2128569463674986556" target="_blank" rel="noopener">X @solana（12/04 03:18）</a></li></ul></div></article>
+<article class="card panel" id="item-4-5" aria-labelledby="item-4-5-t"><div class="hd"><span class="no">05</span><h3 id="item-4-5-t">美國 CFTC 提出預測市場新規，針對網紅行銷與類賭博交易</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>CFTC（商品期貨交易委員會）在接納預測市場（對事件結果下注的交易平台）的同時，提出保護散戶的規則草案。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>Kalshi、Polymarket 等平台的行銷與產品設計可能受限。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.coindesk.com/policy/2026/12/03/cftc-proposes-new-protections-for-retail-investors-as-it-embraces-prediction-markets" target="_blank" rel="noopener">CoinDesk（12/04 02:27）</a><a href="https://www.theblock.co/news/regulation/2026-12-03-cftc-targets-influencer-marketing-gambling-like-trading-proposed-prediction-market-rules-449724" target="_blank" rel="noopener">The Block（12/04 04:12）</a></li></ul></div></article>
+<article class="card panel" id="item-4-6" aria-labelledby="item-4-6-t"><div class="hd"><span class="no">06</span><h3 id="item-4-6-t">美國 SEC 主委暗示未來數月推動更廣泛的代幣化證券規則</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>SEC 主委 Atkins 表示將推進代幣化證券（把股票等資產發行成區塊鏈代幣）的規則制定。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>券商與加密平台發行代幣化股票的法規路徑可望更明確。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.theblock.co/news/regulation/2026-12-03-sec-chair-atkins-signals-broader-tokenized-securities-rulemaking-in-coming-months-449709" target="_blank" rel="noopener">The Block（12/04 01:50）</a></li></ul></div></article>
+<article class="card panel" id="item-4-7" aria-labelledby="item-4-7-t"><div class="hd"><span class="no">07</span><h3 id="item-4-7-t">南韓加密貨幣所得稅第四度延後至 2029 年，Upbit 共同創辦人批監管過度請辭</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>南韓國會 12/2 通過修法，加密所得稅延至 2029 年 1 月開徵；Upbit 母公司 Dunamu 共同創辦人隔天以過度監管為由請辭。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>南韓散戶短期內免稅，但交易所與監管機關的關係仍緊張。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://abmedia.io/south-korea-crypto-tax-delay-upbit" target="_blank" rel="noopener">鏈新聞（12/03 19:57）</a><a href="https://www.coindesk.com/business/2026/12/03/south-korea-delays-crypto-income-tax-for-fourth-time" target="_blank" rel="noopener">CoinDesk（12/03 19:18）</a></li></ul></div></article>
+</div></section>
+<section class="sec th-meme" id="sec-5" aria-labelledby="sec-5-h"><div class="sec-head"><span class="idx">05</span><h2 id="sec-5-h">社群熱議</h2><span class="cnt">10 則</span></div>
+<h3 class="grp grp-tw"><span class="grpc">🇹🇼 台灣</span></h3><div class="grid">
+<article class="card panel" id="item-5-1" aria-labelledby="item-5-1-t"><div class="hd"><span class="no">01</span><h3 id="item-5-1-t">張嘉郡開通 Threads 嗆網軍，首篇貼文不到一天約 79 萬次瀏覽</h3><span class="hd-chips"><span class="topic topic-pol">政治</span><span class="subpill sub-tw">台灣</span></span></div><div class="meta"><span>12/02 起</span><span class="dot" aria-hidden="true">·</span><span>上千則留言</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>以 173 票之差落選雲林縣長的張嘉郡已聲請重新計票，12/7 驗票；她在 Threads 寫下「窩要驗牌」並喊話網軍。</p><p>網友質疑帳號由小編代操，她親自回應「早開了」，正反兩方在留言區論戰。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag rep" title="新聞提及、未找到原始貼文">據報導：Threads</span></div><ul class="links"><li><a href="https://news.ebc.net.tw/news/politics/583688" target="_blank" rel="noopener">東森新聞（12/03 14:37）</a></li></ul></div></article>
+<article class="card panel" id="item-5-2" aria-labelledby="item-5-2-t"><div class="hd"><span class="no">02</span><h3 id="item-5-2-t">台北市「近千萬遮陽傘」引發批評，沈伯洋合影留言「近千萬吾往矣」</h3><span class="hd-chips"><span class="topic topic-pol">政治</span><span class="subpill sub-tw">台灣</span></span></div><div class="meta"><span>12/03 至 12/04</span><span class="dot" aria-hidden="true">·</span><span>PTT 八卦 26 推</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>議員簡舒培指 8 座遮陽傘工程與設計費共約 5,957 萬元，加上照明汰換平均每座近 984 萬元，並戲稱「萬安傘」「四川傘」。</p><p>沈伯洋在 Threads 分享與遮陽傘的自拍，引來大量留言。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">PTT</span><span class="tag rep" title="新聞提及、未找到原始貼文">據報導：Threads</span></div><ul class="links"><li><a href="https://www.ptt.cc/bbs/Gossiping/M.1796324741.A.EE8.html" target="_blank" rel="noopener">PTT 八卦（新聞轉貼）</a><a href="https://www.ettoday.net/news/20261204/3283152.htm" target="_blank" rel="noopener">ETtoday</a></li></ul></div></article>
+<article class="card panel" id="item-5-3" aria-labelledby="item-5-3-t"><div class="hd"><span class="no">03</span><h3 id="item-5-3-t">台籍律師在日本涉內線交易與男友一起被捕</h3><span class="hd-chips"><span class="topic topic-odd">奇聞</span><span class="subpill sub-tw">台灣</span></span></div><div class="meta"><span>12/03</span><span class="dot" aria-hidden="true">·</span><span>PTT Stock 93 推</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>曾任職日本西村朝日法律事務所的 34 歲台籍律師，涉嫌以男友名義買進即將被凱雷公開收購的股票，獲利數百萬日圓；律所已公開致歉。</p><p>網友討論日本查緝內線交易的力道，以及金額僅約百萬日圓也被追查。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">PTT</span></div><ul class="links"><li><a href="https://www.ptt.cc/bbs/Stock/M.1796274608.A.A19.html" target="_blank" rel="noopener">PTT Stock（93 推）</a><a href="https://www.ettoday.net/news/20261203/3282694.htm" target="_blank" rel="noopener">ETtoday</a></li></ul></div></article>
+<article class="card panel" id="item-5-4" aria-labelledby="item-5-4-t"><div class="hd"><span class="no">04</span><h3 id="item-5-4-t">IG 迷因「最好的同事離職的時候」：用《甄嬛傳》痛哭片段形容職場心情</h3><span class="hd-chips"><span class="topic topic-ent">娛樂</span><span class="subpill sub-tw">台灣</span></span></div><div class="meta"><span>12/03 21:00</span><span class="dot" aria-hidden="true">·</span><span>Instagram 約 370 讚</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>以《甄嬛傳》妃子痛哭唱戲的片段，配上「當最好的同事離職的時候」，上班族紛紛轉傳。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">IG</span></div><ul class="links"><li><a href="https://www.instagram.com/reel/DgfL7qmA8H6/" target="_blank" rel="noopener">Instagram @imsobad_meme</a></li></ul></div></article>
+<article class="card panel" id="item-5-5" aria-labelledby="item-5-5-t"><div class="hd"><span class="no">05</span><h3 id="item-5-5-t">《威廉沈歡樂送》「人人都能龍捲風」片段在 IG 流傳</h3><span class="hd-chips"><span class="topic topic-ent">娛樂</span><span class="subpill sub-tw">台灣</span></span></div><div class="meta"><span>12/03 23:00</span><span class="dot" aria-hidden="true">·</span><span>Instagram 約 550 讚</span></div><dl class="f"><div class="bg"><dt>背景</dt><dd><p>舞者示範鋼管舞高難度旋轉「龍捲風」，主持人與來賓接連嘗試，失敗畫面成為笑點。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">IG</span></div><ul class="links"><li><a href="https://www.instagram.com/reel/DgfZu-ZhgFe/" target="_blank" rel="noopener">Instagram @chopchopshow07</a></li></ul></div></article>
+</div>
+<h3 class="grp grp-world"><span class="grpc">🌍 國際</span></h3><div class="grid">
+<article class="card panel" id="item-5-6" aria-labelledby="item-5-6-t"><div class="hd"><span class="no">06</span><h3 id="item-5-6-t">黃仁勳出席美國參院聽證，承認婚外情並稱輝達晶片曾隨組裝電腦遭走私至中國</h3><span class="hd-chips"><span class="topic topic-celeb">名人</span><span class="subpill sub-world">國際</span></span></div><div class="meta"><span>12/03（美國時間）</span><span class="dot" aria-hidden="true">·</span><span>X 台灣趨勢「Huang」約 29.2 萬則貼文；PTT Stock 多篇爆推</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>兩黨參議員追問晶片流向與國安疑慮；黃仁勳承認與疑似中國間諜的黃樂有一年多的關係，並稱不知川普是輝達投資人。眾院情報委員會要求他 12/9 出席秘密聽證。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>輝達出口管制與治理議題持續發酵，是 AI 晶片股的不確定因素。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">PTT</span></div><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612040012.aspx" target="_blank" rel="noopener">中央社（12/04 04:32）</a><a href="https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo" target="_blank" rel="noopener">BBC（12/04 05:35）</a></li><li><a href="https://www.cna.com.tw/news/aopl/202612040005.aspx" target="_blank" rel="noopener">中央社（秘密聽證，12/04 00:52）</a><a href="https://www.ptt.cc/bbs/Stock/M.1796276526.A.73A.html" target="_blank" rel="noopener">PTT Stock（爆推）</a></li></ul></div></article>
+<article class="card panel" id="item-5-7" aria-labelledby="item-5-7-t"><div class="hd"><span class="no">07</span><h3 id="item-5-7-t">俄羅斯空襲基輔購物中心，連續攻擊壓垮防空系統</h3><span class="hd-chips"><span class="topic topic-pol">政治</span><span class="subpill sub-world">國際</span></span></div><div class="meta"></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>大量無人機與飛彈超出基輔防空負荷，造成傷亡與混亂。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>和談前景與歐洲安全情勢持續緊張。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/ck879rx3ywxxo" target="_blank" rel="noopener">BBC（12/04 06:21）</a></li></ul></div></article>
+<article class="card panel" id="item-5-8" aria-labelledby="item-5-8-t"><div class="hd"><span class="no">08</span><h3 id="item-5-8-t">挪威罕見撤換諾貝爾和平獎委員會主席</h3><span class="hd-chips"><span class="topic topic-pol">政治</span><span class="subpill sub-world">國際</span></span></div><div class="meta"></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>委員會主席 Jørgen Watne Frydnes 遭撤換，支持者擔心此舉損及委員會獨立性。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>諾貝爾和平獎的公信力與政治干預疑慮受到討論。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/cw987n7qrqnyo" target="_blank" rel="noopener">BBC（12/03 23:17）</a></li></ul></div></article>
+<article class="card panel" id="item-5-9" aria-labelledby="item-5-9-t"><div class="hd"><span class="no">09</span><h3 id="item-5-9-t">中國擬立規範人與機器人關係，防止「過度情感陪伴」</h3><span class="hd-chips"><span class="topic topic-odd">奇聞</span><span class="subpill sub-world">國際</span></span></div><div class="meta"></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>草案目標是避免民眾愛上機器人，並限制陪伴型 AI 與機器人的情感依附設計。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>陪伴型 AI 產品在中國可能面臨新的設計限制。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o" target="_blank" rel="noopener">BBC（12/04 02:53）</a></li></ul></div></article>
+<article class="card panel" id="item-5-10" aria-labelledby="item-5-10-t"><div class="hd"><span class="no">10</span><h3 id="item-5-10-t">日本漫畫家角田次朗（つのだじろう）辭世，享壽 90 歲</h3><span class="hd-chips"><span class="topic topic-celeb">名人</span><span class="subpill sub-world">國際</span></span></div><div class="meta"></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>以《空手バカ一代》《恐怖新聞》《うしろの百太郎》等作品聞名，因喉癌辭世。</p></dd></div></dl><div class="src"><div class="tags" aria-label="平台"><span class="tag">X</span></div><ul class="links"><li><a href="https://x.com/i/trending/2128204587622711513" target="_blank" rel="noopener">X 趨勢（12/04 03:41）</a></li></ul></div></article>
+</div></section>
+</main>
+<div class="wrap"><!--NAV--><nav class="issues" aria-label="其他期"><a class="prev" href="2026-12-03.html" rel="prev"><span class="k">← 上一期</span><span class="d">12/3（週四）</span></a><a class="all" href="archive.html">所有歷期晨報</a><a class="all home" href="./">回到首頁</a></nav><!--/NAV--></div>
+<footer class="foot" id="sources"><div class="wrap">
+<h2>資料來源</h2>
+<h3>本期入選來源</h3><div class="srcs"><span>RSS／網站（66 個成功，含 iThome、TechNews、INSIDE、鉅亨、經濟日報、BleepingComputer、The Hacker News、CoinDesk、The Block、Decrypt、動區、中央社、BBC、PTT）</span><span>Reddit（r/LocalLLaMA、r/singularity）</span><span>Hacker News</span><span>X（8 個固定查詢）</span><span>Meta Muse（Threads／Instagram）</span><span>Gemini（Google 搜尋補漏，已逐則打開確認）</span><span>行情表（TWSE、Yahoo Finance、CoinGecko、alternative.me）</span></div>
+<h3>各來源貢獻與失敗紀錄</h3><div class="tablewrap"><table><thead><tr><th scope="col">來源</th><th scope="col">狀態</th><th scope="col">採用</th></tr></thead><tbody><tr><td>RSS／網站（66 個成功，含 iThome、TechNews、INSIDE、鉅亨、經濟日報、BleepingComputer、The Hacker News、CoinDesk、The Block、Decrypt、動區、中央社、BBC、PTT）</td><td>✓</td><td>33</td></tr><tr><td>Reddit（r/LocalLLaMA、r/singularity）</td><td>✓</td><td>4</td></tr><tr><td>Hacker News</td><td>✓</td><td>2</td></tr><tr><td>X（8 個固定查詢）</td><td>✓</td><td>13</td></tr><tr><td>Meta Muse（Threads／Instagram）</td><td>✓（約 9.7 小時窗口）</td><td>5</td></tr><tr><td>Gemini（Google 搜尋補漏，已逐則打開確認）</td><td>✓</td><td>2</td></tr><tr><td>行情表（TWSE、Yahoo Finance、CoinGecko、alternative.me）</td><td>✓ 9/9、8/8</td><td>—</td></tr></tbody></table></div>
+<h3>未收錄</h3><ul><li>鴻海遭勒索、Perplexity 遭 AI 攻擊、幣安駭案道歉、ApeChain 駭案等已在 12/03 早報收錄，今日不重複。</li></ul>
+<div class="colophon"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>內容皆取自當日彙整（summary.md），並附原始連結；不構成投資建議。</span></div>
+</div></footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var nav=document.querySelector('nav.toc');
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  if(!nav||!links.length)return;
+  var cur=-1,ticking=false;
+  function update(){ticking=false;
+    var y=nav.getBoundingClientRect().bottom+24,idx=-1;
+    for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<=y)idx=i;}
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)idx=targets.length-1;
+    if(idx===cur)return;cur=idx;
+    links.forEach(function(a,i){if(i===idx)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    if(idx<0)return;var a=links[idx],ol=a.parentNode.parentNode,r=a.getBoundingClientRect(),p=ol.getBoundingClientRect();
+    if(r.left<p.left||r.right>p.right)ol.scrollTo({left:a.parentNode.offsetLeft-12,behavior:'smooth'});}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);update();
+})();
+</script>
+</body>
+</html>
