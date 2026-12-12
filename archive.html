@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script><title>歷期晨報｜每日晨報</title><meta name="description" content="每日晨報歷期總覽，共 43 期，最新一期 2026-12-12。"><style>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script><title>歷期總覽｜每日晨報</title><meta name="description" content="歷期總覽：晨報 43 期、職業別 6 天、主題專區 2 天，最新 2026-12-12。"><style>
 
 :root{--bg:#f4f5fb;--panel:#fff;--text:#1d1d1f;--text2:#3f3f46;--muted:#62626b;--faint:#6c6c76;
 --line:rgba(30,27,75,.10);--line2:rgba(30,27,75,.06);--fill:rgba(79,70,229,.06);
@@ -217,26 +217,51 @@ header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padd
 .lift{margin-top:-60px}
 .mast h1.bui-h1{font-size:46px}
 @media (max-width:600px){.mast h1.bui-h1{font-size:34px}}
+/* 三分頁切換：hero 內的膠囊分頁列 */
+.tabs{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);max-width:560px}
+.tabs a{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;font-size:13.5px;font-weight:600;line-height:1.2;color:#fff;padding:8px 6px;border-radius:999px;white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
+.tabs a .n{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+@media (hover:hover){.tabs a:hover{background:rgba(255,255,255,.18);text-decoration:none}}
+.tabs a[aria-selected="true"]{background:#fff;color:#1d1d1f}
+.tabs a[aria-selected="true"] .n{opacity:.7}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-theme="light"]) .tabs a[aria-selected="true"]{color:#111827;background:#f4f4f8}}:root[data-theme="dark"]:not([data-theme="light"]) .tabs a[aria-selected="true"]{color:#111827;background:#f4f4f8}:root[data-theme="dark"] .tabs a[aria-selected="true"]{color:#111827;background:#f4f4f8}
+@media (max-width:420px){.tabs{gap:4px;padding:3px}.tabs a{font-size:12.5px;padding:8px 2px;gap:3px}}
+@media (max-width:340px){.tabs a{font-size:11.5px}}
+[role="tabpanel"][hidden]{display:none}
+/* 晨報：日期清單 */
 ul.issues{list-style:none;margin:0;padding:0;overflow:hidden}
 ul.issues li+li{border-top:1px solid var(--line2)}
 ul.issues a{display:flex;align-items:center;gap:10px;padding:14px 20px;color:var(--text);font-variant-numeric:tabular-nums}
 ul.issues a::after{content:"";width:7px;height:7px;border-top:1.5px solid var(--faint);border-right:1.5px solid var(--faint);transform:rotate(45deg);margin-left:auto;flex:none}
 ul.issues .d{font-weight:600}
-ul.issues .badge{font-size:12px;font-weight:700;color:#be185d;background:rgba(219,39,119,.10);border-radius:999px;padding:1px 10px}
+.badge{font-size:12px;font-weight:700;color:#be185d;background:rgba(219,39,119,.10);border-radius:999px;padding:1px 10px;white-space:nowrap}
+ul.issues .ver{font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}
 @media (hover:hover){ul.issues a:hover{background:var(--fill);text-decoration:none}}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ul.issues .badge{color:#f9a8d4;background:rgba(244,114,182,.16)}}:root[data-theme="dark"] ul.issues .badge{color:#f9a8d4;background:rgba(244,114,182,.16)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not([data-theme="light"]) .badge{color:#f9a8d4;background:rgba(244,114,182,.16)}}:root[data-theme="dark"]:not([data-theme="light"]) .badge{color:#f9a8d4;background:rgba(244,114,182,.16)}:root[data-theme="dark"] .badge{color:#f9a8d4;background:rgba(244,114,182,.16)}
 @media (max-width:600px){ul.issues a{padding:13px 16px}}
+/* 職業別／主題專區：每天一張卡＋膠囊連結 */
+.days{display:grid;gap:12px}
+.day{padding:14px 18px 16px}
+.day .dh{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;line-height:1.2;color:var(--text);background:var(--fill);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap;text-decoration:none;transition:border-color .15s,background .15s}
+@media (hover:hover){.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}}
+@media (max-width:600px){.day{padding:13px 14px 14px}.chip{font-size:13.5px;padding:8px 12px}}
+.empty{padding:18px 20px;color:var(--muted)}
 </style><meta name="author" content="@OscarHuangDev"><meta name="theme-color" content="#4338ca"></head>
 <body id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
 <div class="bui-top"><p class="kicker">Daily Briefing</p><nav class="bui-nav" aria-label="網站導覽"><a href="./">首頁</a><a href="daily-v2/">晨報</a><a href="jobs/">職業別</a><a href="archive.html" aria-current="page">歷期</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
-<h1 class="bui-h1">歷期晨報</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>共 43 期</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
+<h1 class="bui-h1">歷期總覽</h1>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>晨報 43 期</span><span>職業別 6 天</span><span>主題專區 2 天</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
+<div class="tabs" role="tablist" aria-label="歷期分類"><a href="#daily" role="tab" id="tab-daily" aria-controls="panel-daily" aria-selected="true" tabindex="0">📰 晨報 <span class="n">(43)</span></a><a href="#jobs" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="false" tabindex="-1">💼 職業別 <span class="n">(6天)</span></a><a href="#zones" role="tab" id="tab-zones" aria-controls="panel-zones" aria-selected="false" tabindex="-1">🏷️ 主題專區 <span class="n">(2天)</span></a></div>
 </div></div></header>
 <main id="main"><div class="wrap lift">
+<div role="tabpanel" id="panel-daily" aria-labelledby="tab-daily">
 <ul class="issues panel">
-<li><a href="daily-v2/2026-12-12.html"><span class="d">2026-12-12（週六）</span><span class="badge">最新</span></a></li>
-<li><a href="daily-v2/2026-12-11.html"><span class="d">2026-12-11（週五）</span></a></li>
+<li><a href="daily-v2/2026-12-12.html"><span class="d">2026-12-12（週六）</span><span class="badge">最新</span><span class="ver">新版</span></a></li>
+<li><a href="daily-v2/2026-12-11.html"><span class="d">2026-12-11（週五）</span><span class="ver">新版</span></a></li>
 <li><a href="2026-12-10.html"><span class="d">2026-12-10（週四）</span></a></li>
 <li><a href="2026-12-09.html"><span class="d">2026-12-09（週三）</span></a></li>
 <li><a href="2026-12-08.html"><span class="d">2026-12-08（週二）</span></a></li>
@@ -279,10 +304,48 @@ ul.issues .badge{font-size:12px;font-weight:700;color:#be185d;background:rgba(21
 <li><a href="2026-10-31.html"><span class="d">2026-10-31（週六）</span></a></li>
 <li><a href="2026-10-30.html"><span class="d">2026-10-30（週五）</span></a></li>
 </ul>
+</div>
+<div role="tabpanel" id="panel-jobs" aria-labelledby="tab-jobs" hidden>
+<div class="days">
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-12（週六）</span><span class="badge">最新</span></h2><div class="chips"><a class="chip" href="jobs/2026-12-12/fangzhong-sales.html">🏠 房仲</a><a class="chip" href="jobs/2026-12-12/insurance-sales.html">🛡️ 保險</a><a class="chip" href="jobs/2026-12-12/pet-sales.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-12/loan-sales.html">💳 信貸</a><a class="chip" href="jobs/2026-12-12/marketing-sales.html">📣 行銷</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-11（週五）</span></h2><div class="chips"><a class="chip" href="jobs/2026-12-11/fangzhong-sales.html">🏠 房仲</a><a class="chip" href="jobs/2026-12-11/insurance-sales.html">🛡️ 保險</a><a class="chip" href="jobs/2026-12-11/pet-sales.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-11/loan-sales.html">💳 信貸</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-10（週四）</span></h2><div class="chips"><a class="chip" href="jobs/2026-12-10/fangzhong-sales.html">🏠 房仲</a><a class="chip" href="jobs/2026-12-10/insurance-sales.html">🛡️ 保險</a><a class="chip" href="jobs/2026-12-10/pet-sales.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-10/loan-sales.html">💳 信貸</a><a class="chip" href="jobs/2026-12-10/loan-consumer.html">🙋 信貸個人</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-09（週三）</span></h2><div class="chips"><a class="chip" href="jobs/2026-12-09/fangzhong-sales.html">🏠 房仲</a><a class="chip" href="jobs/2026-12-09/insurance-sales.html">🛡️ 保險</a><a class="chip" href="jobs/2026-12-09/pet-sales.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-09/loan-sales.html">💳 信貸</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-03（週四）</span></h2><div class="chips"><a class="chip" href="jobs/2026-12-03/fangzhong-sales.html">🏠 房仲</a><a class="chip" href="jobs/2026-12-03/insurance-sales.html">🛡️ 保險</a><a class="chip" href="jobs/2026-12-03/pet-sales.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-03/loan-sales.html">💳 信貸</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-01（週二）</span></h2><div class="chips"><a class="chip" href="jobs/fangzhong.html">🏠 房仲</a><a class="chip" href="jobs/insurance.html">🛡️ 保險</a><a class="chip" href="jobs/pet.html">🐾 寵物</a><a class="chip" href="jobs/2026-12-01/loan-sales.html">💳 信貸</a></div></section>
+</div>
+</div>
+<div role="tabpanel" id="panel-zones" aria-labelledby="tab-zones" hidden>
+<div class="days">
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-12（週六）</span><span class="badge">最新</span></h2><div class="chips"><a class="chip" href="daily-v2/zones/ai/2026-12-12.html">🤖 AI</a><a class="chip" href="daily-v2/zones/sec/2026-12-12.html">🔐 資安</a><a class="chip" href="daily-v2/zones/mkt/2026-12-12.html">📈 股市</a><a class="chip" href="daily-v2/zones/world/2026-12-12.html">🌍 國際</a><a class="chip" href="daily-v2/zones/chain/2026-12-12.html">⛓️ 區塊鏈</a><a class="chip" href="daily-v2/zones/social/2026-12-12.html">🔥 社群熱議</a><a class="chip" href="daily-v2/zones/ai-practice/2026-12-12.html">🛠️ AI 實戰</a></div></section>
+<section class="day panel"><h2 class="dh"><span class="d">2026-12-11（週五）</span></h2><div class="chips"><a class="chip" href="daily-v2/zones/ai/2026-12-11.html">🤖 AI</a><a class="chip" href="daily-v2/zones/sec/2026-12-11.html">🔐 資安</a><a class="chip" href="daily-v2/zones/mkt/2026-12-11.html">📈 股市</a><a class="chip" href="daily-v2/zones/world/2026-12-11.html">🌍 國際</a><a class="chip" href="daily-v2/zones/chain/2026-12-11.html">⛓️ 區塊鏈</a><a class="chip" href="daily-v2/zones/social/2026-12-11.html">🔥 社群熱議</a><a class="chip" href="daily-v2/zones/ai-practice/2026-12-11.html">🛠️ AI 實戰</a></div></section>
+</div>
+</div>
 </div></main>
 <footer class="foot"><div class="wrap">
-<div class="colophon bui-colophon" id="page-bottom"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>歷期晨報・共 43 期・最新 2026-12-12</span><a class="bui-up" href="#top" data-bui-top aria-label="回到頁面頂端">↑ 回頂部</a></div>
+<div class="colophon bui-colophon" id="page-bottom"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>歷期總覽・晨報 43 期・職業別 6 天・主題專區 2 天</span><a class="bui-up" href="#top" data-bui-top aria-label="回到頁面頂端">↑ 回頂部</a></div>
 </div></footer>
+<script>/* 歷期三分頁：#daily／#jobs／#zones */
+(function(){
+var d=document,tabs=[].slice.call(d.querySelectorAll('.tabs [role="tab"]'));
+if(!tabs.length)return;
+var keys=tabs.map(function(t){return t.getAttribute('href').slice(1);});
+function show(k,focus){if(keys.indexOf(k)<0)k=keys[0];
+ tabs.forEach(function(t,i){var on=keys[i]===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+  var p=d.getElementById('panel-'+keys[i]);if(p)p.hidden=!on;if(on&&focus)t.focus();});}
+function fromHash(){var h=(location.hash||'').slice(1);if(!h||keys.indexOf(h)>=0)show(h);}
+tabs.forEach(function(t,i){
+ t.addEventListener('click',function(e){e.preventDefault();var k=keys[i];show(k);
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+k);}catch(x){}});
+ t.addEventListener('keydown',function(e){var n=null;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+  else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;
+  if(n===null)return;e.preventDefault();var k=keys[n];show(k,true);
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+k);}catch(x){}});});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+})();
+</script>
 <script>/* briefing-ui/ui.js — 零依賴：深淺色切換、↓底部／↑回頂部、本頁跳轉列（邊緣淡出＋scroll-spy）、資料來源 <dialog>。 */
 (function(){
 var d=document,root=d.documentElement;
