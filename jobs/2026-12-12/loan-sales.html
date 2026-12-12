@@ -323,18 +323,6 @@ ul.skim2 .skdb ul{margin:0 0 6px;padding-left:1.3em}
 /* ═══ briefing-ui components（2026-12-12 定案：三層 hero、毛玻璃頂列、本頁跳轉、資料來源彈窗、來源卡片、靜態回頂部）═══ */
 :root[data-theme="dark"]{color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
-/* Tier 1：頂列（kicker ＋ 唯一的毛玻璃分段列） */
-.bui-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
-.bui-top .kicker{margin:0}
-.bui-nav{margin-left:auto;display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
-.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important;border-top-left-radius:0;border-bottom-left-radius:0}
-.bui-nav>*:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
-.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.14)}
-.bui-nav>.bui-theme{font-size:13px;padding:5px 11px}
-@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
-.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
-@media (max-width:480px){.bui-top{row-gap:9px}.bui-nav{margin-left:0}.bui-nav>a{padding:6px 10px}}
 /* Tier 2：標題下的安靜資訊列（無框、無 emoji、細點分隔） */
 .mast h1.bui-h1{margin:0}
 .bui-meta{margin:12px 0 0;overflow:hidden;font-size:14px;line-height:1.75;color:rgba(255,255,255,.84)}
@@ -415,12 +403,29 @@ footer.foot{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 @media print{.bui-nav,.bui-util,nav.toc.jump,.bui-up,dialog.bui-dlg{display:none!important}}
 .bui-mrow>.bui-br+*::before{visibility:hidden}
 
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important;border-top-left-radius:0;border-bottom-left-radius:0}
+.bui-nav>*:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:flex-start;gap:10px}.bui-nav{margin:0}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+
 .th-src{--sa:var(--faint)}
 #skim-h,#upc-h{scroll-margin-top:64px}
 </style></head>
 <body class="th-loan" id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
-<div class="bui-top"><p class="kicker">Personal Loan Sales Daily · Sales</p><nav class="bui-nav" aria-label="網站導覽"><a href="../../">網站首頁</a><a href="../../jobs/" aria-current="page">職業別日報</a><a href="../../archive.html">歷期晨報</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
+<div class="bui-top"><p class="kicker">Personal Loan Sales Daily · Sales</p><nav class="bui-nav" aria-label="網站導覽"><a href="../../">首頁</a><a href="../../daily-v2/">晨報</a><a href="../../jobs/" aria-current="page">職業別</a><a href="../../archive.html">歷期</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
 <h1 class="bui-h1">信貸業務日報</h1>
 <div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 12 日（週六）</span><span>截至 07:56（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><!--dn date="2026-12-12" slug="loan" up="../"--><a href="../2026-12-11/loan-sales.html" rel="prev" aria-label="前一天 2026-12-11">‹ 12/11</a><!--/dn--><button type="button" data-bui-sources aria-haspopup="dialog" aria-controls="bui-srcdlg">資料來源</button><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
 <p class="bui-purpose">給信貸業務：今天的銀行方案、利率環境與社群消息，可以跟客戶聊的新話題。</p>

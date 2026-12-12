@@ -386,10 +386,26 @@ html.dlg-open{overflow:hidden}
 .hmeta a:focus-visible,.hmeta button:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
 .zbar{margin-top:26px!important}
 @media (max-width:480px){.hmeta{flex-direction:column;align-items:flex-start;gap:0}.hmeta .hm-r{margin-left:-0px}}
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important;border-top-left-radius:0;border-bottom-left-radius:0}
+.bui-nav>*:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:flex-start;gap:10px}.bui-nav{margin:0}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
 </style></head>
 <body class="th-chain" id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
-<div class="topline"><p class="kicker">主題專區</p><nav class="backlinks" aria-label="網站其他頁面"><a href="../../../">網站首頁</a><a href="../../../jobs/">職業別日報</a><a href="../../../archive.html">歷期晨報</a><button type="button" class="themebtn" aria-label="切換深色／淺色模式" title="切換深色／淺色模式"><span aria-hidden="true">🌙</span></button></nav></div>
+<div class="bui-top"><p class="kicker">主題專區</p><nav class="bui-nav" aria-label="網站導覽"><a href="../../../">首頁</a><a href="../../../daily-v2/" aria-current="page">晨報</a><a href="../../../jobs/">職業別</a><a href="../../../archive.html">歷期</a><button type="button" class="bui-theme themebtn" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
 <div class="titlerow"><h1>⛓️ 區塊鏈專區</h1><!--dn--><span class="dn" data-date="2026-12-11" data-zone="chain"><a href="2026-12-12.html" rel="next" aria-label="後一天 2026-12-12">12/12 ›</a></span><!--/dn--></div>
 <div class="hmeta"><span class="hm-l"><span>2026/12/11（五）UTC+8</span><i aria-hidden="true">·</i><a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span class="hm-r"><button type="button" class="srcopen" aria-haspopup="dialog" aria-controls="srcdlg">資料來源</button><i aria-hidden="true">·</i><a class="tobottom" href="#page-bottom" aria-label="跳到頁面最底部">↓ 底部</a></span></div><nav class="topnav zbar" aria-label="主題"><a href="../../index.html">📰 今日</a><a href="../../zones/ai/index.html">🤖 AI</a><a href="../../zones/sec/index.html">🔐 資安</a><a href="../../zones/mkt/index.html">📈 股市</a><a href="../../zones/world/index.html">🌍 國際</a><a href="../../zones/chain/index.html" aria-current="page">⛓️ 區塊鏈</a><a href="../../zones/social/index.html">🔥 社群熱議</a><a href="../../zones/ai-practice/index.html">🛠️ AI 實戰</a></nav>
 </div></div></header>
