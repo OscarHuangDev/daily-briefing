@@ -195,6 +195,8 @@ footer.foot{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-pills a[aria-current="page"]{color:#111827}:root:not([data-theme="light"]) .bui-scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .bui-scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}:root:not([data-theme="light"]) .bui-scard .st.bad{background:rgba(248,113,113,.15);color:#fca5a5}}:root[data-theme="dark"] .bui-pills a[aria-current="page"]{color:#111827}:root[data-theme="dark"] .bui-scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .bui-scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}:root[data-theme="dark"] .bui-scard .st.bad{background:rgba(248,113,113,.15);color:#fca5a5}
 @media print{.bui-nav,.bui-util,nav.toc.jump,.bui-up,dialog.bui-dlg{display:none!important}}
 .bui-mrow>.bui-br+*::before{visibility:hidden}
+/* 更新時間：數字等寬、與日期同色，不另做框線或色塊 */
+.bui-upd{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 
 header.mast .band{padding-top:48px}
@@ -287,7 +289,7 @@ ul.issues .h{color:var(--muted);font-size:14.5px;overflow:hidden;text-overflow:e
 <header class="mast"><div class="band"><div class="wrap">
 <div class="bui-top"><p class="kicker">Daily Briefing</p><nav class="bui-nav" aria-label="網站導覽"><a href="./" aria-current="page">首頁</a><a href="daily-v2/">晨報</a><a href="jobs/">職業別</a><a href="archive.html">歷期</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
 <h1 class="bui-h1">每日晨報</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span>台北時間（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span><time class="bui-upd" data-upd datetime="2026-12-13T10:46:00+08:00">更新時間：2026-12-13 10:46 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
 <p class="bui-purpose">每天早上 7 點，把過去 24 小時最重要的新聞讀完。</p>
 <p class="bui-lead">整理 AI、資安、股市、國際、區塊鏈與社群熱議，用白話說明影響，每則附原始連結。</p>
 </div></div></header>

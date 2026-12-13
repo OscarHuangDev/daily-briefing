@@ -277,6 +277,8 @@ footer.foot{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-pills a[aria-current="page"]{color:#111827}:root:not([data-theme="light"]) .bui-scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .bui-scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}:root:not([data-theme="light"]) .bui-scard .st.bad{background:rgba(248,113,113,.15);color:#fca5a5}}:root[data-theme="dark"] .bui-pills a[aria-current="page"]{color:#111827}:root[data-theme="dark"] .bui-scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .bui-scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}:root[data-theme="dark"] .bui-scard .st.bad{background:rgba(248,113,113,.15);color:#fca5a5}
 @media print{.bui-nav,.bui-util,nav.toc.jump,.bui-up,dialog.bui-dlg{display:none!important}}
 .bui-mrow>.bui-br+*::before{visibility:hidden}
+/* 更新時間：數字等寬、與日期同色，不另做框線或色塊 */
+.bui-upd{font-variant-numeric:tabular-nums;white-space:nowrap}
 
 
 header.mast .band{padding-top:48px}
@@ -303,7 +305,7 @@ header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padd
 <header class="mast"><div class="band"><div class="wrap">
 <div class="bui-top"><p class="kicker">Personal Loan Daily · 個人版</p><nav class="bui-nav" aria-label="網站導覽"><a href="../">首頁</a><a href="../daily-v2/">晨報</a><a href="../jobs/" aria-current="page">職業別</a><a href="../archive.html">歷期</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
 <h1 class="bui-h1">貸款生活日報・個人版</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 10 日（週四）</span><span>截至 09:18（UTC+8）</span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><button type="button" data-bui-sources aria-haspopup="dialog" aria-controls="bui-srcdlg">資料來源</button><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 10 日（週四）</span><span><time class="bui-upd" data-upd datetime="2026-12-10T09:18:00+08:00">更新時間：2026-12-10 09:18 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><button type="button" data-bui-sources aria-haspopup="dialog" aria-controls="bui-srcdlg">資料來源</button><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
 <p class="bui-purpose">給：有貸款或打算借錢的你。你是貸款業務？<a href="loan-sales.html">切換到業務版 →</a></p>
 <p class="bui-lead">依貸款類別整理近 7 天對你有幫助的新消息：發生什麼、對你來說有什麼機會或變化，以及必要的小提醒。另有社群消息區，內容為社群消息・僅供參考。</p>
 <nav class="bui-pills" aria-label="切換職業" style="--bui-cols:3"><a href="index.html">🗂️ 總覽</a><a href="fangzhong-sales.html">🏠 房仲</a><a href="insurance-sales.html">🛡️ 保險</a><a href="pet-sales.html">🐾 寵物</a><a href="loan-sales.html">💳 信貸</a><a href="marketing-sales.html">📣 行銷</a><a href="loan-consumer.html" aria-current="page">🙋 信貸個人</a></nav>
