@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>🔐 資安專區</title><style>
+:root{
+  --bg:#f4f5fb; --panel:#ffffff; --text:#1d1d1f; --text2:#3f3f46; --muted:#62626b; --faint:#6c6c76;
+  --line:rgba(30,27,75,.10); --line2:rgba(30,27,75,.06); --fill:rgba(79,70,229,.06);
+  --accent:#4f46e5; --accent-soft:rgba(79,70,229,.08); --up:#d92d20; --down:#067647;
+  --nav:rgba(250,250,255,.80); --shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+  --act-bg:#fff6e6; --act-line:#f59e0b; --act-label:#9a4b00;
+  --band:linear-gradient(120deg,#4338ca 0%,#7c3aed 32%,#c026d3 62%,#f97316 100%);
+  --sa:#4f46e5; --sa-text:#4f46e5; --sa-soft:rgba(79,70,229,.09);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }}:root[data-theme="dark"]{
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }
+.th-ai{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-sec{--sa:#e5484d;--sa-text:#c62a2f;--sa-soft:rgba(229,72,77,.09)}
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-chain{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-meme{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root:not([data-theme="light"]) .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root:not([data-theme="light"]) .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}}:root[data-theme="dark"] .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root[data-theme="dark"] .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root[data-theme="dark"] .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+.subpill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sub-bg);color:var(--sub-text);white-space:nowrap;letter-spacing:.02em}
+.sub-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+.sub-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+.hd-chips{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.topic{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--top-bg);color:var(--top-text);white-space:nowrap;letter-spacing:.02em}
+.topic-celeb{--top-bg:rgba(180,130,20,.12);--top-text:#92650a}
+.topic-pol{--top-bg:rgba(185,28,28,.10);--top-text:#b42318}
+.topic-ent{--top-bg:rgba(190,24,93,.10);--top-text:#be185d}
+.topic-sport{--top-bg:rgba(21,128,61,.10);--top-text:#15803d}
+.topic-tech{--top-bg:rgba(3,105,161,.10);--top-text:#0369a1}
+.topic-life{--top-bg:rgba(13,148,136,.10);--top-text:#0f766e}
+.topic-odd{--top-bg:rgba(124,45,18,.10);--top-text:#9a3412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root:not([data-theme="light"]) .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root:not([data-theme="light"]) .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root:not([data-theme="light"]) .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root:not([data-theme="light"]) .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root:not([data-theme="light"]) .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root:not([data-theme="light"]) .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}}:root[data-theme="dark"] .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root[data-theme="dark"] .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root[data-theme="dark"] .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root[data-theme="dark"] .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root[data-theme="dark"] .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root[data-theme="dark"] .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root[data-theme="dark"] .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--fill);padding:.08em .35em;border-radius:5px;word-break:break-all}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:0}
+.band{background:var(--band);color:#fff;padding:52px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.mast .dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mast .dateline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .pre{margin-top:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.mast .pre p{margin:2px 0}
+.mast .pre code{background:rgba(255,255,255,.18);color:#fff}
+.mast .legend{color:rgba(255,255,255,.85)}
+.mast .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.6)}
+.lift{margin-top:-64px;position:relative;z-index:2}
+/* summary panels */
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px}
+.brief h2,.actions summary{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0}
+ol.hl li{border-top:1px solid var(--line2)}
+ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:12px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}
+ol.hl a:hover .t{color:var(--accent)}
+ol.hl .s{padding-top:3px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);white-space:nowrap}
+ol.hl .t{font-size:16px;font-weight:500;line-height:1.55}
+.actions{margin:0 0 8px;padding:0 22px}
+.actions summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:16px 0}
+.actions summary::-webkit-details-marker{display:none}
+.actions summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .2s}
+.actions[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.actions summary .c{font-weight:600;color:var(--act-label);background:var(--act-bg);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.actions summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act-line)}
+.actions ul{list-style:none;margin:0 0 12px;padding:0}
+.actions li{border-top:1px solid var(--line2);padding:11px 0;font-size:14.5px;line-height:1.65}
+.actions li a{color:var(--text);font-weight:600}
+.actions li a:hover{color:var(--accent)}
+.actions li .s{display:block;margin-bottom:3px}
+.actions li p{margin:2px 0 0;color:var(--text2)}
+
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a[aria-current="true"]{color:var(--sa-text);border-bottom-color:var(--sa);font-weight:600}
+nav.toc li:not([class^="th-"]){--sa-text:var(--text);--sa:var(--text)}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px;opacity:.9}
+nav.toc li:last-child a::before{display:none}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;font-weight:400}
+
+/* sections */
+main{padding-bottom:24px}
+section.sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-head .idx{color:#0c0c14;background:var(--sa)}}:root[data-theme="dark"] .sec-head .idx{color:#0c0c14;background:var(--sa)}
+.sec-head h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--text)}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.sec-head .cnt a{color:var(--faint);margin-left:10px}
+h3.grp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sa-text);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp:first-of-type{margin-top:4px}
+h3.grp .grpc{display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sub-bg,var(--sa-soft));color:var(--sub-text,var(--sa-text))}
+h3.grp.grp-tw,h3.grp.grp-world{letter-spacing:0}
+h3.grp.grp-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+h3.grp.grp-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+dl.f .say dt{color:var(--muted);background:transparent;border:1px dashed var(--line);padding:0 8px}
+.card .hd .subpill{flex:none}
+p.intro{margin:0 0 16px;font-size:15.5px;color:var(--text2);line-height:1.75;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+
+/* cards */
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);font-variant-numeric:tabular-nums;min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;letter-spacing:.005em;overflow-wrap:anywhere}
+.card .lede{margin:-6px 0 0;color:var(--text2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.card .meta .dot{color:var(--faint)}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;color:var(--text);overflow-wrap:anywhere}
+dl.f dd p{margin:0}
+dl.f dd p+p{margin-top:4px}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--sa-text);background:var(--sa-soft)}
+.tag.rep{background:transparent;border:1px dashed var(--line);font-weight:500}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+ul.links li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 0}
+ul.links a{overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links a{color:var(--sa-text)}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+.legend{margin-top:10px;font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+
+/* market tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;margin:0 0 16px}
+.mkt{box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.mkt thead th{background:var(--sa-soft);color:var(--sa-text)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.mkt td{font-variant-numeric:tabular-nums}
+.mkt td.v{font-weight:600;white-space:nowrap}
+.mkt td.ch{white-space:nowrap}
+.mkt .k{font-weight:600;color:var(--text);font-size:14px;letter-spacing:0;white-space:nowrap}
+.mkt td.m{color:var(--muted);font-size:13px}
+.mkt td.m a{color:var(--muted)}
+td.up{color:var(--up)} td.down{color:var(--down)} td.na{color:var(--faint);font-style:italic}
+.mkt-note{display:none;font-size:12px;color:var(--faint);margin:0;padding:10px 16px 12px;border-top:1px solid var(--line2)}
+.mkt-note a{color:var(--muted)}
+
+/* footer */
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:36px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.srcs.fail span{color:var(--up);border-radius:10px}
+footer .tablewrap{margin-top:8px}
+footer table{font-size:13px}
+footer ul{padding-left:18px;margin:4px 0}
+.colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .mast h1{font-size:34px}
+  .brief{padding:4px 18px}
+  .band{padding:38px 0 84px}
+  .lift{margin-top:-60px}
+  .actions{padding:0 18px}
+  ol.hl a{grid-template-columns:1fr;gap:0;padding:11px 0}
+  ol.hl .s{padding:0 0 4px}
+  ol.hl .t{font-size:15.5px}
+  nav.toc{margin-top:16px}
+  nav.toc ol{padding:0 8px}
+  nav.toc a{padding:12px 9px 10px;font-size:14px}
+  section.sec{padding-top:36px}
+  .sec-head h2{font-size:26px}
+  .grid{gap:12px}
+  article.card{padding:18px 18px 14px;border-radius:16px}
+  .card h3{font-size:17px}
+  dl.f dd{font-size:15.5px}
+  /* market tables become stacked rows */
+  .mkt table,.mkt tbody{display:block}
+  .mkt thead{display:none}
+  .mkt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:1px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+  .mkt tr:last-child{border-bottom:none}
+  .mkt th,.mkt td{border:none;padding:0}
+  .mkt .k{grid-row:1;grid-column:1;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:0;white-space:normal}
+  .mkt td.v{grid-row:1;grid-column:2/4;text-align:right;font-size:15px}
+  .mkt td.m{grid-row:2;grid-column:1;font-size:12px}
+  .mkt td.c2{grid-row:2;grid-column:2;text-align:right;font-size:13px}
+  .mkt td.c3{grid-row:2;grid-column:3;text-align:right;font-size:13px}
+  .mkt td.srcc{display:none}
+  .mkt .mkt-note{display:block}
+  footer .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 10px}
+}
+@media print{nav.toc,.actions{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+.th-world{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}}:root[data-theme="dark"] .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}
+.unv{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(219,39,119,.10);color:#be185d;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}}:root[data-theme="dark"] .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}
+.more{margin-top:2px;font-size:14px;font-weight:600}
+ul.hl2{list-style:none;margin:0 0 8px;padding:0 18px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+ul.hl2 li{border-top:1px solid var(--line2);padding:10px 0;font-size:15px;line-height:1.6}
+ul.hl2 li:first-child{border-top:none}
+ul.hl2 .m{display:block;font-size:12.5px;color:var(--faint)}
+.jobs li a{font-weight:600}
+.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 10px}
+.topline .kicker{margin:0}
+.backlinks{margin:0 0 0 auto;display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.backlinks a{display:inline-flex;align-items:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.backlinks a+a{border-left:1px solid rgba(255,255,255,.16);border-top-left-radius:0;border-bottom-left-radius:0}
+.backlinks a:hover,.backlinks a:focus-visible{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+@media (max-width:480px){.topline{align-items:center;row-gap:9px}.backlinks{margin-left:0}.backlinks a{padding:6px 10px;font-size:12px}}
+/* ── 2026-12-12 UI/UX：一組主題列、精簡跳轉列、區塊標題帶完整專區連結、資料來源卡片 ── */
+.topnav.zbar{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.zbar a{font-size:13px;padding:4px 12px;gap:5px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30)}
+.zbar a[aria-current="page"]{background:#fff;color:#3730a3;border-color:#fff}
+.mast .dateline{font-size:14px}
+nav.toc.jump a{padding:10px 9px 9px;font-size:13px}
+nav.toc.jump a::before{width:6px;height:6px}
+nav.toc.jump .lbl{align-self:center;font-size:11.5px;color:var(--faint);padding:0 4px 0 6px;white-space:nowrap;letter-spacing:.04em}
+.sec-head{flex-wrap:wrap;gap:8px 12px}
+.sec-head h2 small{font-size:.55em;font-weight:600;color:var(--faint);margin-left:8px;letter-spacing:0}
+.sec-head .zlink{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--sa-text);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.sec-head .zlink:hover{text-decoration:none;border-color:var(--sa)}
+.intro.legend{font-size:13px;color:var(--faint);margin:0 0 18px}
+.foot h2{font-size:20px;margin:0 0 6px;color:var(--text)}
+.fsum{margin:0 0 14px;color:var(--muted);line-height:1.65}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0 0 12px}
+.scard{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow);min-width:0}
+.scard .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;color:var(--text);font-size:13.5px;line-height:1.35}
+.scard .st{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(22,163,74,.12);color:#15803d}
+.scard .st.warn{background:rgba(217,119,6,.14);color:#b45309}
+.scard .sn{font-size:21px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+.scard .sn small{font-size:11.5px;font-weight:500;color:var(--faint);margin-left:4px}
+.scard .sn.sm{font-size:16px}
+.scard p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.foot details.fd{margin:10px 0;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:0 14px}
+.foot details.fd summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--text);font-size:14px}
+.foot details.fd .tablewrap{margin:0 0 10px}
+.fnote{margin:0 0 12px;font-size:12.5px;color:var(--faint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .zbar a[aria-current="page"]{color:#312e81}:root:not([data-theme="light"]) .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}}:root[data-theme="dark"] .zbar a[aria-current="page"]{color:#312e81}:root[data-theme="dark"] .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+@media (max-width:760px){
+ .zbar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .zbar a{justify-content:center;padding:5px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+ .sec-head{padding:12px 14px}.sec-head h2{font-size:21px}
+ .sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard{padding:10px 11px}.scard .sn{font-size:18px}
+}
+@media (max-width:760px){.grid{grid-template-columns:1fr}ol.hl a{grid-template-columns:1fr;gap:2px}.mast h1{font-size:34px}}
+
+/* ── 2026-12-12 polish ── */
+nav.toc.jump ol{position:relative}
+nav.toc.jump a{transition:color .15s,border-color .15s}
+nav.toc.jump a.active{color:var(--sa-text);border-bottom-color:var(--sa)}
+nav.toc.jump.fr ol{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav.toc.jump.fl ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+nav.toc.jump.fl.fr ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.zmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 20px}
+.zstat{display:inline-flex;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:5px 13px;box-shadow:var(--shadow)}
+.zstat span+span::before{content:"·";margin:0 7px;color:var(--faint)}
+.zstat b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;margin-right:2px}
+details.howto{font-size:12.5px;color:var(--faint)}
+details.howto summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;padding:5px 2px}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"▾";font-size:10px;opacity:.7}
+details.howto[open]{flex-basis:100%}
+details.howto[open] summary::after{content:"▴"}
+details.howto p{margin:2px 0 0;line-height:1.7}
+.scard .sh{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.scard .sn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scard .sn .st{flex-shrink:0;white-space:nowrap}
+.scard .sn{flex-wrap:wrap;row-gap:4px}
+.scard .sn .v{min-width:0}
+.scard .nw{white-space:nowrap}
+.scard p{text-wrap:pretty}
+.foot .fsum{text-wrap:pretty}
+table.btab td:nth-child(3),table.btab th:nth-child(3){white-space:nowrap;text-align:right}
+@media (min-width:761px){
+ .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sgrid .scard.d-full,.sgrid .scard.mk{grid-column:1/-1}
+ .sgrid .scard.d-two{grid-column:span 2}
+}
+@media (max-width:760px){
+ .sgrid .scard.m-full,.sgrid .scard.mk{grid-column:1/-1}
+}
+
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.foot .colophon{align-items:center}
+.foot .up{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s}
+@media (hover:hover){.foot .up:hover{border-color:var(--accent)}}
+.foot .up:focus-visible{border-color:var(--accent)}
+@media (max-width:760px){.foot .colophon{flex-wrap:wrap;gap:8px 12px}.foot .up{margin-left:auto}}
+.backlinks .themebtn{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:0 999px 999px 0;font-size:13px;line-height:1;cursor:pointer;transition:background .15s}
+@media (hover:hover){.backlinks .themebtn:hover{background:rgba(255,255,255,.18)}}
+.backlinks .themebtn:focus-visible{background:rgba(255,255,255,.18)}
+.backlinks a:first-of-type{border-top-left-radius:999px;border-bottom-left-radius:999px}
+
+dialog.srcdlg{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);width:min(94vw,760px);max-width:none;max-height:min(86vh,86dvh);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog.srcdlg[open]{display:flex;flex-direction:column}
+dialog.srcdlg::backdrop{background:rgba(8,8,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.srcdlg-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.srcdlg-hd h2{margin:0;font-size:18px;color:var(--text)}
+.srcdlg-x{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--text);font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.srcdlg-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px 22px;color:var(--muted);font-size:13.5px}
+.srcdlg-body .fsum{margin-top:0}
+html.dlg-open{overflow:hidden}
+@media (max-width:760px){dialog.srcdlg{width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.srcdlg-body{padding:14px 16px 20px}}
+
+/* ── calm hero: tier 2 = title + quiet meta strip, no pills ── */
+.mast .topline{margin-bottom:12px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0}
+.titlerow h1{margin:0}
+.dn{display:inline-flex;align-items:baseline;gap:14px;font-size:14px}
+.dn:empty{display:none}
+.dn a{color:rgba(255,255,255,.80);text-decoration:none;font-weight:600;padding:6px 2px;white-space:nowrap;transition:color .15s}
+@media (hover:hover){.dn a:hover{color:#fff}}
+.dn a:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;margin:10px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+.hmeta i{font-style:normal;opacity:.55;margin:0 7px}
+.hm-l,.hm-r{display:inline-flex;align-items:center;flex-wrap:wrap}
+.hmeta a,.hmeta button{color:rgba(255,255,255,.82);text-decoration:none;transition:color .15s}
+.hmeta button{appearance:none;-webkit-appearance:none;font:inherit;background:none;border:0;padding:6px 0;margin:0;cursor:pointer}
+.hmeta .hm-r a{padding:6px 0}
+@media (hover:hover){.hmeta a:hover,.hmeta button:hover{color:#fff}}
+.hmeta a:focus-visible,.hmeta button:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.zbar{margin-top:26px!important}
+@media (max-width:480px){.hmeta{flex-direction:column;align-items:flex-start;gap:0}.hmeta .hm-r{margin-left:-0px}}
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important;border-top-left-radius:0;border-bottom-left-radius:0}
+.bui-nav>*:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:flex-start;gap:10px}.bui-nav{margin:0}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style></head>
+<body class="th-sec" id="top"><a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<div class="bui-top"><p class="kicker">主題專區</p><nav class="bui-nav" aria-label="網站導覽"><a href="../../../">首頁</a><a href="../../../daily-v2/" aria-current="page">晨報</a><a href="../../../jobs/">職業別</a><a href="../../../archive.html">歷期</a><button type="button" class="bui-theme themebtn" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
+<div class="titlerow"><h1>🔐 資安專區</h1><!--dn--><span class="dn" data-date="2026-12-13" data-zone="sec"><a href="2026-12-12.html" rel="prev" aria-label="前一天 2026-12-12">‹ 12/12</a></span><!--/dn--></div>
+<div class="hmeta"><span class="hm-l"><span>2026/12/13（日）UTC+8</span><i aria-hidden="true">·</i><a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span class="hm-r"><button type="button" class="srcopen" aria-haspopup="dialog" aria-controls="srcdlg">資料來源</button><i aria-hidden="true">·</i><a class="tobottom" href="#page-bottom" aria-label="跳到頁面最底部">↓ 底部</a></span></div><nav class="topnav zbar" aria-label="主題"><a href="../../index.html">📰 今日</a><a href="../../zones/ai/index.html">🤖 AI</a><a href="../../zones/sec/index.html" aria-current="page">🔐 資安</a><a href="../../zones/mkt/index.html">📈 股市</a><a href="../../zones/world/index.html">🌍 國際</a><a href="../../zones/chain/index.html">⛓️ 區塊鏈</a><a href="../../zones/social/index.html">🔥 社群熱議</a><a href="../../zones/ai-practice/index.html">🛠️ AI 實戰</a></nav>
+</div></div></header>
+<div class="wrap lift"><section class="brief panel"><h2>本區今日 3 則</h2><ol class="hl"><li class="th-sec"><a href="#s-a998381d"><span class="s"><span class="pill">高危漏洞</span></span><span class="t">微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</span></a></li><li class="th-sec"><a href="#s-9fa45440"><span class="s"><span class="pill">事件</span></span><span class="t">HashiCorp 證實 HCP Terraform 遭入侵，部分客戶受影響，服務仍停擺</span></a></li><li class="th-sec"><a href="#s-3cf29d83"><span class="s"><span class="pill">事件</span></span><span class="t">Home Assistant 釋出 2026.12.2 緊急更新，修補 orjson 重大漏洞</span></a></li></ol></section></div><nav class="toc jump" aria-label="本頁段落"><ol><li class="lbl" aria-hidden="true">本頁</li><li class="th-sec"><a href="#sub-0">必修補<span class="n">9</span></a></li><li class="th-sec"><a href="#sub-1">AI 與開發工具安全<span class="n">5</span></a></li><li class="th-sec"><a href="#sub-2">台灣<span class="n">1</span></a></li><li class="th-sec"><a href="#sub-3">研究與 Bug bounty<span class="n">2</span></a></li><li class="th-sec"><a href="#sub-4">高危漏洞<span class="n">16</span></a></li><li class="th-sec"><a href="#sub-5">事件<span class="n">23</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav><main id="main" class="wrap th-sec"><div class="zmeta"><p class="zstat"><span><b>8</b> 則摘要</span><span><b>48</b> 則標題</span><span>12/12 06:00–12/13 06:34</span></p><details class="howto"><summary>閱讀說明</summary><p>資料視窗為台北時間 12/12 06:00 至 12/13 06:34。主題池中本主題 318 則，去重後 274 個事件；本頁列出 8 則摘要＋48 則標題，連結都已檢查。標「社群消息・僅供參考」的是社群貼文；「據報導」＝新聞提到該平台、但沒找到原始貼文。</p></details></div><section class="sec th-sec" id="sub-0"><div class="sec-head"><span class="idx">01</span><h2>必修補</h2><span class="cnt">9 則</span></div><h3 class="grp">其他 9 則（只列標題）</h3><ul class="hl2"><li id="s-607d8797"><a href="https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/" target="_blank" rel="noopener">Palo Alto Networks Unit 42 警告微軟 IIS 重大漏洞 NemesIIS 出現 AI 輔助攻擊 ｜ Palo Alto Networks Unit 42 ｜ 2026-12-12 ｜ 觀測到自動化掃描與人工滲透並存，CVE-2026-142748 與 CVE-2026-105519 均已遭利用。</a><span class="m">gemini・12/12 12:00</span></li><li id="s-07973040"><a href="https://www.twisa.org/news/2026-12-12-vite-active-exploitation/" target="_blank" rel="noopener">台灣資訊安全協會發布 Vite 開發伺服器重大漏洞（CVE-2026-140097）已遭利用警訊 ｜ 社團法人台灣資訊安全協會 ｜ 2026-12-12 ｜ 漏洞 CVSS 9.1 分，開發伺服器暴露於網路恐遭讀取檔案或遠端執行程式。</a><span class="m">gemini・12/12 12:00</span></li><li id="s-83b43bae"><a href="https://x.com/TheHackersNews/status/2131649657474552210" target="_blank" rel="noopener">🚨 UPDATE: CISA gives federal agencies just 3 days to patch the actively exploited Vite RCE flaw (CVE-2026-140097). Attacks began within 24 hours of CVE issuance, with hackers targeting AI API keys, cl</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 15:17</span></li><li id="s-290d4794"><a href="https://x.com/i/trending/2131130970581483910" target="_blank" rel="noopener">Microsoft Issues Emergency Patches for Actively Exploited IIS Vulnerabilities</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 21:50</span></li><li id="s-e1179c13"><a href="https://cyberq.tw/2026/12/12/two-of-the-three-vulnerabilities/" target="_blank" rel="noopener">微軟 IIS 與 .NET Framework 三個漏洞中兩個已遭利用，NemesIIS 波及逾 3,200 台伺服器 - https://cyberq.tw/</a><span class="m">https://cyberq.tw/・12/12 08:30</span></li><li id="s-e4813423"><a href="https://cyberq.tw/2026/12/12/windows-11-kb5143899-fixes-bluetooth/" target="_blank" rel="noopener">Windows 11 在四天內推出三個更新，KB5143899 修好藍牙通話，IIS 零時差漏洞要先補 - https://cyberq.tw/</a><span class="m">https://cyberq.tw/・12/12 12:03</span></li><li id="s-5e29f426"><a href="https://moonvoke.com/posts/security-certfr-2026-avi-1722-patch/" target="_blank" rel="noopener">Microsoft IIS 遠端程式碼執行漏洞 CVE-2026-105519 已遭利用，微軟發布安全更新 - moonvoke.com</a><span class="m">moonvoke.com・12/12 19:56</span></li><li id="s-5502a086"><a href="https://x.com/gooonamee/status/2131543210094989567" target="_blank" rel="noopener">🚨 Gooo | 資安防護 微軟緊急修補 IIS 高風險零日漏洞 CVE-2026-105519（CVSS 8.1），已遭野外積極利用！ 【重點】 ◆ 路徑等價性解析落差可繞過 https://t.co/1fsrfAED31 存取控制，甚至引發 RCE ◆ 影響 W... 原文出處：https://t.co/HQdqptR7Jn #資安警報 #MicrosoftIIS #CVE2026105519</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 08:14</span></li><li id="s-d5c5fd38"><a href="https://x.com/LuYuHao_Neil/status/2131751713493455072" target="_blank" rel="noopener">Vite 這次的漏洞值得花一分鐘確認：CVE-2026-140097，評分 9.1，美國 CISA 已經列進「已遭利用」清單。 問題出在開發用的 dev server。只在自己電腦上跑沒事；但如果為了讓手機或同事連進來，加了 --host、或把 https://t.co/OM2w7JkH8i 設成 0.0.0.0，外面的人不用登入就碰得到它。 自己檢查三個地方： ・package.json 裡 v</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 22:03</span></li></ul></section><section class="sec th-sec" id="sub-1"><div class="sec-head"><span class="idx">02</span><h2>AI 與開發工具安全</h2><span class="cnt">5 則</span></div><h3 class="grp">其他 5 則（只列標題）</h3><ul class="hl2"><li id="s-6978dedc"><a href="https://x.com/iml1s/status/2131639686846390745" target="_blank" rel="noopener">之前為了群暉 NAS 那波勒索病毒攻擊做的 synology-nas-cli，現在越做越像一套完整的 NAS 管理工具了 把 Repo 丟給 Claude Code、Codex、Cursor 或 Grok Bot，就能讓 AI Agent 直接透過 CLI 控制你的 NAS，不用自己一直進 DSM 網頁操作 最近在 DS920+ 上部署 GitLab，順便補了一堆功能 v1.5.0 新增 http</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 14:37</span></li><li id="s-9b3dc751"><a href="https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/" target="_blank" rel="noopener">AI-powered cyberattacks can be disrupted by Tetris, Breakout</a><span class="m">BleepingComputer・12/12 23:16</span></li><li id="s-b8d37619"><a href="https://github.com/advisories/GHSA-xv5j-cwgj-22r4" target="_blank" rel="noopener">GHSA-xv5j-cwgj-22r4 [critical] CircleCI MCP Server: Remote transport serves to unauthenticated non-browser clients when request auth is disabled (Host/Origin bypass)</a><span class="m">GitHub Security Advisories・12/12 06:26</span></li><li id="s-bfa27644"><a href="https://x.com/i/trending/2131857289556472244" target="_blank" rel="noopener">Attackers exploit NemesIIS CVE-2026-142748 in Microsoft IIS for remote code execution leading to ransomware and data theft</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/13 05:32</span></li><li id="s-fcb5a3df"><a href="https://nvd.nist.gov/vuln/detail/cve-2025-8387" target="_blank" rel="noopener">CVE-2025-8387 (CVSS 9.8)：The Zombify plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the zf_createFileFromChunks</a><span class="m">NVD（CVSS 嚴重）・12/12 10:19</span></li></ul></section><section class="sec th-sec" id="sub-2"><div class="sec-head"><span class="idx">03</span><h2>台灣</h2><span class="cnt">1 則</span></div><h3 class="grp">其他 1 則（只列標題）</h3><ul class="hl2"><li id="s-fddd7f39"><a href="https://www.cna.com.tw/news/aopl/202612120151.aspx" target="_blank" rel="noopener">菲律賓逮簽證詐嫌自稱台灣籍　代表處查證中</a><span class="m">中央社國際・12/12 18:28</span></li></ul></section><section class="sec th-sec" id="sub-3"><div class="sec-head"><span class="idx">04</span><h2>研究與 Bug bounty</h2><span class="cnt">2 則</span></div><h3 class="grp">其他 2 則（只列標題）</h3><ul class="hl2"><li id="s-e2b245a8"><a href="https://x.com/i/trending/2131775352082976961" target="_blank" rel="noopener">Security researcher exposes passport data of world leaders and celebrities by accessing immigration systems of six countries including Nigeria</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/13 00:54</span></li><li id="s-986fd24d"><a href="https://x.com/VitalikButerin/status/2131663586212606177" target="_blank" rel="noopener">One reason why these mandatory backdoor proposals are an even more awful idea now than before is that we&#x27;re currently going through a cybersecurity apocalypse, and lots of databases everywhere are get</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 16:12</span></li></ul></section><section class="sec th-sec" id="sub-4"><div class="sec-head"><span class="idx">05</span><h2>高危漏洞</h2><span class="cnt">16 則</span></div><div class="grid"><article class="card panel" id="s-a998381d"><div class="hd"><span class="no">01</span><h3>微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</h3></div><div class="meta"><span>12/12 18:10</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>微軟稱攻擊者利用 classic ASP.NET 的 NemesIIS 漏洞入侵後，用 ARTEX AI 框架搜尋 machine key 與資料庫帳密；報導稱全球逾 3,000 台伺服器受影響。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>竊得的 ASP.NET machine key 可讓攻擊者在修補後仍保有存取權。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>使用 IIS／ASP.NET 的管理者請立即套用微軟緊急更新，並在修補後輪換 machine key 與相關憑證。</p></dd></div></dl><div class="src"><div class="tags"><span class="tag">X</span></div><ul class="links"><li><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener">The Hacker News（12/12 18:10）</a><a href="https://cyberq.tw/2026/12/12/two-of-the-three-vulnerabilities/" target="_blank" rel="noopener">資安趨勢部落格 CyberQ（12/12）</a><a href="https://x.com/i/trending/2131857289556472244" target="_blank" rel="noopener">X 新聞彙整</a></li></ul></div></article><article class="card panel" id="s-69c4673e"><div class="hd"><span class="no">02</span><h3>六國移民與護照系統漏洞，研究者稱可查看名人與科技領袖護照資料</h3><span class="hd-chips"><span class="unv">社群消息・僅供參考</span></span></div><div class="meta"><span>12/12 21:01</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>研究者 Eaton Zveare 發現多國簽證系統漏洞，可看到哈利王子、比爾蓋茲等人的護照資料；漏洞據稱已修補。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>政府外包系統的資料保護仍有明顯缺口。</p></dd></div></dl><div class="src"><div class="tags"><span class="tag">Instagram</span><span class="tag">X</span></div><ul class="links"><li><a href="https://www.instagram.com/reel/Dg2XHqCNL58/" target="_blank" rel="noopener">Instagram @dw.chinese（12/12 21:01）</a><a href="https://x.com/i/trending/2131051099184677018" target="_blank" rel="noopener">X 新聞彙整</a></li></ul></div></article></div><h3 class="grp">其他 14 則（只列標題）</h3><ul class="hl2"><li id="s-e290408f"><a href="https://x.com/vxunderground/status/2131588982156767374" target="_blank" rel="noopener">Critical infrastructure is being targeted again. Inception ransomware group is extorting Pizza Hut. Remember that delivery driver, who delivered those two extra large pepperoni pizzas in the middle of</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 11:16</span></li><li id="s-a134540c"><a href="https://x.com/hkmrcash/status/2131599099036332135" target="_blank" rel="noopener">GitHub 4,300 個內部儲存庫Repositories遭到駭客複製外洩 #AI SI and U 每天追蹤全球 AI 與超級智慧SI https://t.co/lGKKI4ULgV GitHub 2026年12月10日剛公布的 2026年5月重大資安事件最終調查報告，事件核心經過是 GitHub 約有 4,300</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 11:56</span></li><li id="s-d6bfd779"><a href="https://news.cnyes.com/news/id/6691708" target="_blank" rel="noopener">Meta AI代理Muse資安爭議大遭調查！亂報別人帳戶餘額、偷看加密訊息「嚴重侵犯隱私」</a><span class="m">鉅亨 美股・12/12 18:10</span></li><li id="s-9471dc0f"><a href="https://n.yam.com/Article/20261212240043" target="_blank" rel="noopener">微軟急修 IIS 重大漏洞 數千伺服器遭駭客以 AI 擴大攻擊 - 蕃新聞</a><span class="m">蕃新聞・12/12 07:04</span></li><li id="s-8df95b52"><a href="https://news.vocofm.com/%E5%9C%8B%E9%9A%9B%E6%96%B0%E8%81%9E/218860/" target="_blank" rel="noopener">6國移民系統爆重大資安漏洞！ 哈利王子夫婦、比爾蓋茲個資疑外洩 - VOCO News</a><span class="m">VOCO News・12/12 13:05</span></li><li id="s-79d68c37"><a href="https://github.com/advisories/GHSA-g8h8-gjm6-rcx9" target="_blank" rel="noopener">GHSA-g8h8-gjm6-rcx9 [high] Microsoft Security Advisory CVE-2026-139922 - Microsoft QUIC Remote Code Execution Vulnerability</a><span class="m">GitHub Security Advisories・12/12 08:11</span></li><li id="s-146edebe"><a href="https://x.com/msftsecresponse/status/2131515659377136039" target="_blank" rel="noopener">We&#x27;re aware of active exploitation of CVE-2026-142748 (ASP. NET on .NET Framework) and CVE-2026-105519 (IIS). We recommend that customers: • Make sure the security fixes for both CVEs are installed. F</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 06:25</span></li><li id="s-66f8f77d"><a href="https://www.threads.com/@cybersecuritygirl/post/Dg08B4GFuf3" target="_blank" rel="noopener">彙整 24 小時內四起重大資安事件，包括六國護照資料外洩、美國網路司令部與 FBI 遭駭及新加坡樟宜機場資料外洩（未確認）</a> <span class=unv>社群消息・僅供參考</span><span class="m">muse・Threads・12/12 07:44</span></li><li id="s-2cecff97"><a href="https://x.com/eaglenet1776/status/2131690530656657602" target="_blank" rel="noopener">🚨 澳洲爆發重大資料外洩！近 1,900 萬人個資遭竊，AI 正讓網路犯罪更加危險！ 澳洲兩大企業 Woolworths 與 Australia Post 接連傳出資料外洩，數百萬客戶個資遭到竊取。 🔥 事件重點： • Woolworths：1,400 萬名客戶受影響。 • Australia Post：500 萬名客戶及約 33 萬名員工資料涉及外洩。 • https://t.co/v67tgy</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 18:00</span></li><li id="s-601691c8"><a href="https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6389676001&amp;PU=1002" target="_blank" rel="noopener">《國際產業》發布緊急安全更新 微軟IIS爆重大漏洞 - 富聯網</a><span class="m">富聯網・12/12 10:20</span></li><li id="s-67aa947c"><a href="https://www.mnews.tw/story/20261212sot1225001" target="_blank" rel="noopener">6國資案重大漏洞！ 安潔莉娜裘莉、馬克宏、阿特曼個資恐曝光 - 鏡新聞</a><span class="m">鏡新聞・12/12 12:25</span></li><li id="s-34e05d20"><a href="https://nvd.nist.gov/vuln/detail/cve-2026-150421" target="_blank" rel="noopener">CVE-2026-150421 (CVSS 10.0)：A vulnerability was found in WAVLINK WL-WN570HA1-B and WL-WN570HA2 M_V260622. This impacts an unknown function of the file /protocol.csp of</a><span class="m">NVD（CVSS 嚴重）・12/12 17:19</span></li><li id="s-83412691"><a href="https://nvd.nist.gov/vuln/detail/cve-2026-150649" target="_blank" rel="noopener">CVE-2026-150649 (CVSS 9.8)：Letta through 0.16.8 contains an insecure default configuration in compose.yaml that exposes the letta_db PostgreSQL superuser on port 5432</a><span class="m">NVD（CVSS 嚴重）・12/12 17:19</span></li><li id="s-4a44f565"><a href="https://nvd.nist.gov/vuln/detail/cve-2026-150683" target="_blank" rel="noopener">CVE-2026-150683 (CVSS 9.9)：Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users</a><span class="m">NVD（CVSS 嚴重）・12/12 17:19</span></li></ul></section><section class="sec th-sec" id="sub-5"><div class="sec-head"><span class="idx">06</span><h2>事件</h2><span class="cnt">23 則</span></div><div class="grid"><article class="card panel" id="s-9fa45440"><div class="hd"><span class="no">03</span><h3>HashiCorp 證實 HCP Terraform 遭入侵，部分客戶受影響，服務仍停擺</h3></div><div class="meta"><span>12/12 18:53</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>IBM 旗下 HashiCorp 的雲端 Terraform 服務自週三起離線，公司稱「一小部分」客戶受影響並已個別通知。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>Terraform 常存放雲端憑證與基礎架構設定，受影響企業的雲端帳號可能面臨風險。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>HCP Terraform 用戶請留意官方通知，並輪換存放於工作區的雲端憑證與 API token。</p></dd></div></dl><div class="src"><div class="tags"></div><ul class="links"><li><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener">The Hacker News（12/12 18:53）</a></li></ul></div></article><article class="card panel" id="s-3cf29d83"><div class="hd"><span class="no">04</span><h3>Home Assistant 釋出 2026.12.2 緊急更新，修補 orjson 重大漏洞</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Trail of Bits 揭露 Python JSON 函式庫 orjson 的漏洞可導致任意程式碼執行；Nabu Casa 已暫停舊版的遠端存取。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>智慧家庭中樞若未更新，遠端連線將暫時無法使用；目前無遭利用跡象。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>Home Assistant 用戶請更新到 2026.12.2；其他使用 orjson 的 Python 專案也應更新該套件。</p></dd></div></dl><div class="src"><div class="tags"><span class="tag">HN</span></div><ul class="links"><li><a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/" target="_blank" rel="noopener">Home Assistant 官方（12/11）</a><a href="https://news.ycombinator.com/item?id=50867211" target="_blank" rel="noopener">Hacker News 討論（113 分）</a></li></ul></div></article><article class="card panel" id="s-d4bab068"><div class="hd"><span class="no">05</span><h3>ShinyHunters 攻陷 FBI 招募網站，至少 10 萬人個資外洩</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>美國眾議員 Raskin 致函指出，駭客利用未及時修補的 Oracle PeopleSoft 漏洞入侵 FBIJobs.gov，外洩資料含執法人員與官員的安全查核檔案。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>涉及安全查核資料，可能被用於勒索或社交工程；FBI 否認隱瞞。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>使用 Oracle PeopleSoft 的機構請確認已修補 CVE-2026-35273。</p></dd></div></dl><div class="src"><div class="tags"></div><ul class="links"><li><a href="https://pinnews.com.tw/archives/160938" target="_blank" rel="noopener">商傳媒（12/12 10:25）</a></li></ul></div></article><article class="card panel" id="s-39c0cdd1"><div class="hd"><span class="no">06</span><h3>川普下令聯邦機關 90 天內盤點資安風險，多州失業救濟系統遭 AI 協調網攻</h3></div><div class="meta"><span>12/12 19:58</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>白宮備忘錄要求非軍事機關評估連網系統風險並汰換老舊系統；馬里蘭州因失業救濟網站遭攻擊宣布緊急狀態。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>美國政府正式將「AI 助長網攻」列為施政重點，公部門系統汰換壓力升高。</p></dd></div></dl><div class="src"><div class="tags"><span class="tag">X</span></div><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612120111.aspx" target="_blank" rel="noopener">中央社（12/12 15:51）</a><a href="https://x.com/i/trending/2131530353672069576" target="_blank" rel="noopener">X 新聞彙整</a></li></ul></div></article><article class="card panel" id="s-97b45540"><div class="hd"><span class="no">07</span><h3>EVE Online 開發商遭入侵，玩家角色可被對應到真實身分</h3></div><div class="meta"><span>12/13 01:50</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>冰島遊戲公司 Fenris Creations 表示資料外洩讓攻擊者能把遊戲角色與玩家真實身分連結。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>遊戲內常有詐騙與糾紛，身分曝光可能帶來現實騷擾風險。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>EVE Online 玩家請更改密碼、開啟雙重驗證，並留意冒名信件。</p></dd></div></dl><div class="src"><div class="tags"></div><ul class="links"><li><a href="https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/" target="_blank" rel="noopener">BleepingComputer（12/13 01:50）</a><a href="https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026" target="_blank" rel="noopener">官方公告</a></li></ul></div></article><article class="card panel" id="s-3fea3699"><div class="hd"><span class="no">08</span><h3>Ryanair 與 Jet2 資料外洩，約 57.5 萬名乘客受影響</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Ryanair 稱約 50 萬名乘客、Jet2 另有部分乘客資料遭竊。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>外洩資料可能被用於假冒航空公司的釣魚信。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>近期搭乘這兩家航空的旅客，請對要求付款或登入的「航班通知」提高警覺。</p></dd></div></dl><div class="src"><div class="tags"></div><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/cwgkl47djn35o" target="_blank" rel="noopener">BBC（12/12 19:14）</a></li></ul></div></article></div><h3 class="grp">其他 17 則（只列標題）</h3><ul class="hl2"><li id="s-b1a18e4a"><a href="https://www.bastillepost.com/hongkong/article/17380286-axa%E5%AE%89%E7%9B%9B%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E6%B8%AF%E6%BE%B3%E5%AE%A2%E6%88%B6%E5%8F%8A%E7%90%86%E8%B2%A1%E9%A1%A7%E5%95%8F%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA" target="_blank" rel="noopener">AXA 安盛資料外洩港澳客戶及理財顧問個人資料遭未經授權查閱 - 巴士的報</a><span class="m">巴士的報・12/12 14:40</span></li><li id="s-c700062b"><a href="https://news.ltn.com.tw/news/world/breakingnews/5670573" target="_blank" rel="noopener">瑞安航空第三方支付平台個資外洩 50萬名乘客受影響 - 自由時報</a><span class="m">自由時報・12/12 09:24</span></li><li id="s-461301fd"><a href="https://hk.news.yahoo.com/%E5%AF%A6%E6%83%A0%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E7%A7%81%E9%9A%B1%E7%BD%B2%E7%A8%B1%E6%88%96%E6%B6%89%E8%BF%91134%E8%90%AC%E6%9C%83%E5%93%A1%E8%B3%87%E6%96%99-090826935.html" target="_blank" rel="noopener">實惠資料外洩 私隱署稱或涉近134萬會員資料 - Yahoo</a><span class="m">Yahoo・12/12 17:08</span></li><li id="s-74e868e5"><a href="https://unwire.hk/2026/12/12/prince-philip-dental-hospital-booking-data-breach/tech-secure/" target="_blank" rel="noopener">菲臘牙科醫院預約系統資料外洩 初步涉約 3.2 萬人 - unwire</a><span class="m">unwire・12/12 21:20</span></li><li id="s-892ef67b"><a href="https://www.i-cable.com/%E6%96%B0%E8%81%9E%E8%B3%87%E8%A8%8A/534325/%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E8%8F%B2%E8%87%98%E7%89%99%E7%A7%91%E9%86%AB%E9%99%A2%E7%97%85%E4%BA%BA%E9%A0%90%E7%B4%84%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%85%A5%E4%BE%B5-%E6%B6%89" target="_blank" rel="noopener">資料外洩｜菲臘牙科醫院病人預約系統遭入侵 逾3.2萬人受影響 - i-CABLE</a><span class="m">i-CABLE・12/12 22:36</span></li><li id="s-8f532909"><a href="https://x.com/TheHackersNews/status/2131693718105460996" target="_blank" rel="noopener">‼️ WARNING - Microsoft caught hackers using ARTEX AI to hunt for keys that could get them back into patched servers. On one server breached via NemesIIS, ARTEX ran its first command about a second aft</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 18:12</span></li><li id="s-b4fdbe9a"><a href="https://ec.ltn.com.tw/article/breakingnews/5670585" target="_blank" rel="noopener">樂天證券沉默3週後對個資外洩道歉 271萬用戶每人賠償400元 - 自由財經</a><span class="m">自由財經・12/12 10:15</span></li><li id="s-8cccfcd8"><a href="https://n.yam.com/Article/20261212198286" target="_blank" rel="noopener">駭客攻陷美國聯邦調查局招募網站 逾十萬人個資遭外洩 - 蕃新聞</a><span class="m">蕃新聞・12/12 10:25</span></li><li id="s-bf9298ff"><a href="https://www.dotdotnews.com/a/202612/12/AP6b1cd64ee4b076e7d572a9f8.html" target="_blank" rel="noopener">資料外洩｜許正宇籲機構勿抱僥倖心態做好前期部署- 港聞 - dotdotnews</a><span class="m">dotdotnews・12/12 13:06</span></li><li id="s-00733440"><a href="https://sunmedia.tw/news/lifehealth/1797028882-%E7%BE%8E%E5%9C%8B%E5%8D%97%E6%B3%A2%E7%89%B9%E8%98%AD%E5%B8%82%E9%81%AD%E5%8B%92%E7%B4%A2%E8%BB%9F%E9%AB%94%E6%94%BB%E6%93%8A%E6%9C%AA%E9%81%82%E3%80%80%E7%B7%8A%E6%80%A5%E6%96%B7%E7%B6%B2%E6%88%90%E5%8A%9F%E9%98%B2%E5%A0%B5%E6%9C%AA%E4%BB%98%E8%B4%96%E9%87%91" target="_blank" rel="noopener">美國南波特蘭市遭勒索軟體攻擊未遂 緊急斷網成功防堵未付贖金 - 商傳媒</a><span class="m">商傳媒・12/12 13:18</span></li><li id="s-316f437a"><a href="https://www.epochtimes.com/b5/26/12/12/n14905623.htm" target="_blank" rel="noopener">歐洲三家航空公司資料外洩 逾57萬旅客受影響 - 大紀元</a><span class="m">大紀元・12/12 13:45</span></li><li id="s-77b6c434"><a href="https://hk.news.yahoo.com/axa%E5%AE%89%E7%9B%9B-%E5%AF%A6%E6%83%A0%E5%AE%A2%E6%88%B6%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-080540575.html" target="_blank" rel="noopener">AXA安盛、實惠客戶資料外洩 - Yahoo</a><span class="m">Yahoo・12/12 16:05</span></li><li id="s-b765ee88"><a href="https://www.singtaousa.com/2026/12/12/news/china/pricerite-data-breach-police-investigation/" target="_blank" rel="noopener">實惠約130萬會員資料外洩 警方列不誠實取用電腦案跟進 - Singtaousa</a><span class="m">Singtaousa・12/12 21:22</span></li><li id="s-c9d8a026"><a href="https://x.com/vxunderground/status/2131575411813519379" target="_blank" rel="noopener">BRAKING! AUSTRALIAN SUPREME COURT RULES HACKERS CANNOT EXTORT AND/OR LEAK HEALTHCARE FACILITY DATA. IF THE HACKERS LEAK THE PATIENT DATA THEYLL BE BREAKING THE LAW ITS A WELL ESTABLISHED FACT EXTORTIO</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 10:22</span></li><li id="s-085e0d77"><a href="https://x.com/TheHackersNews/status/2131705462735442108" target="_blank" rel="noopener">🚨 HashiCorp confirms its HCP Terraform breach affected customers. → A “small subset” has been notified directly → Whether customer data was accessed remains unclear → The service has been offline sinc</a> <span class=unv>社群消息・僅供參考</span><span class="m">X・12/12 18:59</span></li><li id="s-f6471290"><a href="https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ryanair and Jet2 hit by data breach on 575,000 passengers</a><span class="m">BBC World・12/12 19:14</span></li><li id="s-8081600d"><a href="https://news.ycombinator.com/item?id=50868625" target="_blank" rel="noopener">Kodak revives microfilm manufacturing in fight against cyberattacks</a><span class="m">HN・12/13 03:23</span></li></ul></section></main><footer class="foot" id="sources"><div class="wrap"><h2>📋 資料來源</h2><p class="fsum">本區從今天的主題池取用 428 則（去重後），下面是各來源的供稿與狀態。</p><div class="sgrid"><div class="scard"><div class="sh">新聞 RSS／網站</div><div class="sn"><span class="v">37<small>則入池</small></span><span class="st">正常</span></div><p>27/27 個來源正常</p></div><div class="scard"><div class="sh">Google 新聞搜尋</div><div class="sn"><span class="v">152<small>則入池</small></span><span class="st">正常</span></div><p>13/14 組查詢成功</p></div><div class="scard"><div class="sh">官方公告／漏洞</div><div class="sn"><span class="v">42<small>則入池</small></span><span class="st">正常</span></div><p>CISA KEV、NVD、GitHub Advisory</p></div><div class="scard"><div class="sh">X</div><div class="sn"><span class="v">117<small>則入池</small></span><span class="st">正常</span></div><p>5 組查詢；去重後入池</p></div><div class="scard"><div class="sh">Meta Muse</div><div class="sn"><span class="v">18<small>則入池</small></span><span class="st">正常</span></div><p>Threads／IG 貼文線索；上頁一律標「社群消息・僅供參考」</p></div><div class="scard"><div class="sh">Google Gemini</div><div class="sn"><span class="v">12<small>則入池</small></span><span class="st">正常</span></div><p>Google 搜尋補漏；連結檢查通過才上頁</p></div><div class="scard"><div class="sh">PTT</div><div class="sn"><span class="v">3<small>則入池</small></span><span class="st">正常</span></div><p>2/2 個看板正常</p></div><div class="scard d-two"><div class="sh">Hacker News</div><div class="sn"><span class="v">47<small>則入池</small></span><span class="st">正常</span></div><p>19/19 組查詢成功</p></div></div><details class="fd"><summary>逐一來源明細（59 個）</summary><div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>收進池</th><th>備註</th></tr></thead><tbody><tr><td>feed:abmedia</td><td>✓ ok</td><td>9</td><td></td></tr><tr><td>feed:bbc_world</td><td>✓ ok</td><td>16</td><td></td></tr><tr><td>feed:bitcoinnews</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:bleeping</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:blocktempo</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:btc_core</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:btcmag</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:chrome_releases</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:cna_world</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:cnbc_markets</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:cnbc_top</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:coindesk</td><td>⚠ failed</td><td>0</td><td>coindesk: 429 rate-limited: gave up, not bypassed</td></tr><tr><td>feed:cointelegraph</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:cryptoslate</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:darkreading</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:decrypt</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:defiant</td><td>✓ ok</td><td>26</td><td></td></tr><tr><td>feed:dlnews</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ef_blog</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:fed_press</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:gh_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:google_blog</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:google_dev</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:gsc_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:gtrends_tw</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:hubspot_mkt</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:inside</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>feed:ithome</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ithome_sec</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kev</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:krebs</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kym_memes</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:kym_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:latent</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:marketwatch</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:martech</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:openai_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:portswigger_research</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:project_zero</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:securityweek</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:sej</td><td>✓ ok</td><td>18</td><td></td></tr><tr><td>feed:shopline_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:simonw</td><td>✓ ok</td><td>25</td><td></td></tr><tr><td>feed:slowmist</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:sme</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:socialmediatoday</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:sprout</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:tc_social</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:technews</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:technews_fin</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:theblock</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:thn</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:twcert_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:twcert_tvn</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:udn_money</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:unchained</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:zombit</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>gnews</td><td>✓ ok</td><td>324</td><td></td></tr><tr><td>hn</td><td>✓ ok</td><td>103</td><td></td></tr></tbody></table></div></details><div class="colophon" id="page-bottom"><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>由 omnicrawl 主題池產生・不構成投資建議</span><a class="jump up" href="#top" aria-label="回到頁面頂部">↑ 回頂部</a></div></div></footer>
+<script>
+(function(){
+var nav=document.querySelector('nav.toc.jump'),ol=nav&&nav.querySelector('ol');
+var links=nav?[].slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+var tg=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+var cur=-2,tick=false;
+function fade(){if(!ol)return;var m=ol.scrollWidth-ol.clientWidth;nav.classList.toggle('fl',ol.scrollLeft>4);nav.classList.toggle('fr',m>4&&ol.scrollLeft<m-4);}
+function spy(){if(!nav)return;var y=nav.getBoundingClientRect().bottom+24,idx=-1;
+ for(var i=0;i<tg.length;i++){if(tg[i]&&tg[i].getBoundingClientRect().top<=y)idx=i;}
+ if(idx>=0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)idx=tg.length-1;
+ if(idx===cur)return;cur=idx;
+ links.forEach(function(a,i){var on=i===idx;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ if(idx>=0&&ol){var li=links[idx].parentNode;ol.scrollTo({left:li.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:'smooth'});}}
+function upd(){tick=false;spy();}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+window.addEventListener('resize',function(){fade();upd();});
+if(ol)ol.addEventListener('scroll',fade,{passive:true});
+
+fade();upd();
+})();
+</script>
+<dialog class="srcdlg" id="srcdlg" aria-labelledby="srcdlg-h"><div class="srcdlg-hd"><h2 id="srcdlg-h">📋 資料來源</h2><button type="button" class="srcdlg-x" aria-label="關閉資料來源">✕</button></div><div class="srcdlg-body"></div></dialog>
+<script>
+(function(){
+var b=document.querySelector('.themebtn');if(!b)return;var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+function icon(){b.firstChild.textContent=eff()==='dark'?'☀️':'🌙';}
+b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+if(mq.addEventListener)mq.addEventListener('change',icon);icon();
+})();
+</script>
+<script>
+(function(){
+var dlg=document.getElementById('srcdlg'),btn=document.querySelector('.srcopen');if(!dlg||!btn)return;
+var body=dlg.querySelector('.srcdlg-body'),filled=false;
+function fill(){if(filled)return;var w=document.querySelector('footer#sources .wrap');if(!w)return;
+ [].slice.call(w.children).forEach(function(n){if(n.tagName==='H2'||n.classList.contains('colophon'))return;body.appendChild(n.cloneNode(true));});filled=true;}
+function open(){fill();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-open');}
+function close(){if(dlg.open)dlg.close();}
+btn.addEventListener('click',open);
+var tb=document.querySelector('.tobottom');if(tb)tb.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
+dlg.querySelector('.srcdlg-x').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target!==dlg)return;var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
+dlg.addEventListener('close',function(){document.documentElement.classList.remove('dlg-open');btn.focus({preventScroll:true});});
+})();
+</script>
+</body></html>
