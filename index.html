@@ -1,5 +1,6 @@
-<!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script><title>每日晨報｜AI・資安・股市・區塊鏈・社群熱議</title><meta name="description" content="2026 年 12 月 13 日（週日）最新一期：OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音；微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰；台股上週跌 10.1%，國安基金再度進場護盤"><style>
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><meta content="light dark" name="color-scheme"/><script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script><title>每日晨報｜AI・資安・股市・區塊鏈・社群熱議</title><meta content="2026 年 12 月 13 日（週日）最新一期：OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音；微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰；台股上週跌 10.1%，國安基金再度進場護盤" name="description"/><style>
 
 :root{--bg:#f4f5fb;--panel:#fff;--text:#1d1d1f;--text2:#3f3f46;--muted:#62626b;--faint:#6c6c76;
 --line:rgba(30,27,75,.10);--line2:rgba(30,27,75,.06);--fill:rgba(79,70,229,.06);
@@ -283,36 +284,101 @@ ul.issues a{display:flex;gap:16px;align-items:baseline;padding:14px 18px;color:v
 ul.issues .d{flex:none;font-weight:700;font-variant-numeric:tabular-nums;min-width:6.6em}
 ul.issues .h{color:var(--muted);font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (max-width:600px){ul.issues a{flex-direction:column;gap:0;padding:12px 16px}ul.issues .h{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* 2026-12-13：Bento（第一張跨兩欄，奇數格不留白）、專區頭條、釘選 */
+.hero-cta .eyebrow .rt{font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.mast .bui-lead a.jl{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.pinw{position:relative;min-width:0}
+.pinw>a{height:100%}
+.zones .h{font-size:13px;line-height:1.5;color:var(--text2);margin:4px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:4px}
+.zones li:first-child{grid-column:span 2}
+.zones li:first-child .h{-webkit-line-clamp:3}
+@media (max-width:880px) and (min-width:601px){.zones li:first-child{grid-column:auto}}
+.pjobs a.pj:last-child:nth-child(odd){grid-column:auto!important}
+@media (min-width:641px){.pjobs>.pinw:first-child{grid-column:1/-1}}
+.bui-pin{appearance:none;-webkit-appearance:none;position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:14px;line-height:1;cursor:pointer;opacity:.35;filter:grayscale(1);transition:opacity .15s,filter .15s,border-color .15s;display:inline-flex;align-items:center;justify-content:center}
+@media (hover:hover){.bui-pin:hover{opacity:.9;filter:none;border-color:var(--line2);background:var(--panel)}}
+.bui-pin:focus-visible{opacity:1;filter:none;outline:2px solid var(--accent)}
+.pinw.pinned .bui-pin{opacity:1;filter:none;background:var(--sa-soft,var(--fill));border-color:var(--line2)}
+.pjobs .pinw .bui-pin{top:12px;right:12px}
+.pjobs .pinw .pj .hd{padding-right:30px}
 .disclaimer{margin:0;padding:12px 16px;border-radius:12px;background:var(--fill);color:var(--text2);font-size:13px}
-</style><meta name="theme-color" content="#4338ca"><meta name="author" content="@OscarHuangDev"><link rel="canonical" href="https://oscarhuangdev.github.io/daily-briefing/"><meta property="og:type" content="website"><meta property="og:site_name" content="每日晨報"><meta property="og:locale" content="zh_TW"><meta property="og:url" content="https://oscarhuangdev.github.io/daily-briefing/"><meta property="og:title" content="每日晨報｜AI・資安・股市・區塊鏈・社群熱議"><meta property="og:description" content="2026 年 12 月 13 日（週日）最新一期：OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音；微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰；台股上週跌 10.1%，國安基金再度進場護盤"><meta property="og:image" content="https://oscarhuangdev.github.io/daily-briefing/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"></head>
+</style><meta content="#4338ca" name="theme-color"/><meta content="@OscarHuangDev" name="author"/><link href="https://oscarhuangdev.github.io/daily-briefing/" rel="canonical"/><meta content="website" property="og:type"/><meta content="每日晨報" property="og:site_name"/><meta content="zh_TW" property="og:locale"/><meta content="https://oscarhuangdev.github.io/daily-briefing/" property="og:url"/><meta content="每日晨報｜AI・資安・股市・區塊鏈・社群熱議" property="og:title"/><meta content="2026 年 12 月 13 日（週日）最新一期：OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音；微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰；台股上週跌 10.1%，國安基金再度進場護盤" property="og:description"/><meta content="https://oscarhuangdev.github.io/daily-briefing/og.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><style id="bui-polish-v1">
+/* @polish 2026-12-13：減法整理（摺疊來源、單一導覽、三層卡片、複製、釘選） */
+details.bui-srcfold{margin:6px 0 14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow)}
+details.bui-srcfold>summary{cursor:pointer;list-style:none;display:block;position:relative;padding:12px 40px 12px 16px;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+details.bui-srcfold>summary::-webkit-details-marker{display:none}
+details.bui-srcfold>summary::after{content:"▾";position:absolute;right:16px;top:13px;font-size:11px;color:var(--faint)}
+details.bui-srcfold[open]>summary::after{content:"▴"}
+details.bui-srcfold>summary .bui-sfh{color:var(--faint);font-weight:500;font-size:13px;white-space:nowrap}
+details.bui-srcfold>.bui-sfb{padding:4px 16px 14px;border-top:1px solid var(--line2)}
+details.bui-srcfold>.bui-sfb>:first-child{margin-top:12px}
+.bui-soc,.card .meta .unv.bui-soc{display:inline-block;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-soc,:root:not([data-theme="light"]) .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}}:root[data-theme="dark"] .bui-soc,:root[data-theme="dark"] .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}
+.bui-sep{color:var(--faint);margin:0 6px}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.bui-pt{font-weight:600}
+.mkt-cap{margin:0 0 8px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.mkt-cap a{color:var(--muted)}
+.tablewrap.mkt.bui-m3 table{width:100%;table-layout:auto}
+.tablewrap.mkt.bui-m3{overflow-x:visible}
+.tablewrap.mkt.bui-m3 td.v,.tablewrap.mkt.bui-m3 td.ch,.tablewrap.mkt.bui-m3 th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap.mkt.bui-m3 td.ch small{display:block;font-size:11.5px;opacity:.75;font-weight:500}
+.tablewrap.mkt.bui-m3 .k{white-space:normal}
+dl.f>div.imp{border-left:2px solid var(--sa,var(--accent));padding-left:12px;margin-left:1px}
+dl.f>div.act{background:var(--sa-soft,rgba(79,70,229,.07));border-radius:10px;padding:10px 12px}
+dl.f>div.imp>dt,dl.f>div.act>dt{margin-top:0}
+.bui-copy{appearance:none;-webkit-appearance:none;font:inherit;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1;color:var(--faint);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.bui-copy svg{width:13px;height:13px}
+@media (hover:hover){.bui-copy:hover{color:var(--text);border-color:var(--line)}}
+.bui-copy.ok{color:#15803d;border-color:rgba(22,163,74,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}}:root[data-theme="dark"] .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}
+.bui-cmeta{display:flex;align-items:center;margin:0 0 8px}
+.dn-off,.bui-dn-off{opacity:.45;cursor:default;white-space:nowrap}
+.dn .dn-off{color:rgba(255,255,255,.8);font-weight:600;padding:6px 2px}
+@media (max-width:760px){
+ nav.topnav.zbar,nav.bui-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ nav.topnav.zbar::-webkit-scrollbar,nav.bui-pills::-webkit-scrollbar{display:none}
+ nav.topnav.zbar a,nav.bui-pills a{flex:none!important;padding-left:12px!important;padding-right:12px!important;overflow:visible!important}
+}
+.tablewrap.mkt.bui-m3 table{display:table!important;border-collapse:collapse}
+.tablewrap.mkt.bui-m3 thead{display:table-header-group!important}
+.tablewrap.mkt.bui-m3 tbody{display:table-row-group!important}
+.tablewrap.mkt.bui-m3 tr{display:table-row!important;padding:0!important}
+.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{display:table-cell!important;padding:9px 14px!important;border:none!important;border-bottom:1px solid var(--line2)!important;vertical-align:middle;font-size:14px!important}
+.tablewrap.mkt.bui-m3 tbody tr:last-child>*{border-bottom:none!important}
+.tablewrap.mkt.bui-m3 thead th{font-size:12.5px!important;font-weight:700;text-align:left}
+.tablewrap.mkt.bui-m3 thead th.r{text-align:right}
+.tablewrap.mkt.bui-m3 td.ch{font-weight:600}
+@media (max-width:480px){.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{padding:8px 10px!important;font-size:13.5px!important}}
+</style></head>
 <body id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
-<div class="bui-top"><p class="kicker">Daily Briefing</p><nav class="bui-nav" aria-label="網站導覽"><a href="./" aria-current="page">首頁</a><a href="daily-v2/">晨報</a><a href="jobs/">職業別</a><a href="archive.html">歷期</a><button type="button" class="bui-theme" data-bui-theme aria-label="切換深色／淺色模式">🌙</button></nav></div>
+<div class="bui-top"><p class="kicker">Daily Briefing</p><nav aria-label="網站導覽" class="bui-nav"><a aria-current="page" href="./">首頁</a><a href="daily-v2/">晨報</a><a href="jobs/">職業別</a><a href="archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme" data-bui-theme="" type="button">🌙</button></nav></div>
 <h1 class="bui-h1">每日晨報</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span><time class="bui-upd" data-upd datetime="2026-12-13T10:46:00+08:00">更新時間：2026-12-13 10:46 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><i class="bui-br" aria-hidden="true"></i><a href="#page-bottom" data-bui-bottom aria-label="捲到頁面最底">↓ 底部</a></p></div>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span><time class="bui-upd" data-upd="" datetime="2026-12-13T11:05:00+08:00">更新時間：2026-12-13 11:05 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><i aria-hidden="true" class="bui-br"></i></p></div>
 <p class="bui-purpose">每天早上 7 點，把過去 24 小時最重要的新聞讀完。</p>
-<p class="bui-lead">整理 AI、資安、股市、國際、區塊鏈與社群熱議，用白話說明影響，每則附原始連結。</p>
+<p class="bui-lead">整理 AI、資安、股市、國際、區塊鏈與社群熱議，用白話說明影響，每則附原始連結。<br/>另有<a class="jl" href="jobs/">職業別日報</a>：房仲、保險、寵物、信貸、行銷，挑出跟工作有關的重點。</p>
 </div></div></header>
 <main id="main"><div class="wrap lift">
-<section class="hero-cta panel" aria-labelledby="today-h">
-<p class="eyebrow">今日晨報</p><h2 id="today-h">2026 年 12 月 13 日（週日）</h2>
-<ol><li><a href="daily-v2/2026-12-13.html"><span class="k">AI</span><span class="t">OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音</span></a></li><li><a href="daily-v2/2026-12-13.html"><span class="k">資安</span><span class="t">微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</span></a></li><li><a href="daily-v2/2026-12-13.html"><span class="k">股市</span><span class="t">台股上週跌 10.1%，國安基金再度進場護盤</span></a></li></ol>
+<section aria-labelledby="today-h" class="hero-cta panel">
+<p class="eyebrow">今日晨報<span class="rt">・約 10 分鐘讀完</span></p><h2 id="today-h">2026 年 12 月 13 日（週日）</h2>
+<ol><li><a href="daily-v2/2026-12-13.html#s-b22ef8e8"><span class="k">AI</span><span class="t">OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音</span></a></li><li><a href="daily-v2/2026-12-13.html#s-a998381d"><span class="k">資安</span><span class="t">微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</span></a></li><li><a href="daily-v2/2026-12-13.html#s-7bdc5acc"><span class="k">股市</span><span class="t">台股上週跌 10.1%，國安基金再度進場護盤</span></a></li></ol>
 <div class="cta-row"><a class="btn primary" href="daily-v2/2026-12-13.html">閱讀今日完整晨報 →</a><a class="btn ghost" href="archive.html">歷期晨報</a></div>
 </section>
-<section class="blk" aria-labelledby="zones-h">
-<div class="blk-head"><div><h2 id="zones-h">7 大主題專區</h2><p>想看某個領域？直接進專區，看當天全部消息。</p></div></div>
-<ul class="zones"><li><a class="zc-ai" href="daily-v2/zones/ai/2026-12-13.html"><span class="ic" aria-hidden="true">🤖</span><span class="k">AI &amp; Models</span><span class="n">AI 專區</span><span class="c">今日 56 則</span></a></li><li><a class="zc-sec" href="daily-v2/zones/sec/2026-12-13.html"><span class="ic" aria-hidden="true">🔐</span><span class="k">Security</span><span class="n">資安專區</span><span class="c">今日 56 則</span></a></li><li><a class="zc-mkt" href="daily-v2/zones/mkt/2026-12-13.html"><span class="ic" aria-hidden="true">📈</span><span class="k">Markets</span><span class="n">股市專區</span><span class="c">今日 50 則</span></a></li><li><a class="zc-world" href="daily-v2/zones/world/2026-12-13.html"><span class="ic" aria-hidden="true">🌍</span><span class="k">World</span><span class="n">國際專區</span><span class="c">今日 52 則</span></a></li><li><a class="zc-chain" href="daily-v2/zones/chain/2026-12-13.html"><span class="ic" aria-hidden="true">⛓️</span><span class="k">Blockchain</span><span class="n">區塊鏈專區</span><span class="c">今日 52 則</span></a></li><li><a class="zc-social" href="daily-v2/zones/social/2026-12-13.html"><span class="ic" aria-hidden="true">🔥</span><span class="k">Social Buzz</span><span class="n">社群熱議專區</span><span class="c">今日 55 則</span></a></li><li><a class="zc-prac" href="daily-v2/zones/ai-practice/2026-12-13.html"><span class="ic" aria-hidden="true">🛠️</span><span class="k">AI in Practice</span><span class="n">AI 實戰專區</span><span class="c">今日 50 則</span></a></li></ul>
+<section aria-labelledby="zones-h" class="blk">
+<div class="blk-head"><div><h2 id="zones-h">7 大主題專區</h2><p>想看某個領域？直接進專區，看當天全部消息。AI 專區看模型發布、論文與架構趨勢；AI 實戰看工具實測、工作流與落地案例。</p></div></div>
+<ul class="zones"><li class="pinw" data-pin="zone:ai"><a class="zc-ai" href="daily-v2/zones/ai/2026-12-13.html"><span aria-hidden="true" class="ic">🤖</span><span class="k">AI &amp; Models</span><span class="n">AI 專區</span><span class="h">OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音</span><span class="c">精選 9 則 / 共 56 則</span></a></li><li class="pinw" data-pin="zone:sec"><a class="zc-sec" href="daily-v2/zones/sec/2026-12-13.html"><span aria-hidden="true" class="ic">🔐</span><span class="k">Security</span><span class="n">資安專區</span><span class="h">微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</span><span class="c">精選 8 則 / 共 56 則</span></a></li><li class="pinw" data-pin="zone:mkt"><a class="zc-mkt" href="daily-v2/zones/mkt/2026-12-13.html"><span aria-hidden="true" class="ic">📈</span><span class="k">Markets</span><span class="n">股市專區</span><span class="h">台股上週跌 10.1%，國安基金再度進場護盤</span><span class="c">精選 6 則 / 共 50 則</span></a></li><li class="pinw" data-pin="zone:world"><a class="zc-world" href="daily-v2/zones/world/2026-12-13.html"><span aria-hidden="true" class="ic">🌍</span><span class="k">World</span><span class="n">國際專區</span><span class="h">塞爾維亞炸藥工廠連環爆炸，11 死、逾 1,700 人受傷</span><span class="c">精選 9 則 / 共 52 則</span></a></li><li class="pinw" data-pin="zone:chain"><a class="zc-chain" href="daily-v2/zones/chain/2026-12-13.html"><span aria-hidden="true" class="ic">⛓️</span><span class="k">Blockchain</span><span class="n">區塊鏈專區</span><span class="h">Ledger 確認簽章漏洞可能洩漏私鑰，呼籲受影響用戶更新後轉移資金</span><span class="c">精選 8 則 / 共 52 則</span></a></li><li class="pinw" data-pin="zone:social"><a class="zc-social" href="daily-v2/zones/social/2026-12-13.html"><span aria-hidden="true" class="ic">🔥</span><span class="k">Social Buzz</span><span class="n">社群熱議專區</span><span class="h">台股單週重挫，網友曬出千萬級未實現虧損</span><span class="c">精選 8 則 / 共 55 則</span></a></li><li class="pinw" data-pin="zone:ai-practice"><a class="zc-prac" href="daily-v2/zones/ai-practice/2026-12-13.html"><span aria-hidden="true" class="ic">🛠️</span><span class="k">AI in Practice</span><span class="n">AI 實戰專區</span><span class="h">Simon Willison 評 GPT-6.3 Astra：寫程式能力強、成本低很多</span><span class="c">精選 4 則 / 共 50 則</span></a></li></ul>
 </section>
-<section class="blk" aria-labelledby="jobs-h">
-<div class="blk-head"><div><h2 id="jobs-h">職業別日報</h2><p>同一天的新聞，依職業挑出跟工作有關的重點。</p></div><a class="more" href="jobs/">全部職業 →</a></div>
-<div class="pjobs"><a class="pj panel th-fz" href="jobs/fangzhong-sales.html"><div class="hd"><span class="ic" aria-hidden="true">🏠</span><h3>房仲日報</h3><span class="dt">12/13</span></div><ul><li>北屯：新成屋議價空間浮現</li><li>量縮下的房仲轉型選項</li></ul><span class="go">閱讀今日房仲日報 →</span></a><a class="pj panel th-ins" href="jobs/insurance-sales.html"><div class="hd"><span class="ic" aria-hidden="true">🛡️</span><h3>保險業務日報</h3><span class="dt">12/13</span></div><ul><li>防癌險設計改以性別區分</li><li>團保之外的癌症缺口</li></ul><span class="go">閱讀今日保險業務日報 →</span></a><a class="pj panel th-pet" href="jobs/pet-sales.html"><div class="hd"><span class="ic" aria-hidden="true">🐾</span><h3>寵物業者日報</h3><span class="dt">12/13</span></div><ul><li>AI寵物玩伴的商業模式</li><li>新手飼主的預算落差</li></ul><span class="go">閱讀今日寵物業者日報 →</span></a><a class="pj panel th-loan" href="jobs/loan-sales.html"><div class="hd"><span class="ic" aria-hidden="true">💳</span><h3>信貸業務日報</h3><span class="dt">12/13</span></div><ul><li>勞保紓困貸款申請實務</li><li>公股金控獲利</li></ul><span class="go">閱讀今日信貸業務日報 →</span></a><a class="pj panel th-mktg" href="jobs/marketing-sales.html"><div class="hd"><span class="ic" aria-hidden="true">📣</span><h3>行銷人日報</h3><span class="dt">12/13</span></div><ul><li>Threads 小圈圈貼文</li><li>語音搜尋也會顯示連結</li></ul><span class="go">閱讀今日行銷人日報 →</span></a></div>
+<section aria-labelledby="jobs-h" class="blk">
+<div class="blk-head"><div><h2 id="jobs-h">職業別日報</h2><p>同一天的新聞，依職業挑出跟工作有關的重點（12/13 版）。可按 📌 把常看的釘在最前面。</p></div><a class="more" href="jobs/">全部職業 →</a></div>
+<div class="pjobs"><div class="pinw" data-pin="job:fangzhong-sales"><a class="pj panel th-fz" href="jobs/fangzhong-sales.html"><div class="hd"><span aria-hidden="true" class="ic">🏠</span><h3>房仲日報</h3></div><ul><li>北屯：新成屋議價空間浮現</li><li>量縮下的房仲轉型選項</li></ul><span class="go">閱讀 →</span></a></div><div class="pinw" data-pin="job:insurance-sales"><a class="pj panel th-ins" href="jobs/insurance-sales.html"><div class="hd"><span aria-hidden="true" class="ic">🛡️</span><h3>保險業務日報</h3></div><ul><li>防癌險設計改以性別區分</li><li>團保之外的癌症缺口</li></ul><span class="go">閱讀 →</span></a></div><div class="pinw" data-pin="job:pet-sales"><a class="pj panel th-pet" href="jobs/pet-sales.html"><div class="hd"><span aria-hidden="true" class="ic">🐾</span><h3>寵物業者日報</h3></div><ul><li>AI寵物玩伴的商業模式</li><li>新手飼主的預算落差</li></ul><span class="go">閱讀 →</span></a></div><div class="pinw" data-pin="job:loan-sales"><a class="pj panel th-loan" href="jobs/loan-sales.html"><div class="hd"><span aria-hidden="true" class="ic">💳</span><h3>信貸業務日報</h3></div><ul><li>勞保紓困貸款申請實務</li><li>公股金控獲利</li></ul><span class="go">閱讀 →</span></a></div><div class="pinw" data-pin="job:marketing-sales"><a class="pj panel th-mktg" href="jobs/marketing-sales.html"><div class="hd"><span aria-hidden="true" class="ic">📣</span><h3>行銷人日報</h3></div><ul><li>Threads 小圈圈貼文</li><li>語音搜尋也會顯示連結</li></ul><span class="go">閱讀 →</span></a></div></div>
 </section>
-<section class="blk" aria-labelledby="past-h">
-<div class="blk-head"><div><h2 id="past-h">最近幾期晨報</h2><p>最近 5 期，共 44 期。</p></div><a class="more" href="archive.html">所有歷期 →</a></div>
-<ul class="issues panel"><li><a href="daily-v2/2026-12-13.html"><span class="d">12/13（週日）</span><span class="h">OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音</span></a></li><li><a href="daily-v2/2026-12-12.html"><span class="d">12/12（週六）</span><span class="h">OpenAI 發表新旗艦模型 GPT-6.3 Astra，主打程式、視覺設計與專業工作</span></a></li><li><a href="daily-v2/2026-12-11.html"><span class="d">12/11（週五）</span><span class="h">Google 推出語音轉文字模型 Gemini Transcribe 1 與 Transcribe Live 1</span></a></li><li><a href="2026-12-10.html"><span class="d">12/10（週四）</span><span class="h">Anthropic 禁止用 Claude 從事密碼分析與開發新型攻擊</span></a></li><li><a href="2026-12-09.html"><span class="d">12/9（週三）</span><span class="h">Google 推出影像模型 Nano Banana 3，主打分層與逐步編輯</span></a></li></ul>
+<section aria-labelledby="past-h" class="blk">
+<div class="blk-head"><div><h2 id="past-h">最近幾期晨報</h2><p>今天以前的 5 期，共 44 期。</p></div><a class="more" href="archive.html">所有歷期 →</a></div>
+<ul class="issues panel"><li><a href="daily-v2/2026-12-12.html"><span class="d">12/12（週六）</span><span class="h">OpenAI 發表新旗艦模型 GPT-6.3 Astra，主打程式、視覺設計與專業工作</span></a></li><li><a href="daily-v2/2026-12-11.html"><span class="d">12/11（週五）</span><span class="h">Google 推出語音轉文字模型 Gemini Transcribe 1 與 Transcribe Live 1</span></a></li><li><a href="2026-12-10.html"><span class="d">12/10（週四）</span><span class="h">Anthropic 禁止用 Claude 從事密碼分析與開發新型攻擊</span></a></li><li><a href="2026-12-09.html"><span class="d">12/9（週三）</span><span class="h">Google 推出影像模型 Nano Banana 3，主打分層與逐步編輯</span></a></li><li><a href="2026-12-08.html"><span class="d">12/8（週二）</span><span class="h">Anthropic 執行長阿莫迪：若中國參與，支持全球暫停 AI 發展</span></a></li></ul>
 </section>
 </div></main>
-<footer class="foot"><div class="wrap"><p class="disclaimer">內容整理自公開新聞報導與社群貼文並附原始連結，僅供參考，不構成投資、法律、稅務或保險建議。</p><div class="colophon bui-colophon" id="page-bottom"><span>編輯：<a href="https://github.com/OscarHuangDev" target="_blank" rel="noopener author">@OscarHuangDev</a></span><span>每日晨報・2026-12-13</span><a class="bui-up" href="#top" data-bui-top aria-label="回到頁面頂端">↑ 回頂部</a></div></div></footer>
+<footer class="foot"><div class="wrap"><p class="disclaimer">內容整理自公開新聞報導與社群貼文並附原始連結，僅供參考，不構成投資、法律、稅務或保險建議。</p><div class="colophon bui-colophon" id="page-bottom"><span>編輯：<a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><span>每日晨報・2026-12-13</span><a aria-label="回到頁面頂端" class="bui-up" data-bui-top="" href="#top">↑ 回頂部</a></div></div></footer>
 <script>/* briefing-ui/ui.js — 零依賴：深淺色切換、↓底部／↑回頂部、本頁跳轉列（邊緣淡出＋scroll-spy）、資料來源 <dialog>。 */
 (function(){
 var d=document,root=d.documentElement;
@@ -360,4 +426,35 @@ if(dlg&&opens.length){
  dlg.addEventListener('close',function(){root.classList.remove('bui-dlg-open');if(last)last.focus({preventScroll:true});});}
 })();
 </script>
-</body></html>
+<script>
+(function(){var K='db-pins',pins;try{pins=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){pins=[]}
+function save(){try{localStorage.setItem(K,JSON.stringify(pins))}catch(e){}}
+var groups=[].slice.call(document.querySelectorAll('.zones,.pjobs'));
+groups.forEach(function(g){var items=[].slice.call(g.querySelectorAll(':scope>.pinw'));items.forEach(function(it,i){it.dataset.ord=i;
+ var b=document.createElement('button');b.type='button';b.className='bui-pin';b.textContent='📌';it.appendChild(b);
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var id=it.dataset.pin,k=pins.indexOf(id);if(k>=0)pins.splice(k,1);else pins.unshift(id);save();apply();});});});
+function apply(){groups.forEach(function(g){var items=[].slice.call(g.querySelectorAll(':scope>.pinw'));
+ items.sort(function(a,b){var pa=pins.indexOf(a.dataset.pin),pb=pins.indexOf(b.dataset.pin);pa=pa<0?1e3+ +a.dataset.ord:pa;pb=pb<0?1e3+ +b.dataset.ord:pb;return pa-pb;});
+ items.forEach(function(it){g.appendChild(it);var on=pins.indexOf(it.dataset.pin)>=0;it.classList.toggle('pinned',on);var b=it.querySelector('.bui-pin');b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'取消釘選':'釘選到最前面');b.title=on?'取消釘選':'釘選到最前面';});});}
+apply();})();
+</script>
+<script id="bui-polish-js">
+(function(){
+var CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function T(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+function payload(c){var h=c.querySelector('h3');var out=['【'+T(h)+'】'];
+ var lede=c.querySelector('p.lede');if(lede)out.push('摘要：'+T(lede));
+ [].forEach.call(c.querySelectorAll('dl.f>div'),function(d){var t=T(d.querySelector('dt')),v=T(d.querySelector('dd'));if(v)out.push((t||'說明')+'：'+v);});
+ if(!c.querySelector('dl.f'))[].forEach.call(c.querySelectorAll('.snap>li'),function(li){var k=li.querySelector('.k');var v=T(li).replace(T(k),'').trim();if(v)out.push((T(k)||'重點')+'：'+v);});
+ var a=c.querySelector('.links a[href^="http"],.links2 a[href^="http"],.src a[href^="http"]');if(a)out.push('原文連結：'+a.href);return out.join('\n');}
+function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){fb(t);});fb(t);return Promise.resolve();}
+function fb(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(x);}
+[].forEach.call(document.querySelectorAll('main article.card, #main article.card'),function(c){if(c.querySelector('.bui-copy')||!c.querySelector('h3'))return;
+ var b=document.createElement('button');b.type='button';b.className='bui-copy';b.setAttribute('aria-label','複製這則摘要與原文連結');b.innerHTML=CP+'<span>複製</span>';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=payload(c);window.__buiLastCopy=t;copy(t).then(function(){b.classList.add('ok');b.lastChild.textContent='已複製 ✓';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');b.lastChild.textContent='複製';},1500);});});
+ var m=c.querySelector(':scope>.meta, .hx>p.when, :scope>p.when');
+ if(!m){m=document.createElement('div');m.className='bui-cmeta';var hd=c.querySelector(':scope>.hd');if(hd)hd.insertAdjacentElement('afterend',m);else c.insertBefore(m,c.firstChild);}
+ m.appendChild(b);});
+document.addEventListener('click',function(e){if(!e.target.closest('[data-bui-sources],.srcopen'))return;setTimeout(function(){[].forEach.call(document.querySelectorAll('dialog details.bui-srcfold'),function(d){d.open=true;});},0);});
+})();
+</script></body></html>
