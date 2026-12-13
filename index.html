@@ -217,7 +217,8 @@ header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padd
 @media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
 .bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
 /* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
-@media (max-width:719px){.bui-top{flex-direction:column;align-items:flex-start;gap:10px}.bui-nav{margin:0}.bui-nav>a,.bui-nav>.bui-theme{padding:0 10px}.bui-nav>.bui-theme{min-width:38px}}
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
 @media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
 
 .th-mktg{--sa:#c026d3;--sa-text:#a21caf;--sa-soft:rgba(192,38,211,.09)}
@@ -306,6 +307,18 @@ section.blk{scroll-margin-top:72px}
 .pinw.pinned .bui-pin{opacity:1;filter:none;background:var(--sa-soft,var(--fill));border-color:var(--line2)}
 .pjobs .pinw .bui-pin{top:12px;right:12px}
 .pjobs .pinw .pj .hd{padding-right:30px}
+/* 2026-12-14：重要日子入口卡 */
+a.kd{display:block;padding:18px 22px;color:var(--text);border-top:4px solid var(--band)}
+@media (hover:hover){a.kd:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}}
+.kd-hd{display:flex;gap:12px;align-items:flex-start}.kd-hd .ic{font-size:26px;line-height:1.2}
+.kd-hd h2{margin:0;font-size:21px;line-height:1.3}.kd-hd h2 .tag{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--muted);vertical-align:2px}.kd-hd p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+ol.kd-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ol.kd-list li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--fill);min-width:0}
+ol.kd-list .d{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;color:var(--accent)}
+ol.kd-list .d small{margin-left:8px;font-size:12px;font-weight:700;color:var(--muted)}
+ol.kd-list .t{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+a.kd .go{display:inline-block;margin-top:12px;font-weight:700;font-size:14.5px;color:var(--accent)}
+@media (max-width:640px){a.kd{padding:16px}ol.kd-list{grid-template-columns:1fr}ol.kd-list li{flex-direction:row;align-items:baseline;gap:12px}ol.kd-list .d{flex:none;min-width:6.2em;font-size:15.5px}}
 .disclaimer{margin:0;padding:12px 16px;border-radius:12px;background:var(--fill);color:var(--text2);font-size:13px}
 </style><meta content="#4338ca" name="theme-color"/><meta content="@OscarHuangDev" name="author"/><link href="https://oscarhuangdev.github.io/daily-briefing/" rel="canonical"/><meta content="website" property="og:type"/><meta content="每日晨報" property="og:site_name"/><meta content="zh_TW" property="og:locale"/><meta content="https://oscarhuangdev.github.io/daily-briefing/" property="og:url"/><meta content="每日晨報｜AI・資安・股市・區塊鏈・社群熱議" property="og:title"/><meta content="2026 年 12 月 14 日（週一）最新一期：Anthropic 網站刊出研究：219 種情境幾乎都指向 2028–2029 年 AI 能力急遽加速；TeamViewer 修補 CVSS 滿分漏洞鏈：免登入、免點擊即可遠端執行程式；本週多國央行利率決策，台股上週跌 10%、距前低不到 4%" property="og:description"/><meta content="https://oscarhuangdev.github.io/daily-briefing/og.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/><style id="bui-polish-v1">
 /* @polish 2026-12-13：減法整理（摺疊來源、單一導覽、三層卡片、複製、釘選） */
@@ -465,7 +478,7 @@ details.hl-fold>summary:focus-visible{outline:2px solid var(--sa);outline-offset
 details.hl-fold[open]>summary{border-bottom:1px solid var(--line2)}
 details.hl-fold>ul.hl2{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 
-/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝完整脈絡（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
+/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝詳細內容（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
 article.card.cc>p.tldr{margin:0;font-size:15px;line-height:1.7;color:var(--text);font-weight:500;letter-spacing:.005em;text-wrap:pretty;overflow-wrap:anywhere}
 article.card.cc>p.tldr.legacy{font-weight:400;color:var(--text2)}
 article.card.cc dl.f>div.facts>dd{margin:0}
@@ -474,12 +487,31 @@ article.card.cc dl.f>div.facts ul.facts li{text-wrap:pretty;overflow-wrap:anywhe
 article.card.cc dl.f>div.bg>dt{background:var(--fill);color:var(--muted)}
 article.card.cc dl.f>div.act dd p{color:var(--text)}
 @media (max-width:600px){article.card.cc>p.tldr{font-size:14.5px;line-height:1.68}article.card.cc .facts li,article.card.cc dl.f dd p{font-size:14px;line-height:1.7}}
+</style><style id="bui-navsync">
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
 </style></head>
 <body id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
-<div class="bui-top"><p class="kicker">Daily Briefing</p><nav aria-label="網站導覽" class="bui-nav"><a aria-current="page" href="./">首頁</a><a href="daily-v2/">晨報</a><a href="./#domain">領域知識</a><a href="jobs/">職業別</a><a href="archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme" data-bui-theme="" type="button">🌙</button></nav></div>
+<div class="bui-top"><p class="kicker">Daily Briefing</p><nav aria-label="網站導覽" class="bui-nav"><a aria-current="page" href="./">首頁</a><a href="daily-v2/">晨報</a><a href="./#domain">領域知識</a><a href="jobs/">職業別</a><a href="dates/">重要日子</a><a href="archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme" data-bui-theme="" type="button">🌙</button></nav></div>
 <h1 class="bui-h1">每日晨報</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 14 日（週一）</span><span><time class="bui-upd" data-upd="" datetime="2026-12-14T06:39:00+08:00">更新時間：2026-12-14 06:39 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><i aria-hidden="true" class="bui-br"></i></p></div>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 14 日（週一）</span><span><time class="bui-upd" data-upd="" datetime="2026-12-14T07:08:00+08:00">更新時間：2026-12-14 07:08 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><i aria-hidden="true" class="bui-br"></i></p></div>
 <p class="bui-purpose">每天早上 7 點，把過去 24 小時最重要的新聞讀完。</p>
 <p class="bui-lead">用白話說明影響，每則附原始連結。兩個入口：<br/><a class="jl" href="#domain">領域知識</a>（AI、資安、股市、國際、區塊鏈、社群熱議、AI 實戰、行銷與廣告、個人理財，共 9 大領域）：看跨產業趨勢。<br/><a class="jl" href="#jobs">職業日報</a>（房仲、保險、寵物、信貸）：挑出跟本業有關的重點。</p>
 </div></div></header>
@@ -489,6 +521,7 @@ article.card.cc dl.f>div.act dd p{color:var(--text)}
 <ol><li><a href="2026-12-14.html#item-1-1"><span class="k">AI</span><span class="t">Anthropic 網站刊出研究：219 種情境幾乎都指向 2028–2029 年 AI 能力急遽加速</span></a></li><li><a href="2026-12-14.html#item-2-1"><span class="k">資安</span><span class="t">TeamViewer 修補 CVSS 滿分漏洞鏈：免登入、免點擊即可遠端執行程式</span></a></li><li><a href="2026-12-14.html#item-3-1"><span class="k">股市</span><span class="t">本週多國央行利率決策，台股上週跌 10%、距前低不到 4%</span></a></li></ol>
 <div class="cta-row"><a class="btn primary" href="2026-12-14.html">閱讀今日完整晨報 →</a><a class="btn ghost" href="archive.html">歷期晨報</a></div>
 </section>
+<section aria-labelledby="dates-h" class="blk" id="dates"><a class="kd panel" href="dates/"><div class="kd-hd"><span aria-hidden="true" class="ic">📅</span><div><h2 id="dates-h">重要日子<span class="tag">82 個日子・12 類</span></h2><p>央行會議、截止日、新制上路、檔期，晨報與各專區提到的未來日期集中在一頁，可依領域／職業切換。</p></div></div><ol class="kd-list"><li><span class="d">12/14<small>今天</small></span><span class="t">本週美股焦點：Anthropic 3.03 億股解禁、甲骨文與美光財報、週五四巫日</span></li><li><span class="d">12/14<small>今天</small></span><span class="t">歐盟成員國代表同意對俄第 22 輪制裁方案，14 日交外長表決</span></li><li><span class="d">12/14<small>今天</small></span><span class="t">9090×吉伊卡哇台北快閃店第一階段 LINE 抽選報名截止（12:59）</span></li></ol><span class="go">看全部重要日子 →</span></a></section>
 <section aria-labelledby="zones-h" class="blk" id="domain">
 <div class="blk-head"><div><h2 id="zones-h">領域知識<span class="tag">9 大領域</span></h2><p>跨產業都能看的趨勢與實用知識。AI 專區看模型發布與論文趨勢，AI 實戰專區看工具實測與落地案例。可按 📌 把常看的釘在最前面。</p></div></div>
 <ul class="zones"><li class="pinw" data-pin="zone:ai"><a class="zc-ai" href="daily-v2/zones/ai/index.html"><span aria-hidden="true" class="ic">🤖</span><span class="k">AI &amp; Models</span><span class="n">AI 專區</span><span class="h">OpenAI 推出 GPT-6.3 Astra，首度原生理解影片與聲音</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:sec"><a class="zc-sec" href="daily-v2/zones/sec/index.html"><span aria-hidden="true" class="ic">🔐</span><span class="k">Security</span><span class="n">資安專區</span><span class="h">微軟 IIS 漏洞 NemesIIS 遭大規模利用，攻擊者以 AI 工具搜刮伺服器金鑰</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:mkt"><a class="zc-mkt" href="daily-v2/zones/mkt/index.html"><span aria-hidden="true" class="ic">📈</span><span class="k">Markets</span><span class="n">股市專區</span><span class="h">台股上週跌 10.1%，國安基金再度進場護盤</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:world"><a class="zc-world" href="daily-v2/zones/world/index.html"><span aria-hidden="true" class="ic">🌍</span><span class="k">World</span><span class="n">國際專區</span><span class="h">塞爾維亞炸藥工廠連環爆炸，11 死、逾 1,700 人受傷</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:chain"><a class="zc-chain" href="daily-v2/zones/chain/index.html"><span aria-hidden="true" class="ic">⛓️</span><span class="k">Blockchain</span><span class="n">區塊鏈專區</span><span class="h">Ledger 確認簽章漏洞可能洩漏私鑰，呼籲受影響用戶更新後轉移資金</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:social"><a class="zc-social" href="daily-v2/zones/social/index.html"><span aria-hidden="true" class="ic">🔥</span><span class="k">Social Buzz</span><span class="n">社群熱議專區</span><span class="h">台股單週重挫，網友曬出千萬級未實現虧損</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="zone:ai-practice"><a class="zc-prac" href="daily-v2/zones/ai-practice/index.html"><span aria-hidden="true" class="ic">🛠️</span><span class="k">AI in Practice</span><span class="n">AI 實戰專區</span><span class="h">Simon Willison 評 GPT-6.3 Astra：寫程式能力強、成本低很多</span><span class="c">進入專區 →</span></a></li><li class="pinw" data-pin="job:marketing-sales"><a class="th-mktg" href="jobs/marketing-sales.html"><span aria-hidden="true" class="ic">📣</span><span class="k">Marketing</span><span class="n">行銷與廣告專區</span><span class="h">Threads 小圈圈貼文</span><span class="c">精選 17 則 / 共 17 則</span></a></li><li class="pinw" data-pin="zone:pf"><a class="zc-pf" href="daily-v2/zones/pf/index.html"><span aria-hidden="true" class="ic">💳</span><span class="k">Personal Finance</span><span class="n">個人理財專區</span><span class="h">新光銀行元旦併入台新：帳號改 14 碼，12/31 下午起金融卡和 ATM 先停</span><span class="c">進入專區 →</span></a></li></ul>
