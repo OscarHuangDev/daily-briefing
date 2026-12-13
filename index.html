@@ -464,12 +464,22 @@ details.hl-fold[open] .chev{transform:rotate(180deg)}
 details.hl-fold>summary:focus-visible{outline:2px solid var(--sa);outline-offset:-2px;border-radius:16px}
 details.hl-fold[open]>summary{border-bottom:1px solid var(--line2)}
 details.hl-fold>ul.hl2{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+
+/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝完整脈絡（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
+article.card.cc>p.tldr{margin:0;font-size:15px;line-height:1.7;color:var(--text);font-weight:500;letter-spacing:.005em;text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc>p.tldr.legacy{font-weight:400;color:var(--text2)}
+article.card.cc dl.f>div.facts>dd{margin:0}
+article.card.cc dl.f>div.facts ul.facts{gap:8px}
+article.card.cc dl.f>div.facts ul.facts li{text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc dl.f>div.bg>dt{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act dd p{color:var(--text)}
+@media (max-width:600px){article.card.cc>p.tldr{font-size:14.5px;line-height:1.68}article.card.cc .facts li,article.card.cc dl.f dd p{font-size:14px;line-height:1.7}}
 </style></head>
 <body id="top"><a class="skip" href="#main">跳到內容</a>
 <header class="mast"><div class="band"><div class="wrap">
 <div class="bui-top"><p class="kicker">Daily Briefing</p><nav aria-label="網站導覽" class="bui-nav"><a aria-current="page" href="./">首頁</a><a href="daily-v2/">晨報</a><a href="./#domain">領域知識</a><a href="jobs/">職業別</a><a href="archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme" data-bui-theme="" type="button">🌙</button></nav></div>
 <h1 class="bui-h1">每日晨報</h1>
-<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span><time class="bui-upd" data-upd="" datetime="2026-12-13T14:51:00+08:00">更新時間：2026-12-13 14:51 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><i aria-hidden="true" class="bui-br"></i></p></div>
+<div class="bui-meta"><p class="bui-mrow" style="margin-top:0;margin-bottom:0"><span>2026 年 12 月 13 日（週日）</span><span><time class="bui-upd" data-upd="" datetime="2026-12-13T15:13:00+08:00">更新時間：2026-12-13 15:13 (UTC+8)</time></span><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><i aria-hidden="true" class="bui-br"></i></p></div>
 <p class="bui-purpose">每天早上 7 點，把過去 24 小時最重要的新聞讀完。</p>
 <p class="bui-lead">用白話說明影響，每則附原始連結。兩個入口：<br/><a class="jl" href="#domain">領域知識</a>（AI、資安、股市、國際、區塊鏈、社群熱議、AI 實戰、行銷與廣告、個人理財，共 9 大領域）：看跨產業趨勢。<br/><a class="jl" href="#jobs">職業日報</a>（房仲、保險、寵物、信貸）：挑出跟本業有關的重點。</p>
 </div></div></header>
