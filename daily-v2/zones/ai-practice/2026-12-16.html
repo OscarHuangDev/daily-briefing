@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>🛠️ AI 實戰專區</title><style>
+:root{
+  --bg:#f4f5fb; --panel:#ffffff; --text:#1d1d1f; --text2:#3f3f46; --muted:#62626b; --faint:#6c6c76;
+  --line:rgba(30,27,75,.10); --line2:rgba(30,27,75,.06); --fill:rgba(79,70,229,.06);
+  --accent:#4f46e5; --accent-soft:rgba(79,70,229,.08); --up:#d92d20; --down:#067647;
+  --nav:rgba(250,250,255,.80); --shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+  --act-bg:#fff6e6; --act-line:#f59e0b; --act-label:#9a4b00;
+  --band:linear-gradient(120deg,#4338ca 0%,#7c3aed 32%,#c026d3 62%,#f97316 100%);
+  --sa:#4f46e5; --sa-text:#4f46e5; --sa-soft:rgba(79,70,229,.09);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }}:root[data-theme="dark"]{
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }
+.th-ai{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-sec{--sa:#e5484d;--sa-text:#c62a2f;--sa-soft:rgba(229,72,77,.09)}
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-chain{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-meme{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root:not([data-theme="light"]) .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root:not([data-theme="light"]) .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}}:root[data-theme="dark"] .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root[data-theme="dark"] .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root[data-theme="dark"] .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+.subpill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sub-bg);color:var(--sub-text);white-space:nowrap;letter-spacing:.02em}
+.sub-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+.sub-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+.hd-chips{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.topic{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--top-bg);color:var(--top-text);white-space:nowrap;letter-spacing:.02em}
+.topic-celeb{--top-bg:rgba(180,130,20,.12);--top-text:#92650a}
+.topic-pol{--top-bg:rgba(185,28,28,.10);--top-text:#b42318}
+.topic-ent{--top-bg:rgba(190,24,93,.10);--top-text:#be185d}
+.topic-sport{--top-bg:rgba(21,128,61,.10);--top-text:#15803d}
+.topic-tech{--top-bg:rgba(3,105,161,.10);--top-text:#0369a1}
+.topic-life{--top-bg:rgba(13,148,136,.10);--top-text:#0f766e}
+.topic-odd{--top-bg:rgba(124,45,18,.10);--top-text:#9a3412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root:not([data-theme="light"]) .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root:not([data-theme="light"]) .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root:not([data-theme="light"]) .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root:not([data-theme="light"]) .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root:not([data-theme="light"]) .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root:not([data-theme="light"]) .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}}:root[data-theme="dark"] .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root[data-theme="dark"] .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root[data-theme="dark"] .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root[data-theme="dark"] .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root[data-theme="dark"] .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root[data-theme="dark"] .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root[data-theme="dark"] .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--fill);padding:.08em .35em;border-radius:5px;word-break:break-all}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:0}
+.band{background:var(--band);color:#fff;padding:52px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.mast .dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mast .dateline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .pre{margin-top:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.mast .pre p{margin:2px 0}
+.mast .pre code{background:rgba(255,255,255,.18);color:#fff}
+.mast .legend{color:rgba(255,255,255,.85)}
+.mast .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.6)}
+.lift{margin-top:-64px;position:relative;z-index:2}
+/* summary panels */
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px}
+.brief h2,.actions summary{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0}
+ol.hl li{border-top:1px solid var(--line2)}
+ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:12px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}
+ol.hl a:hover .t{color:var(--accent)}
+ol.hl .s{padding-top:3px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);white-space:nowrap}
+ol.hl .t{font-size:16px;font-weight:500;line-height:1.55}
+.actions{margin:0 0 8px;padding:0 22px}
+.actions summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:16px 0}
+.actions summary::-webkit-details-marker{display:none}
+.actions summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .2s}
+.actions[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.actions summary .c{font-weight:600;color:var(--act-label);background:var(--act-bg);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.actions summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act-line)}
+.actions ul{list-style:none;margin:0 0 12px;padding:0}
+.actions li{border-top:1px solid var(--line2);padding:11px 0;font-size:14.5px;line-height:1.65}
+.actions li a{color:var(--text);font-weight:600}
+.actions li a:hover{color:var(--accent)}
+.actions li .s{display:block;margin-bottom:3px}
+.actions li p{margin:2px 0 0;color:var(--text2)}
+
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a[aria-current="true"]{color:var(--sa-text);border-bottom-color:var(--sa);font-weight:600}
+nav.toc li:not([class^="th-"]){--sa-text:var(--text);--sa:var(--text)}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px;opacity:.9}
+nav.toc li:last-child a::before{display:none}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;font-weight:400}
+
+/* sections */
+main{padding-bottom:24px}
+section.sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-head .idx{color:#0c0c14;background:var(--sa)}}:root[data-theme="dark"] .sec-head .idx{color:#0c0c14;background:var(--sa)}
+.sec-head h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--text)}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.sec-head .cnt a{color:var(--faint);margin-left:10px}
+h3.grp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sa-text);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp:first-of-type{margin-top:4px}
+h3.grp .grpc{display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sub-bg,var(--sa-soft));color:var(--sub-text,var(--sa-text))}
+h3.grp.grp-tw,h3.grp.grp-world{letter-spacing:0}
+h3.grp.grp-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+h3.grp.grp-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+dl.f .say dt{color:var(--muted);background:transparent;border:1px dashed var(--line);padding:0 8px}
+.card .hd .subpill{flex:none}
+p.intro{margin:0 0 16px;font-size:15.5px;color:var(--text2);line-height:1.75;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+
+/* cards */
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);font-variant-numeric:tabular-nums;min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;letter-spacing:.005em;overflow-wrap:anywhere}
+.card .lede{margin:-6px 0 0;color:var(--text2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.card .meta .dot{color:var(--faint)}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;color:var(--text);overflow-wrap:anywhere}
+dl.f dd p{margin:0}
+dl.f dd p+p{margin-top:4px}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--sa-text);background:var(--sa-soft)}
+.tag.rep{background:transparent;border:1px dashed var(--line);font-weight:500}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+ul.links li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 0}
+ul.links a{overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links a{color:var(--sa-text)}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+.legend{margin-top:10px;font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+
+/* market tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;margin:0 0 16px}
+.mkt{box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.mkt thead th{background:var(--sa-soft);color:var(--sa-text)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.mkt td{font-variant-numeric:tabular-nums}
+.mkt td.v{font-weight:600;white-space:nowrap}
+.mkt td.ch{white-space:nowrap}
+.mkt .k{font-weight:600;color:var(--text);font-size:14px;letter-spacing:0;white-space:nowrap}
+.mkt td.m{color:var(--muted);font-size:13px}
+.mkt td.m a{color:var(--muted)}
+td.up{color:var(--up)} td.down{color:var(--down)} td.na{color:var(--faint);font-style:italic}
+.mkt-note{display:none;font-size:12px;color:var(--faint);margin:0;padding:10px 16px 12px;border-top:1px solid var(--line2)}
+.mkt-note a{color:var(--muted)}
+
+/* footer */
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:36px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.srcs.fail span{color:var(--up);border-radius:10px}
+footer .tablewrap{margin-top:8px}
+footer table{font-size:13px}
+footer ul{padding-left:18px;margin:4px 0}
+.colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .mast h1{font-size:34px}
+  .brief{padding:4px 18px}
+  .band{padding:38px 0 84px}
+  .lift{margin-top:-60px}
+  .actions{padding:0 18px}
+  ol.hl a{grid-template-columns:1fr;gap:0;padding:11px 0}
+  ol.hl .s{padding:0 0 4px}
+  ol.hl .t{font-size:15.5px}
+  nav.toc{margin-top:16px}
+  nav.toc ol{padding:0 8px}
+  nav.toc a{padding:12px 9px 10px;font-size:14px}
+  section.sec{padding-top:36px}
+  .sec-head h2{font-size:26px}
+  .grid{gap:12px}
+  article.card{padding:18px 18px 14px;border-radius:16px}
+  .card h3{font-size:17px}
+  dl.f dd{font-size:15.5px}
+  /* market tables become stacked rows */
+  .mkt table,.mkt tbody{display:block}
+  .mkt thead{display:none}
+  .mkt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:1px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+  .mkt tr:last-child{border-bottom:none}
+  .mkt th,.mkt td{border:none;padding:0}
+  .mkt .k{grid-row:1;grid-column:1;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:0;white-space:normal}
+  .mkt td.v{grid-row:1;grid-column:2/4;text-align:right;font-size:15px}
+  .mkt td.m{grid-row:2;grid-column:1;font-size:12px}
+  .mkt td.c2{grid-row:2;grid-column:2;text-align:right;font-size:13px}
+  .mkt td.c3{grid-row:2;grid-column:3;text-align:right;font-size:13px}
+  .mkt td.srcc{display:none}
+  .mkt .mkt-note{display:block}
+  footer .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 10px}
+}
+@media print{nav.toc,.actions{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+.th-world{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
+.th-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}}:root[data-theme="dark"] .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}
+.unv{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(219,39,119,.10);color:#be185d;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}}:root[data-theme="dark"] .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}
+.more{margin-top:2px;font-size:14px;font-weight:600}
+ul.hl2{list-style:none;margin:0 0 8px;padding:0 18px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+ul.hl2 li{border-top:1px solid var(--line2);padding:10px 0;font-size:15px;line-height:1.6}
+ul.hl2 li:first-child{border-top:none}
+ul.hl2 .m{display:block;font-size:12.5px;color:var(--faint)}
+.jobs li a{font-weight:600}
+.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 10px}
+.topline .kicker{margin:0}
+.backlinks{margin:0 0 0 auto;display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.backlinks a{display:inline-flex;align-items:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.backlinks a+a{border-left:1px solid rgba(255,255,255,.16);border-top-left-radius:0;border-bottom-left-radius:0}
+.backlinks a:hover,.backlinks a:focus-visible{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+@media (max-width:480px){.topline{align-items:center;row-gap:9px}.backlinks{margin-left:0}.backlinks a{padding:6px 10px;font-size:12px}}
+/* ── 2026-12-12 UI/UX：一組主題列、精簡跳轉列、區塊標題帶完整專區連結、資料來源卡片 ── */
+.topnav.zbar{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.zbar a{font-size:13px;padding:4px 12px;gap:5px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30)}
+.zbar a[aria-current="page"]{background:#fff;color:#3730a3;border-color:#fff}
+.mast .dateline{font-size:14px}
+nav.toc.jump a{padding:10px 9px 9px;font-size:13px}
+nav.toc.jump a::before{width:6px;height:6px}
+nav.toc.jump .lbl{align-self:center;font-size:11.5px;color:var(--faint);padding:0 4px 0 6px;white-space:nowrap;letter-spacing:.04em}
+.sec-head{flex-wrap:wrap;gap:8px 12px}
+.sec-head h2 small{font-size:.55em;font-weight:600;color:var(--faint);margin-left:8px;letter-spacing:0}
+.sec-head .zlink{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--sa-text);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.sec-head .zlink:hover{text-decoration:none;border-color:var(--sa)}
+.intro.legend{font-size:13px;color:var(--faint);margin:0 0 18px}
+.foot h2{font-size:20px;margin:0 0 6px;color:var(--text)}
+.fsum{margin:0 0 14px;color:var(--muted);line-height:1.65}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0 0 12px}
+.scard{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow);min-width:0}
+.scard .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;color:var(--text);font-size:13.5px;line-height:1.35}
+.scard .st{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(22,163,74,.12);color:#15803d}
+.scard .st.warn{background:rgba(217,119,6,.14);color:#b45309}
+.scard .sn{font-size:21px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+.scard .sn small{font-size:11.5px;font-weight:500;color:var(--faint);margin-left:4px}
+.scard .sn.sm{font-size:16px}
+.scard p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.foot details.fd{margin:10px 0;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:0 14px}
+.foot details.fd summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--text);font-size:14px}
+.foot details.fd .tablewrap{margin:0 0 10px}
+.fnote{margin:0 0 12px;font-size:12.5px;color:var(--faint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .zbar a[aria-current="page"]{color:#312e81}:root:not([data-theme="light"]) .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}}:root[data-theme="dark"] .zbar a[aria-current="page"]{color:#312e81}:root[data-theme="dark"] .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+@media (max-width:760px){
+ .zbar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .zbar a{justify-content:center;padding:5px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+ .sec-head{padding:12px 14px}.sec-head h2{font-size:21px}
+ .sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard{padding:10px 11px}.scard .sn{font-size:18px}
+}
+@media (max-width:760px){.grid{grid-template-columns:1fr}ol.hl a{grid-template-columns:1fr;gap:2px}.mast h1{font-size:34px}}
+
+/* ── 2026-12-12 polish ── */
+nav.toc.jump ol{position:relative}
+nav.toc.jump a{transition:color .15s,border-color .15s}
+nav.toc.jump a.active{color:var(--sa-text);border-bottom-color:var(--sa)}
+nav.toc.jump.fr ol{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav.toc.jump.fl ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+nav.toc.jump.fl.fr ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.zmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 20px}
+.zstat{display:inline-flex;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:5px 13px;box-shadow:var(--shadow)}
+.zstat span+span::before{content:"·";margin:0 7px;color:var(--faint)}
+.zstat b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;margin-right:2px}
+details.howto{font-size:12.5px;color:var(--faint)}
+details.howto summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;padding:5px 2px}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"▾";font-size:10px;opacity:.7}
+details.howto[open]{flex-basis:100%}
+details.howto[open] summary::after{content:"▴"}
+details.howto p{margin:2px 0 0;line-height:1.7}
+.scard .sh{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.scard .sn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scard .sn .st{flex-shrink:0;white-space:nowrap}
+.scard .sn{flex-wrap:wrap;row-gap:4px}
+.scard .sn .v{min-width:0}
+.scard .nw{white-space:nowrap}
+.scard p{text-wrap:pretty}
+.foot .fsum{text-wrap:pretty}
+table.btab td:nth-child(3),table.btab th:nth-child(3){white-space:nowrap;text-align:right}
+@media (min-width:761px){
+ .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sgrid .scard.d-full,.sgrid .scard.mk{grid-column:1/-1}
+ .sgrid .scard.d-two{grid-column:span 2}
+}
+@media (max-width:760px){
+ .sgrid .scard.m-full,.sgrid .scard.mk{grid-column:1/-1}
+}
+
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.foot .colophon{align-items:center}
+.foot .up{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s}
+@media (hover:hover){.foot .up:hover{border-color:var(--accent)}}
+.foot .up:focus-visible{border-color:var(--accent)}
+@media (max-width:760px){.foot .colophon{flex-wrap:wrap;gap:8px 12px}.foot .up{margin-left:auto}}
+.backlinks .themebtn{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:0 999px 999px 0;font-size:13px;line-height:1;cursor:pointer;transition:background .15s}
+@media (hover:hover){.backlinks .themebtn:hover{background:rgba(255,255,255,.18)}}
+.backlinks .themebtn:focus-visible{background:rgba(255,255,255,.18)}
+.backlinks a:first-of-type{border-top-left-radius:999px;border-bottom-left-radius:999px}
+
+dialog.srcdlg{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);width:min(94vw,760px);max-width:none;max-height:min(86vh,86dvh);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog.srcdlg[open]{display:flex;flex-direction:column}
+dialog.srcdlg::backdrop{background:rgba(8,8,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.srcdlg-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.srcdlg-hd h2{margin:0;font-size:18px;color:var(--text)}
+.srcdlg-x{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--text);font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.srcdlg-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px 22px;color:var(--muted);font-size:13.5px}
+.srcdlg-body .fsum{margin-top:0}
+html.dlg-open{overflow:hidden}
+@media (max-width:760px){dialog.srcdlg{width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.srcdlg-body{padding:14px 16px 20px}}
+
+/* ── calm hero: tier 2 = title + quiet meta strip, no pills ── */
+.mast .topline{margin-bottom:12px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0}
+.titlerow h1{margin:0}
+.dn{display:inline-flex;align-items:baseline;gap:14px;font-size:14px}
+.dn:empty{display:none}
+.dn a{color:rgba(255,255,255,.80);text-decoration:none;font-weight:600;padding:6px 2px;white-space:nowrap;transition:color .15s}
+@media (hover:hover){.dn a:hover{color:#fff}}
+.dn a:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;margin:10px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+.hmeta i{font-style:normal;opacity:.55;margin:0 7px}
+.hm-l,.hm-r{display:inline-flex;align-items:center;flex-wrap:wrap}
+.hmeta a,.hmeta button{color:rgba(255,255,255,.82);text-decoration:none;transition:color .15s}
+.hmeta button{appearance:none;-webkit-appearance:none;font:inherit;background:none;border:0;padding:6px 0;margin:0;cursor:pointer}
+.hmeta .hm-r a{padding:6px 0}
+@media (hover:hover){.hmeta a:hover,.hmeta button:hover{color:#fff}}
+.hmeta a:focus-visible,.hmeta button:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.zbar{margin-top:26px!important}
+@media (max-width:480px){.hmeta{flex-direction:column;align-items:flex-start;gap:0}.hmeta .hm-r{margin-left:-0px}.hmeta .hm-sep{flex-basis:100%;height:0;margin:0;overflow:hidden;opacity:0}}
+.hmeta .bui-upd{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style><style id="bui-polish-v1">
+/* @polish 2026-12-13：減法整理（摺疊來源、單一導覽、三層卡片、複製、釘選） */
+details.bui-srcfold{margin:6px 0 14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow)}
+details.bui-srcfold>summary{cursor:pointer;list-style:none;display:block;position:relative;padding:12px 40px 12px 16px;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+details.bui-srcfold>summary::-webkit-details-marker{display:none}
+details.bui-srcfold>summary::after{content:"▾";position:absolute;right:16px;top:13px;font-size:11px;color:var(--faint)}
+details.bui-srcfold[open]>summary::after{content:"▴"}
+details.bui-srcfold>summary .bui-sfh{color:var(--faint);font-weight:500;font-size:13px;white-space:nowrap}
+details.bui-srcfold>.bui-sfb{padding:4px 16px 14px;border-top:1px solid var(--line2)}
+details.bui-srcfold>.bui-sfb>:first-child{margin-top:12px}
+.bui-soc,.card .meta .unv.bui-soc{display:inline-block;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-soc,:root:not([data-theme="light"]) .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}}:root[data-theme="dark"] .bui-soc,:root[data-theme="dark"] .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}
+.bui-sep{color:var(--faint);margin:0 6px}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.bui-pt{font-weight:600}
+.mkt-cap{margin:0 0 8px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.mkt-cap a{color:var(--muted)}
+.tablewrap.mkt.bui-m3 table{width:100%;table-layout:auto}
+.tablewrap.mkt.bui-m3{overflow-x:visible}
+.tablewrap.mkt.bui-m3 td.v,.tablewrap.mkt.bui-m3 td.ch,.tablewrap.mkt.bui-m3 th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap.mkt.bui-m3 td.ch small{display:block;font-size:11.5px;opacity:.75;font-weight:500}
+.tablewrap.mkt.bui-m3 .k{white-space:normal}
+dl.f>div.imp{border-left:2px solid var(--sa,var(--accent));padding-left:12px;margin-left:1px}
+dl.f>div.act{background:var(--sa-soft,rgba(79,70,229,.07));border-radius:10px;padding:10px 12px}
+dl.f>div.imp>dt,dl.f>div.act>dt{margin-top:0}
+.bui-copy{appearance:none;-webkit-appearance:none;font:inherit;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1;color:var(--faint);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.bui-copy svg{width:13px;height:13px}
+@media (hover:hover){.bui-copy:hover{color:var(--text);border-color:var(--line)}}
+.bui-copy.ok{color:#15803d;border-color:rgba(22,163,74,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}}:root[data-theme="dark"] .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}
+.bui-cmeta{display:flex;align-items:center;margin:0 0 8px}
+.dn-off,.bui-dn-off{opacity:.45;cursor:default;white-space:nowrap}
+.dn .dn-off{color:rgba(255,255,255,.8);font-weight:600;padding:6px 2px}
+@media (max-width:760px){
+ nav.topnav.zbar,nav.bui-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ nav.topnav.zbar::-webkit-scrollbar,nav.bui-pills::-webkit-scrollbar{display:none}
+ nav.topnav.zbar a,nav.bui-pills a{flex:none!important;padding-left:12px!important;padding-right:12px!important;overflow:visible!important}
+}
+.tablewrap.mkt.bui-m3 table{display:table!important;border-collapse:collapse}
+.tablewrap.mkt.bui-m3 thead{display:table-header-group!important}
+.tablewrap.mkt.bui-m3 tbody{display:table-row-group!important}
+.tablewrap.mkt.bui-m3 tr{display:table-row!important;padding:0!important}
+.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{display:table-cell!important;padding:9px 14px!important;border:none!important;border-bottom:1px solid var(--line2)!important;vertical-align:middle;font-size:14px!important}
+.tablewrap.mkt.bui-m3 tbody tr:last-child>*{border-bottom:none!important}
+.tablewrap.mkt.bui-m3 thead th{font-size:12.5px!important;font-weight:700;text-align:left}
+.tablewrap.mkt.bui-m3 thead th.r{text-align:right}
+.tablewrap.mkt.bui-m3 td.ch{font-weight:600}
+@media (max-width:480px){.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{padding:8px 10px!important;font-size:13.5px!important}}
+</style><style id="bui-unify-v1">
+/* @unify 2026-12-13：全站樣式統一（頂列分段、主題色、hero 膠囊、精簡卡片「看細節」、舊單頁頂列） */
+/* 1. 頂列分段列：中間直角、首尾圓角、分隔線筆直 */
+.bui-nav>a,.bui-nav>button{border-radius:0!important}
+.bui-nav>:first-child{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
+.bui-nav>:last-child{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important}
+/* 2. 主題色：股市＝青綠、行銷與廣告＝洋紅、個人理財＝琥珀 */
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-mktg{--sa:#c026d3;--sa-text:#a21caf;--sa-soft:rgba(192,38,211,.09)}
+.th-pf,.zc-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root:not([data-theme="light"]) .th-pf,:root:not([data-theme="light"]) .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root[data-theme="dark"] .th-pf,:root[data-theme="dark"] .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+/* 3. hero：band 底部、浮起面板、切換膠囊（32px／13px） */
+.mast .band{padding-bottom:92px!important}
+.lift{margin-top:-64px!important}
+.mast nav.zbar,.mast nav.bui-pills{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-top:22px!important}
+.mast nav.zbar>a,.mast nav.bui-pills>a{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;box-sizing:border-box;padding:0 12px!important;font-size:13px!important;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);border-radius:999px;white-space:nowrap;text-decoration:none;overflow:visible!important;flex:none}
+.mast nav.zbar>a[aria-current],.mast nav.bui-pills>a[aria-current]{background:#fff;color:#1d1d1f;border-color:#fff}
+@media (hover:hover){.mast nav.zbar>a:not([aria-current]):hover,.mast nav.bui-pills>a:not([aria-current]):hover{background:rgba(255,255,255,.26);text-decoration:none}}
+@media (max-width:760px){
+ .mast nav.zbar,.mast nav.bui-pills{flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 28px 2px 0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+ .mast nav.zbar::-webkit-scrollbar,.mast nav.bui-pills::-webkit-scrollbar{display:none}
+ .mast nav.zbar>a,.mast nav.bui-pills>a{flex:none!important}
+}
+@media (max-width:600px){.mast .band{padding-bottom:84px!important}.lift{margin-top:-60px!important}}
+/* 4. 精簡卡片（領域知識專區＋職業日報）：標題＋重點預覽＋來源，「看細節」展開三層 */
+.grid:has(>article.cc){gap:14px!important}
+article.card.cc{padding:18px 20px 14px!important;border-radius:18px!important;display:flex;flex-direction:column;gap:10px}
+article.card.cc>*{margin-top:0;margin-bottom:0}
+article.card.cc>.hd{display:flex;align-items:flex-start;gap:10px;margin:0}
+article.card.cc>.hd>.no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);min-width:1.6em;line-height:20px;font-variant-numeric:tabular-nums}
+article.card.cc .hx{min-width:0;flex:1;display:grid;gap:6px}
+article.card.cc .hx>p.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:12px;color:var(--faint);line-height:20px}
+article.card.cc .hx>p.when .bui-copy{margin-left:auto}
+article.card.cc>.hd h3{margin:0!important;font-size:17px!important;line-height:1.45!important;font-weight:750!important;letter-spacing:-.005em;color:var(--text);overflow-wrap:anywhere}
+article.card.cc .tp{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;background:var(--sa-soft);color:var(--sa-text);line-height:1.5}
+article.card.cc .fresh{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;line-height:1.5}
+article.card.cc .fresh.today{background:#dc2626;color:#fff}
+article.card.cc .fresh.week{background:var(--fill);color:var(--muted)}
+article.card.cc .lab-unv,article.card.cc .bui-soc{display:inline-block;margin:0!important;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+article.card.cc ul.snap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+article.card.cc ul.snap>li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.55;color:var(--text2);margin:0}
+article.card.cc .snap .k{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--sa-text);background:var(--sa-soft);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .snap .k.mat{color:var(--act-label);background:var(--act-bg)}
+article.card.cc p.csrc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font-size:12.5px;line-height:1.6;color:var(--faint)}
+article.card.cc p.csrc .cl{font-weight:600}
+article.card.cc p.csrc a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc p.csrc .cn{color:var(--faint)}
+article.card.cc details.more{margin:2px 0 0;padding:0;border:0;background:transparent}
+article.card.cc details.more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 14px;margin:0;border-radius:12px;background:var(--sa-soft);color:var(--sa-text);font-size:13.5px;font-weight:700;cursor:pointer;list-style:none;box-shadow:none}
+article.card.cc details.more>summary::-webkit-details-marker{display:none}
+article.card.cc details.more>summary::marker{content:""}
+article.card.cc details.more>summary::after{content:none}
+@media (hover:hover){article.card.cc details.more>summary:hover{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+article.card.cc details.more>summary .when-open{display:none}
+article.card.cc details.more[open]>summary .when-closed{display:none}
+article.card.cc details.more[open]>summary .when-open{display:inline}
+article.card.cc .chev{transition:transform .15s;flex:none}
+article.card.cc details.more[open]>summary .chev,article.card.cc button.fold-close .chev{transform:rotate(180deg)}
+article.card.cc .more-body{display:grid;gap:12px;padding:12px 2px 2px}
+article.card.cc .more-body>p.when{font-size:12px;color:var(--faint);margin:0}
+article.card.cc dl.f{margin:0;display:grid;gap:12px}
+article.card.cc dl.f>div,article.card.cc .blk{margin:0}
+article.card.cc dl.f dt,article.card.cc .blk .lab{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:6px;background:var(--sa-soft);color:var(--sa-text);margin:0 0 6px;line-height:1.6}
+article.card.cc dl.f dd{margin:0}
+article.card.cc dl.f dd p,article.card.cc .blk p{margin:0;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc dl.f>div.imp,article.card.cc .blk+.blk{border-left:2px solid var(--sa);padding-left:12px;margin-left:1px;background:transparent;border-radius:0}
+article.card.cc dl.f>div.imp>dt,article.card.cc .blk+.blk .lab{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act{background:var(--act-bg);border-left:3px solid var(--act-line);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.act>dt{background:transparent;padding:0;color:var(--act-label)}
+article.card.cc dl.f>div.say{background:rgba(219,39,119,.05);border:1px solid rgba(219,39,119,.16);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.say>dt{background:transparent;padding:0;color:#be185d}
+article.card.cc ul.facts,article.card.cc ul.uses{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+article.card.cc .facts li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc .facts li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--sa-text)}
+article.card.cc .uses li{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:14px;line-height:1.6;color:var(--text2)}
+article.card.cc .uses .k{font-size:11px;font-weight:800;color:var(--muted);background:var(--fill);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .src{margin:0;padding:10px 0 0;border-top:1px solid var(--line2)}
+article.card.cc .src .tags:empty{display:none}
+article.card.cc .src ul.links,article.card.cc .src ul.links2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;line-height:1.6}
+article.card.cc .src ul.links>li{display:flex;flex-wrap:wrap;gap:4px 14px}
+article.card.cc .src a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc button.fold-close{appearance:none;-webkit-appearance:none;font:inherit;display:flex;width:100%;align-items:center;justify-content:center;gap:6px;min-height:38px;margin:2px 0 0;padding:8px 14px;border:0;border-radius:12px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) article.card.cc .lab-unv,:root:not([data-theme="light"]) article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root:not([data-theme="light"]) article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root:not([data-theme="light"]) article.card.cc dl.f>div.say>dt{color:#f9a8d4}}:root[data-theme="dark"] article.card.cc .lab-unv,:root[data-theme="dark"] article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root[data-theme="dark"] article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root[data-theme="dark"] article.card.cc dl.f>div.say>dt{color:#f9a8d4}
+@media (max-width:600px){article.card.cc{padding:16px 16px 12px!important}article.card.cc>.hd h3{font-size:16.5px!important}}
+.sec:has(article.cc) .sec-head h2{font-size:24px}
+@media (max-width:760px){.sec:has(article.cc) .sec-head h2{font-size:20px}}
+/* 5. 舊單頁晨報：複製鈕併入標題列，不再多佔一列 */
+.card>.hd>.bui-copy{margin-left:auto;flex:none;align-self:flex-start}
+
+article.card.cc dl.f dd p,article.card.cc dl.f dd,article.card.cc .blk p{font-weight:400!important}
+@media (max-width:480px){.hmeta .hm-l{display:flex;flex-direction:column;align-items:flex-start}.hmeta .hm-l>i{display:none}}
+
+/* 6. 專區「更多延伸標題」預設摺疊（與 .more 看細節同一組 chevron／表面語言） */
+details.hl-fold{margin:14px 0 6px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+details.hl-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:11px 16px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.5}
+details.hl-fold>summary::-webkit-details-marker{display:none}
+details.hl-fold>summary::marker{content:""}
+details.hl-fold>summary::after{content:none}
+details.hl-fold .hl-hint{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);font-size:12.5px;font-weight:700}
+details.hl-fold .hl-hint .when-open{display:none}
+details.hl-fold[open] .hl-hint .when-open{display:inline}
+details.hl-fold[open] .hl-hint .when-closed{display:none}
+details.hl-fold .chev{transition:transform .15s;flex:none}
+details.hl-fold[open] .chev{transform:rotate(180deg)}
+@media (hover:hover){details.hl-fold>summary:hover .hl-hint{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+details.hl-fold>summary:focus-visible{outline:2px solid var(--sa);outline-offset:-2px;border-radius:16px}
+details.hl-fold[open]>summary{border-bottom:1px solid var(--line2)}
+details.hl-fold>ul.hl2{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+
+/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝詳細內容（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
+article.card.cc>p.tldr{margin:0;font-size:15px;line-height:1.7;color:var(--text);font-weight:500;letter-spacing:.005em;text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc>p.tldr.legacy{font-weight:400;color:var(--text2)}
+article.card.cc dl.f>div.facts>dd{margin:0}
+article.card.cc dl.f>div.facts ul.facts{gap:8px}
+article.card.cc dl.f>div.facts ul.facts li{text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc dl.f>div.bg>dt{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act dd p{color:var(--text)}
+@media (max-width:600px){article.card.cc>p.tldr{font-size:14.5px;line-height:1.68}article.card.cc .facts li,article.card.cc dl.f dd p{font-size:14px;line-height:1.7}}
+</style><style id="bui-navsync">
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style></head>
+<body class="th-ai" id="top"><a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<div class="bui-top"><p class="kicker">主題專區</p><nav aria-label="網站導覽" class="bui-nav"><a href="../../../">首頁</a><a href="../../../daily-v2/">晨報</a><a aria-current="page" href="../../../#domain">領域知識</a><a href="../../../jobs/">職業別</a><a href="../../../dates/">重要日子</a><a href="../../../archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme themebtn" data-bui-theme="" type="button">🌙</button></nav></div>
+<div class="titlerow"><h1>🛠️ AI 實戰專區</h1><!--dn--><span class="dn" data-date="2026-12-16" data-zone="ai-practice"><a href="2026-12-15.html" rel="prev" aria-label="前一天 2026-12-15">‹ 12/15</a><span class="dn-off" aria-disabled="true" title="已是最新一期">最新 ›</span></span><!--/dn--></div>
+<div class="hmeta"><span class="hm-l" data-u="1"><span>2026 年 12 月 16 日（週三）</span><i aria-hidden="true">·</i><time class="bui-upd" data-upd="" datetime="2026-12-16T06:18:00+08:00">更新時間：2026-12-16 06:18 (UTC+8)</time><i aria-hidden="true" class="hm-sep">·</i><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span></span><span class="hm-r"><button aria-controls="srcdlg" aria-haspopup="dialog" class="srcopen" type="button">資料來源</button></span></div><nav aria-label="主題" class="topnav zbar"><a href="../../index.html">📰 今日</a><a href="../../zones/ai/index.html">🤖 AI</a><a href="../../zones/sec/index.html">🔐 資安</a><a href="../../zones/mkt/index.html">📈 股市</a><a href="../../zones/world/index.html">🌍 國際</a><a href="../../zones/chain/index.html">⛓️ 區塊鏈</a><a href="../../zones/social/index.html">🔥 社群熱議</a><a aria-current="page" href="../../zones/ai-practice/index.html">🛠️ AI 實戰</a><a href="../../../jobs/marketing-sales.html">📣 行銷與廣告</a><a href="../../zones/pf/index.html">💳 個人理財</a></nav>
+</div></div></header>
+<div class="wrap lift"><section class="brief panel"><h2>今日重點</h2><ol class="hl"><li class="th-ai"><a href="#s-669c6e00"><span class="s"><span class="pill">官方更新</span></span><span class="t">Antigravity 修好狂寫 SSD 的 bug：桌面版升到 v2.40.1、CLI 升到 v1.5.31</span></a></li><li class="th-ai"><a href="#s-75976235"><span class="s"><span class="pill">官方更新</span></span><span class="t">Claude Code 測試「訂閱 MCP 事件」，v2.1.348 同步修掉多個 2.1.347 迴歸問題</span></a></li><li class="th-ai"><a href="#s-8c746098"><span class="s"><span class="pill">技巧與工作流</span></span><span class="t">Addy Osmani 教用 Claude Code 做 eval 與 hill climbing：先建評分表，再一次改一處</span></a></li></ol></section></div><nav aria-label="本頁段落" class="toc jump"><ol><li aria-hidden="true" class="lbl">本頁</li><li class="th-ai"><a href="#sub-0">官方更新<span class="n">10</span></a></li><li class="th-ai"><a href="#sub-1">工具與套件<span class="n">19</span></a></li><li class="th-ai"><a href="#sub-2">社群分享<span class="n">8</span></a></li><li class="th-ai"><a href="#sub-3">技巧與工作流<span class="n">20</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav><main class="wrap th-ai" id="main"><div class="zmeta"><p class="zstat"><span><b>14</b> 則摘要</span><span><b>43</b> 則標題</span><span>12/09 06:00–12/16 05:19</span></p><details class="howto"><summary>閱讀說明</summary><p>資料視窗為台北時間 12/09 06:00 至 12/16 05:19。主題池中本主題 323 則，去重後 277 個事件；本頁列出 14 則摘要＋43 則標題，連結都已檢查。標「社群消息・僅供參考」的是社群貼文；「據報導」＝新聞提到該平台、但沒找到原始貼文。</p></details></div><section class="sec th-ai" id="sub-0"><div class="sec-head"><span class="idx">01</span><h2>官方更新</h2><span class="cnt">10 則</span></div><div class="grid"><article class="card panel two cc" id="s-669c6e00"><div class="hd"><span class="no">01</span><div class="hx"><p class="when"><span>12/15 10:26</span></p><h3>Antigravity 修好狂寫 SSD 的 bug：桌面版升到 v2.40.1、CLI 升到 v1.5.31</h3></div></div><p class="tldr">用 Antigravity 或 agy 的人今天就更新，不然長時間任務會一直磨損硬碟</p><p class="csrc"><span class="cl">來源</span><a href="https://antigravity.google/docs/changelog.md" rel="noopener" target="_blank">Antigravity Changelog（12/14）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>官方 changelog：App v2.40.1（12/14）改成背景命令日誌逐步追加，不再每次更新就整個重寫；對話步驟沒變時也跳過本機資料庫寫入</li><li>Tom's Hardware 報導有使用者 3.5 小時被寫入 287GB；GitHub 回報者估計 8 小時任務約 400GB，寫入量隨背景任務時間呈平方成長</li><li>論壇有使用者稱 SSD 壽命被吃掉 20%；CLI 修正版 v1.5.31 於 12/15 推出</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>SSD 能承受的總寫入量有限，AI 代理長時間跑背景命令時，日誌反覆重寫會在不知不覺中縮短硬碟壽命。Antigravity 預設會自動更新，但仍建議確認版本。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>桌面版到 Help（macOS 在選單列 Antigravity）→ About Antigravity 檢查是否為 v2.40.1 以上；CLI 在終端機執行 agy update。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://antigravity.google/docs/changelog.md" rel="noopener" target="_blank">Antigravity Changelog（12/14）</a><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-antigravity-ai-tool-patched-after-it-was-caught-writing-287gb-to-an-ssd-in-3-5-hours-ate-20-percent-of-a-drives-lifespan-excessive-writes-and-rewrites-attributed-to-background-task-tracking" rel="noopener" target="_blank">Tom's Hardware（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-75976235"><div class="hd"><span class="no">02</span><div class="hx"><p class="when"><span>12/15 12:00</span></p><h3>Claude Code 測試「訂閱 MCP 事件」，v2.1.348 同步修掉多個 2.1.347 迴歸問題</h3></div></div><p class="tldr">Claude Code 可以等建置跑完等事件自動接手，不用你一直回頭盯</p><p class="csrc"><span class="cl">來源</span><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" rel="noopener" target="_blank">Claude Changelog（12/15）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>MCP 事件訂閱為 Pro、Max、Ultra 方案的選用測試版：用 v2.1.345 以上版本，在本機終端機設定 CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 啟動</li><li>v2.1.348 修正 2.1.347 造成的兩個迴歸：部分 HTTP MCP 伺服器短暫斷網後工具消失、走閘道或雲端代理時因新 beta 標頭被拒（403）導致每則訊息失敗</li><li>也修正重開工作階段後自動重啟你已停止的背景命令或代理，並新增 CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP，可從備份還原損壞的 ~/.claude.json</li><li>Windows 的 Git Bash 直接輸入 rm 刪除家目錄會被拒絕（腳本內不在此限）</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>MCP（讓 AI 接外部工具的標準協定）從「AI 主動呼叫」走向「工具主動通知 AI」，適合 CI 建置、部署等需要等待的流程；測試版行為可能變動。若昨天升 2.1.347 後遇到 MCP 工具消失或 403，這版就是解法。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>執行 claude update 升到 v2.1.348；想試事件訂閱的話，先在非正式專案設環境變數測試。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://claude.com/changelog/mcp-event-subscriptions-in-claude-code" rel="noopener" target="_blank">Claude Changelog（12/15）</a><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener" target="_blank">GitHub Release v2.1.348（12/16）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-3807c51d"><div class="hd"><span class="no">03</span><div class="hx"><p class="when"><span>12/15 12:00</span></p><h3>Claude Desktop 的 Code 分頁 SSH 工作階段正式開放，可直接在遠端主機跑 Claude Code</h3></div></div><p class="tldr">在筆電的 Claude 視窗裡，就能讓 Claude Code 在你的伺服器上工作</p><p class="csrc"><span class="cl">來源</span><a href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" rel="noopener" target="_blank">Claude Changelog</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>在提示框下方的環境選單選「Add SSH connection」（可能在 Other machines 底下），再選遠端資料夾即可開始</li><li>Pro、Max、Ultra、Team、Enterprise 方案可用，遠端主機支援 Linux、macOS、Windows</li><li>Claude Code 會以你的身分登入並在遠端執行指令</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>適合程式與資料放在家中主機、雲端 VM 或公司伺服器的人，不必另外開終端機 SSH。因為是以你的權限執行，官方提醒只連你信任的機器。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>要連正式環境前，先用權限較小的帳號或測試主機試跑。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available" rel="noopener" target="_blank">Claude Changelog</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-98832aeb"><div class="hd"><span class="no">04</span><div class="hx"><p class="when"><span>12/16 04:28</span><span class="unv bui-soc">社群消息・僅供參考</span></p><h3>OpenAI：ChatGPT 與 Codex 外掛兩個月內從 5,000 個暴增到 2.5 萬個</h3></div></div><p class="tldr">ChatGPT／Codex 外掛生態爆發，開發者現在也能看到自己外掛的使用數據</p><p class="csrc"><span class="cl">來源</span><a href="https://x.com/OpenAIDevs/status/2132935810953728406" rel="noopener" target="_blank">X @OpenAIDevs（12/16 04:28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>OpenAI Developers 12/16 表示開發者社群與夥伴已打造超過 25,000 個 ChatGPT 與 Codex 外掛，兩個月前約 5,000 個</li><li>同步推出外掛分析（plugin analytics），並更新外掛擴充、發布與審核流程</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>外掛數量暴增代表選擇變多，但品質與權限風險也跟著增加；開發者則多了衡量使用狀況的工具。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>安裝外掛前看清楚它要求的權限，只裝用得到的。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://x.com/OpenAIDevs/status/2132935810953728406" rel="noopener" target="_blank">X @OpenAIDevs（12/16 04:28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（6 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-684131bf"><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.4" rel="noopener" target="_blank">openai/codex 0.179.0-alpha.4</a><span class="m">官方 release（Claude Code／Codex／Gemini CLI）・12/16 00:40</span></li><li id="s-31c5a99a"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" rel="noopener" target="_blank">anthropics/claude-code v2.1.348</a><span class="m">官方 release（Claude Code／Codex／Gemini CLI）・12/16 04:07</span></li><li id="s-6a1be5e6"><a href="https://x.com/0xTimQ/status/2132260041726087579" rel="noopener" target="_blank">you've been scammed out of $2,220 a year Cursor, Claude Code and Devin are just a prompt. every one of them leaked. Astra's too, 3 days after launch part 4 of 5 paste them into a free agent running on</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/14 07:43</span></li><li id="s-b5ee6b9f"><a href="https://x.com/Andy_whhh/status/2132677023399067688" rel="noopener" target="_blank">昨晚的 AI 圈简直疯了！梳理一下时间线： 01:00 — Fish Audio 开源实时语音模型。 01:02 — Google 发布全新 Gemini Agent 01:52 — Claude 上线手机桌面自定义组件 02:03 — ChatGPT 合并 Chat 和 Work 03:24 — OpenAI 发布 Skydive 短短 144 分钟，5 个重磅更新 以及凌晨5点 Codex额度</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/15 11:20</span></li><li id="s-792b529c"><a href="https://dev.classmethod.jp/en/articles/20261215-cc-updates-v2-1-347/" rel="noopener" target="_blank">Claude Code v2.1.347 新增 /eval-builder 指令，可用歷史 PR 驗證 REVIEW.md 規則成效 ｜ dev.classmethod.jp ｜ 2026-12-15 ｜ 付費方案測試版支援回測 /code-review 並調整 auto mode 放行</a><span class="m">gemini・12/15 12:00</span></li><li id="s-2d21f20a"><a href="https://x.com/aura_uniiiii/status/2132844071236534442" rel="noopener" target="_blank">我大胆预测一波： 未来 OpenAI 或 Anthropic 会推出专门针对图形渲染和高性能计算优化的云端 Codex / Claude Code，提供类似 Google Colab 的这种可按需配置的云端计算实例 Agent 可以自主调度 CPU / GPU 资源，完成并行渲染，长时间后台任务，视频合成以及复杂的 3D 动画制作 用户只需要提供创意，本地设备甚至只需要负责交互和预览 云端算力额度</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/15 22:23</span></li></ul></details></section><section class="sec th-ai" id="sub-1"><div class="sec-head"><span class="idx">02</span><h2>工具與套件</h2><span class="cnt">19 則</span></div><div class="grid"><article class="card panel two cc" id="s-3f0f7411"><div class="hd"><span class="no">05</span><div class="hx"><p class="when"><span>12/15 09:56</span></p><h3>Sakana AI 開源程式代理 Sakana Code，同步推出協調模型 Fugu Max v2</h3></div></div><p class="tldr">日本 Sakana 把公司內部在用的寫程式代理開源，macOS 和 Linux 都能裝</p><p class="csrc"><span class="cl">來源</span><a href="https://sakana.ai/sakana-code-release/" rel="noopener" target="_blank">Sakana AI 官方</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>Sakana Code 的 Rust 核心與 sakana CLI 以 Apache 2.0 授權放上 GitHub，另有 macOS 桌面版</li><li>預設模型 Fugu Max v2，API 價格每百萬 token 輸入 1.0、輸出 4.5、快取 0.1 美元</li><li>除了寫程式，也能把文件、資料集、試算表整理成附來源與圖表的報告；執行指令前會先徵求同意</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>多一個可自架、可改的開源代理框架（harness，管上下文與工具呼叫的那一層），適合想研究代理運作或接自家模型的人；生態與穩定度仍待觀察。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>想試的話先讀 GitHub 上的安裝說明與 SECURITY 文件，在測試專案上跑。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://sakana.ai/sakana-code-release/" rel="noopener" target="_blank">Sakana AI 官方</a><a href="https://github.com/SakanaAI/sakanacode" rel="noopener" target="_blank">GitHub SakanaAI/SakanaCode</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="b-91e4c6a8"><div class="hd"><span class="no">06</span><div class="hx"><p class="when"></p><h3>Claude 可幫你做手機主畫面小工具，iPhone、iPad、Android 都支援</h3></div></div><p class="tldr">用一句話描述想看的資訊，Claude 就能做成主畫面小工具定時更新</p><p class="csrc"><span class="cl">來源</span><a href="https://technews.tw/2026/12/15/make-your-own-home-screen-widgets-with-claude/" rel="noopener" target="_blank">TechNews（12/15）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>每個小工具可使用一個已連結到 Claude 的 App 或你同意的網站，App 關閉後仍每 15～60 分鐘更新</li><li>連續 7 天沒開 Claude App，更新會暫停；功能仍在測試，多數健康與財務類連接器不支援</li><li>建立與每次更新的請求都計入使用額度；需 iOS 26.4 以上或 Android 12 以上</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>把常看的會議、待辦或資料整理成小工具，省去每次打開 App 問同樣問題；但會持續消耗額度，也要留意授權給小工具的資料範圍。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>可先試官方範例：會議前提醒、附線上會議加入鍵的小工具，再依需求改提示詞。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://technews.tw/2026/12/15/make-your-own-home-screen-widgets-with-claude/" rel="noopener" target="_blank">TechNews（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-66e7b70f"><div class="hd"><span class="no">07</span><div class="hx"><p class="when"><span>12/16 00:00</span></p><h3>GitHub：Copilot Fusion 自動調度多模型，寫程式任務估計省電 41%</h3></div></div><p class="tldr">不是每一步都要叫最貴的模型，交給系統分派能省錢也省電</p><p class="csrc"><span class="cl">來源</span><a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" rel="noopener" target="_blank">GitHub Blog（12/15）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>GitHub 與微軟 AI for Good Lab 分析 Terminal-Bench 4.1：Copilot Fusion Max 每次嘗試比當時第二名（Opus 5.5 Max 搭 Claude Code）成本少 58%、估計用電少 41%</li><li>Fusion 會決定何時呼叫哪個模型；例如「cascade」模式先由較省的模型起草，再由第二個模型檢查</li><li>能耗為估算值，延伸自微軟 AI for Good Lab 先前經同儕審查的研究方法</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>多模型分工（便宜模型做初稿、強模型把關）是降低代理成本的通用思路，自己用 Claude Code 也能手動套用；數據由 GitHub 自家發布。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" rel="noopener" target="_blank">GitHub Blog（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-51d23fb3"><div class="hd"><span class="no">08</span><div class="hx"><p class="when"><span>12/15 09:24</span></p><h3>巴西 Nubank 推出 MCP 伺服器，讓 AI 助理查帳、發起付款</h3></div></div><p class="tldr">銀行開始正式開門讓 AI 代理動你的帳戶，但每筆付款都要你在 App 按確認</p><p class="csrc"><span class="cl">來源</span><a href="https://nu-mcp.nubank.com.br/?lang=en" rel="noopener" target="_blank">Nubank 官網</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>經 Nubank App 授權後，可讓 AI 查詢帳戶與信用卡、發起付款</li><li>AI 發起的付款請求會送到 Nu App，使用者確認收款方與金額並輸入密碼後才完成</li><li>頁面顯示可設定 AI 的使用額度；Hacker News 討論約 120 分</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>MCP 讓 AI 代理以標準方式接上金融服務，「AI 提案、人在 App 核准」是目前較安全的設計，可作為觀察金融業開放 AI 代理的指標；授權前仍要確認可動用的額度上限。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://nu-mcp.nubank.com.br/?lang=en" rel="noopener" target="_blank">Nubank 官網</a><a href="https://news.ycombinator.com/item?id=50899739" rel="noopener" target="_blank">Hacker News（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（15 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-f6531f7b"><a href="https://news.ycombinator.com/item?id=50889337" rel="noopener" target="_blank">Show HN: An open-source linter for SKILL.md where every rule quotes the docs</a><span class="m">HN・12/14 21:06</span></li><li id="s-86cb063b"><a href="https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/" rel="noopener" target="_blank">Tuning evaluation metrics to your agent's domain</a><span class="m">Google Developers Blog・</span></li><li id="s-bab0b280"><a href="https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise/" rel="noopener" target="_blank">How to securely connect internal Cloud Run MCP servers to Gemini Enterprise</a><span class="m">Google Developers Blog・</span></li><li id="s-02884867"><a href="https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/" rel="noopener" target="_blank">Get more done in Chrome with 3 updates to skills</a><span class="m">Google 官方部落格・12/11 02:00</span></li><li id="s-e07461fa"><a href="https://www.ithome.com.tw/news/181316" rel="noopener" target="_blank">蠕蟲Shai-Hulud出現變種，鎖定AI程式碼助理而來</a><span class="m">iThome・12/15 00:00</span></li><li id="s-9758ded6"><a href="https://x.com/dextune/status/2131577277829795920" rel="noopener" target="_blank">skill-endless-scene Build endless travel scenes you can edit and publish as 3D websites The camera and hero stay still while the ground, middle distance and painted horizon move to create continuous t</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/12 10:30</span></li><li id="s-0e356101"><a href="https://x.com/eryvanxbz/status/2131096921838366951" rel="noopener" target="_blank">The terminal is the wrong UI for coding agents. Tools like Claude Code and Codex CLI trap persistent context inside throwaway tabs. Juggling 25 terminal tabs isn't workflow, it's cognitive tax. And a</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/11 02:41</span></li><li id="s-94377274"><a href="https://www.firecrawl.dev/blog/best-claude-code-skills" rel="noopener" target="_blank">整理 20 款實測 Claude Code Skills 與 MCP 設定指令，聚焦可重用工作流 ｜ Firecrawl Blog ｜ 2026-12-14 ｜ 提供技能挑選與 claude mcp add 實作參考</a><span class="m">gemini・12/14 12:00</span></li><li id="s-4098d628"><a href="https://github.com/marianfoo/sap-ai-mcp-servers" rel="noopener" target="_blank">盤點 SAP 生態系 MCP 伺服器與 AI 技能庫，涵蓋 ABAP 除錯與 BTP 工具 ｜ marianfoo (GitHub) ｜ 2026-12-15 ｜ 彙整開源 MCP 伺服器與技能 CLI 整合資源</a><span class="m">gemini・12/15 12:00</span></li><li id="s-fd5fce90"><a href="https://x.com/xianghu73574129/status/2130872674654257399" rel="noopener" target="_blank">Hot take:With tools like Claude, Code, Codex, Cursor, and Gemini CLI available, the real skill today isn't writing code—it's knowing which AI to use for a given task.</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/10 11:50</span></li><li id="s-45ccbca9"><a href="https://x.com/hsianghui/status/2131526410623922288" rel="noopener" target="_blank">PPT Master turns a topic, PDF or DOCX into a real .pptx with native shapes, charts and slide masters, not flat images. It runs as an agent skill inside Claude Code, Codex or Gemini CLI, locally on you</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/12 07:07</span></li><li id="s-9b024424"><a href="https://x.com/onchainnotes_/status/2132318417550274658" rel="noopener" target="_blank">No way. Your agent can now stop paying for 99k tokens of tool schemas before you type "hi". Just dug up an open-source skill on GitHub (mikaozhao-dot/hardfence). It's five zero-dependency Python skill</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/14 11:35</span></li><li id="s-f57f090a"><a href="https://unwire.hk/2026/12/12/unitree-robotskills-ai-agent/life-tech/robotics/" rel="noopener" target="_blank">宇樹開源機械人技能框架 支援 Claude Code 及 Codex - unwire</a><span class="m">unwire・12/11 18:36</span></li><li id="s-f6699993"><a href="https://tw.tradingview.com/news/tradingview:814310a2d04c3:0-knorex-ltd-knrx-reports-five-customers-trialing-its-mcp-server/" rel="noopener" target="_blank">KNOREX Ltd. (KNRX) Reports Five Customers Trialing Its MCP Server - TradingView</a><span class="m">TradingView・12/11 22:20</span></li><li id="s-e0fee946"><a href="https://grenade.tw/blog/google-chrome-skills-gemini-ai/" rel="noopener" target="_blank">Google Chrome Skills 教學：Gemini 自動套用 AI 技能，設定方式與 8 大應用 - Grenade 手榴彈</a><span class="m">Grenade 手榴彈・12/12 17:44</span></li></ul></details></section><section class="sec th-ai" id="sub-2"><div class="sec-head"><span class="idx">03</span><h2>社群分享</h2><span class="cnt">8 則</span></div><div class="grid"><article class="card panel two cc" id="s-650a8372"><div class="hd"><span class="no">09</span><div class="hx"><p class="when"><span>12/15 23:58</span></p><h3>Ask HN 熱議「用 AI 寫程式會不會越來越笨」，Simon Willison：往更底層學</h3></div></div><p class="tldr">擔心只當 AI 的傳話筒？老手建議用 AI 加速學底層，而不是跳過理解</p><p class="csrc"><span class="cl">來源</span><a href="https://news.ycombinator.com/item?id=50906074" rel="noopener" target="_blank">Hacker News（12/15）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>發問的初階工程師說生產力暴增，卻發現自己只是瀏覽 AI 日誌、沒記住新東西；討論串約 469 分、355 則留言</li><li>Simon Willison 引用 Brad Fitzpatrick 的經驗：持續學習技術堆疊更底層的知識，長期總會派上用場</li><li>他也引用 Joel Spolsky〈抽象漏洞定律〉，並說 AI 能加快學習各種主題，前提是你刻意這樣用</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>這呼應 Go 團隊對「失去理解」的擔憂：AI 代勞越多，越需要刻意保留自己理解系統的時間，否則出問題時無從判斷。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>每週挑一段 AI 寫的程式，請它逐行解釋並自己改寫一次，當作練功。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.ycombinator.com/item?id=50906074" rel="noopener" target="_blank">Hacker News（12/15）</a><a href="https://simonwillison.net/2026/Dec/15/hn-50906511/" rel="noopener" target="_blank">Simon Willison（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="b-c48f2b19"><div class="hd"><span class="no">10</span><div class="hx"><p class="when"><span class="unv bui-soc">社群消息・僅供參考</span></p><h3>r/LocalLLaMA 千讚文：別再說 12／16GB 顯卡能跑 DeepSeek V4.1 Flash</h3></div></div><p class="tldr">想在家跑大模型先看參數量，顯卡記憶體不夠只會慢到不能用</p><p class="csrc"><span class="cl">來源</span><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ylirh7/" rel="noopener" target="_blank">Reddit r/LocalLLaMA（12/15）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>發文者強調 700B 以上參數的模型無法在 12 或 16GB、甚至 48GB 上合理運行</li><li>他自述有 96GB RAM 與 40GB VRAM，跑這個模型約每秒 8 個 token，32K 上下文時約每秒 4 個 token</li><li>貼文約 1,082 讚、425 則留言</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>網路上「小顯卡也能跑」的教學常靠大量卸載到系統記憶體，能開但慢到不實用；本機部署前應先看參數量、量化版本與實際 token 速度。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>要在本機跑模型，先挑參數量與顯卡記憶體相符的版本（例如中小型量化模型），大模型改用 API。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ylirh7/" rel="noopener" target="_blank">Reddit r/LocalLLaMA（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（6 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-91d50595"><a href="https://x.com/OpenAIDevs/status/2131497013447729453" rel="noopener" target="_blank">What will you build now that your projects can see and hear? GPT-6.3 Astra brings audio and video understanding to Codex, the Responses API, and the Agents API. Astra can understand how speech, sound,</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/12 05:11</span></li><li id="s-68ae9d3f"><a href="https://x.com/ClaudeDevs/status/2131092474659541373" rel="noopener" target="_blank">If you're trying Claude Duet today, it also works with Claude Code! It can start new sessions and message the ones already running, in the cloud or locally through Remote Control. Just tell it to hand</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/11 02:23</span></li><li id="s-3baa2d4d"><a href="https://x.com/antigravity/status/2131184327035658541" rel="noopener" target="_blank">Nano Banana 3 splits flat posters into editable background, subject, and text layers. Build a 3D Pop-Out Poster Studio in the Antigravity app or CLI: use /rewind to roll back experiments and /btw to d</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/11 08:28</span></li><li id="s-2b945b65"><a href="https://x.com/laobaishare/status/2132271871664246872" rel="noopener" target="_blank">Anthropic 刚分享了一个 Claude Code 神级技巧： 思路：同时用 Sonnet、Haiku 和 Opus 5.5，各干各最擅长的活。 结果：输出更好，token 花得更少。 只需这样启动 Claude Code： claude --advisor opus --subagents haiku 具体分工是： → Sonnet 5.5 主持会话并写代码 → Haiku 5.5 并行探</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/14 08:30</span></li><li id="s-d776752f"><a href="https://x.com/jonmyers/status/2130604231597900144" rel="noopener" target="_blank">Made directly in Claude Code: 1. Storyboard first: Codex CLI dropped frames in Figma. Five iterations. Hardest to get right, but saves in the end. 2. Animate stills. Ten 4‑second clips, made in Kling</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/09 18:03</span></li><li id="s-6f738285"><a href="https://x.com/VC_kxs/status/2130550495676944760" rel="noopener" target="_blank">不会写代码的人，正在用 Claude Code 干程序员的活。Ruben Hassid 刚刚分享了 13 个技巧。 Ruben Hassid 每天用 Claude Code 4 小时，一行代码都不会写。他刚发了一篇教程，核心是三个新玩法。 第一，Projects 变了。Claude Code → Projects → 打开。一个项目不再是一个文件夹，而是一场持续的对话：一个项目管一项工作，里面开多</a> <span class="unv">社群消息・僅供參考</span><span class="m">X・12/09 14:29</span></li></ul></details></section><section class="sec th-ai" id="sub-3"><div class="sec-head"><span class="idx">04</span><h2>技巧與工作流</h2><span class="cnt">20 則</span></div><div class="grid"><article class="card panel two cc" id="s-8c746098"><div class="hd"><span class="no">11</span><div class="hx"><p class="when"><span>12/16 04:03</span><span class="unv bui-soc">社群消息・僅供參考</span></p><h3>Addy Osmani 教用 Claude Code 做 eval 與 hill climbing：先建評分表，再一次改一處</h3></div></div><p class="tldr">調提示詞別再靠感覺，先準備一組考題，讓 Claude 一改一測自動爬分</p><p class="csrc"><span class="cl">來源</span><a href="https://x.com/addyosmani/status/2132929517748642068" rel="noopener" target="_blank">X @addyosmani（12/16 04:03）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>eval＝一組真實工作樣本加上每題的成功定義，例如 20 個已知有 bug 的 PR，成功＝審查有沒有抓到</li><li>hill climbing＝改一處、跑評分、變好就留、變差就退，重複進行；要保留幾題不拿來調，避免只對練習題過擬合</li><li>用 Claude API 的 App 可在 Claude Code 跑 /claude-api build-eval 建評分集，再用 /claude-api hillclimb 逐步改進</li><li>程式碼審查可用 /eval-builder 從修過的 bug 回推出 PR 評分集，再針對漏抓的類型寫進 REVIEW.md 重跑驗證</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>他認為 eval 一半的價值在讓團隊對「什麼叫成功」有共識；最難的是建出好的評分集，評分集爛，自動爬分也只會爬錯方向。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>有在調 REVIEW.md 或 App 提示詞的人，先挑 10～20 個真實案例當評分集，再讓 Claude 跑 hillclimb。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://x.com/addyosmani/status/2132929517748642068" rel="noopener" target="_blank">X @addyosmani（12/16 04:03）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="b-7c2e94d1"><div class="hd"><span class="no">12</span><div class="hx"><p class="when"></p><h3>Go 官方新規：送 AI 寫的程式碼前，必須自己審過、看懂並負責</h3></div></div><p class="tldr">AI 讓送程式碼變得太便宜，Go 團隊要求貢獻者先自己看懂再丟給維護者</p><p class="csrc"><span class="cl">來源</span><a href="https://go.dev/blog/llm-era" rel="noopener" target="_blank">Go 官方部落格（2026/12）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>Go 過去三個月的變更（CL，類似 PR）比去年同期多一倍以上；「隨手型」貢獻增加兩倍，但合併成功率減半到約 30%</li><li>新政策：貢獻者須先自我審查並完全理解內容，責任歸人、不歸 AI；官方建議 CL 說明自己寫，或至少仔細修過 AI 產生的文字</li><li>不符合者維護者可不審直接關閉，屢犯可能被禁止貢獻</li><li>Go 正研究為專案加入 AGENTS.md，直接向 LLM 說明專案規範</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>開源專案維護者被大量 AI 生成的 PR 與 bug 回報淹沒，Flutter、LLVM 等也有類似規則。對開發者來說，用 AI 寫可以，但交出去前要能解釋每一行。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>要對開源專案送 PR 前，先看該專案有沒有 AI 使用政策或 AGENTS.md，並自己寫一段說明為什麼要改。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://go.dev/blog/llm-era" rel="noopener" target="_blank">Go 官方部落格（2026/12）</a><a href="https://news.ycombinator.com/item?id=50905666" rel="noopener" target="_blank">Hacker News（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-b998739a"><div class="hd"><span class="no">13</span><div class="hx"><p class="when"><span>12/15 16:00</span></p><h3>OpenAI 案例：Meesho 用 Codex 多代理審 PR，只把有證據的問題貼上去</h3></div></div><p class="tldr">AI 審程式碼先寧可多抓，再派另一個代理查證，噪音才不會淹沒人</p><p class="csrc"><span class="cl">來源</span><a href="https://openai.com/business/customer-stories/meesho-code-review-codex/" rel="noopener" target="_blank">OpenAI（12/15）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>印度電商 Meesho 用 GPT-6.1 Sol 與 Codex SDK 打造 mReview，會讀改動周邊程式碼而非只看改的那幾行</li><li>分工：一個代理找邏輯錯誤、一個找資安問題、一個找效能問題；不確定也先標記</li><li>另一個代理逐條追呼叫路徑查證，找不到支持的程式碼就不留言；最後合併重複、只貼 blocker 與 warning</li><li>Meesho 追蹤兩個指標：mReview 自己抓到的 bug 比例、開發者實際處理的留言比例</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>「先廣抓、再查證、最後去重」是降低 AI 審查噪音的實用架構，可套用到 Claude Code、Copilot 等任何審查流程；效果數字為 OpenAI 客戶案例，屬廠商宣傳。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://openai.com/business/customer-stories/meesho-code-review-codex/" rel="noopener" target="_blank">OpenAI（12/15）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="b-5d8a0e63"><div class="hd"><span class="no">14</span><div class="hx"><p class="when"></p><h3>開發者實測：Anthropic 與 OpenAI 的 Go SDK 讓執行檔多出 75MB</h3></div></div><p class="tldr">只做簡單 API 呼叫的 Go 小工具，改用直接打 HTTP 就能瘦身</p><p class="csrc"><span class="cl">來源</span><a href="https://jo3-l.dev/posts/chonky-sdk/" rel="noopener" target="_blank">Joe's Blog（12/15）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>作者的小型 Go 專案編譯後超過 100MB，其中 75MB 來自兩家 SDK；他稱 Anthropic SDK 建置需 2GB</li><li>原因之一：專案任何地方用到 reflect 的 MethodByName 且參數非常數時，Go linker 會保守地停用全部匯出方法的死碼消除</li><li>另一原因是 SDK 自動產生的程式碼在初始化時就引用大量型別</li><li>作者最後把 SDK 換成直接 HTTP 呼叫，建置恢復輕快</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>對 CLI 或邊緣裝置等在意檔案大小的情境，官方 SDK 不一定是最佳選擇；需要串流、工具呼叫等完整功能時 SDK 仍較省事。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>Go 專案若只用基本對話 API，可量一下 binary 大小，考慮用 net/http 直接呼叫。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://jo3-l.dev/posts/chonky-sdk/" rel="noopener" target="_blank">Joe's Blog（12/15）</a><a href="https://news.ycombinator.com/item?id=50906767" rel="noopener" target="_blank">Hacker News（12/16）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（16 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-d60e65dc"><a href="https://news.ycombinator.com/item?id=50843712" rel="noopener" target="_blank">GitLab pushes a prompt injection to every instance</a><span class="m">HN・12/11 04:13</span></li><li id="s-7ffb70f8"><a href="https://news.ycombinator.com/item?id=50906936" rel="noopener" target="_blank">ChatGPT: Chat, Work and Codex now share usage limits</a><span class="m">HN・12/16 00:30</span></li><li id="s-b68f8150"><a href="https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide/" rel="noopener" target="_blank">Bringing Google Antigravity to Your Eclipse IDE!</a><span class="m">Google Developers Blog・</span></li><li id="s-0ee00fe4"><a href="https://www.searchenginejournal.com/the-tracking-gaps-and-pitfalls-of-geo-ga4-missed-18-of-24-clicks-from-ai-assistants/599199/" rel="noopener" target="_blank">The Tracking Gaps And Pitfalls Of GEO: GA4 Missed 18 Of 24 Clicks From AI Assistants via @sejournal, @andrealpar</a><span class="m">Search Engine Journal・12/14 21:00</span></li><li id="s-c6b64163"><a href="https://news.ycombinator.com/item?id=50840629" rel="noopener" target="_blank">Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA</a><span class="m">HN・12/11 00:47</span></li><li id="s-68559d4c"><a href="https://openchamber.dev/blog/grok-build-vs-claude-code/" rel="noopener" target="_blank">Grok Build 與 Claude Code 實戰對照，解析技能、MCP、Hooks 與設定移轉差異 ｜ OpenChamber Team ｜ 2026-12-14 ｜ 說明 /import-claude 匯入設定與共用 .claude／AGENTS.md 規範</a><span class="m">gemini・12/14 12:00</span></li><li id="s-b405f51a"><a href="https://mcp.so/blog" rel="noopener" target="_blank">OpenAI Skydive 與 MCP 實戰比較，剖析桌面視覺操作與結構化工具協定的取捨 ｜ MCP.so Team ｜ 2026-12-14 ｜ 比較 macOS 即時介面操作與跨平台 MCP 伺服器的適用場景</a><span class="m">gemini・12/14 12:00</span></li><li id="s-89abd9f4"><a href="https://www.teepr.com/1968304/teepr/grok-build-tutorial-22-tips/" rel="noopener" target="_blank">Grok Build 官方工作坊拆解 22 個實戰技巧，強調先用 Plan 模式再交給 Agent 執行 ｜ TEEPR 亮新聞 ｜ 2026-12-15 ｜ 涵蓋 /goal 長目標、/side 側邊聊天與 AGENTS.md 規則分層</a><span class="m">gemini・12/15 12:00</span></li><li id="s-f1b2f30b"><a href="https://www.anthropic.com/research/economic-index-data-release-december-2026" rel="noopener" target="_blank">Anthropic 公布 2026 年 12 月經濟指數資料集，涵蓋 Claude Code 等使用分佈 ｜ Anthropic Research ｜ 2026-12-15 ｜ 收錄截至 2026 年 10 月的 API 與 Claude Code 統計資料</a><span class="m">gemini・12/15 12:00</span></li><li id="s-30eee149"><a href="https://www.orcarouter.ai/zh-TW/blog/how-to-install-hexstrike-ai" rel="noopener" target="_blank">如何將 HexStrike AI 安裝為 MCP 伺服器 - OrcaRouter</a><span class="m">OrcaRouter・12/09 15:41</span></li><li id="s-c9534593"><a href="https://www.orcarouter.ai/zh-TW/blog/2026-06-23-amazon-q-workspace-mcp-auto-execution-cve-2026-12957" rel="noopener" target="_blank">Amazon Q MCP 漏洞：開啟儲存庫導致開發者金鑰外洩 - OrcaRouter</a><span class="m">OrcaRouter・12/09 23:26</span></li><li id="s-45e9fc09"><a href="https://www.orcarouter.ai/zh-TW/blog/2026-12-10-zotero-mcp-server-hijacked-release-dropper" rel="noopener" target="_blank">zotero-mcp-server 0.18.1：一個具有有效來源的投放器 - OrcaRouter</a><span class="m">OrcaRouter・12/10 11:21</span></li><li id="s-e0d5545b"><a href="https://life.tw/article/%E4%BF%9D%E9%9A%AA%E6%AF%94%E5%83%B9%E5%B0%8E%E5%85%A5-mcp-%E6%8A%80%E8%A1%93-ai-%E4%BB%A3%E7%90%86%E7%84%A1%E7%97%9B%E6%AF%94%E5%83%B9%E4%B8%8B%E5%96%AE%E5%85%8D%E9%BB%9E%E6%93%8A%E8%9E%A2%E5%B9%95-3258753" rel="noopener" target="_blank">保險比價導入 MCP 技術 AI 代理無痛比價下單免點擊螢幕 - LIFE 生活網</a><span class="m">LIFE 生活網・12/10 20:10</span></li><li id="s-56cf16bc"><a href="https://www.storagereview.com/zh-TW/news/catalogic-dpx-4-17-nutanix-ahv-proxmox-instant-restore-mcp-server?amp" rel="noopener" target="_blank">Catalogic DPX 4.17 新增了 Nutanix AHV Backup、Proxmox Instant Restore 和唯讀 MCP 伺服器。 - StorageReview.com</a><span class="m">StorageReview.com・12/11 04:08</span></li><li id="s-658d49e8"><a href="https://www.kocpc.com.tw/archives/706891" rel="noopener" target="_blank">2026 年底五大主流AI Agent 深度對決：OpenAI Dots、Grok Bot、Google Antigravity、Meta Muse、Claude Duet 功能、收費與實測痛點一次看 - 電腦王阿達</a><span class="m">電腦王阿達・12/11 15:49</span></li><li id="s-e6a6ff72"><a href="https://tw.tradingview.com/symbols/HOSE-MCP/financials-statistics-and-ratios/total-debt-per-share/" rel="noopener" target="_blank">My Chau Printing and Packaging Corporation的每股總負債 – HOSE:MCP - TradingView</a><span class="m">TradingView・12/13 21:35</span></li></ul></details></section></main><footer class="foot" id="sources"><div class="wrap"><h2>📋 資料來源</h2><details class="bui-srcfold"><summary><span>本區取用 461 則去重資訊（64 個來源）</span><span class="bui-sfh">・點擊展開來源明細</span></summary><div class="bui-sfb"><p class="fsum">本區從今天的主題池取用 461 則（去重後），下面是各來源的供稿與狀態。</p><div class="sgrid"><div class="scard"><div class="sh">新聞 RSS／網站</div><div class="sn"><span class="v">63<small>則入池</small></span><span class="st">正常</span></div><p>12/12 個來源正常</p></div><div class="scard"><div class="sh">Google 新聞搜尋</div><div class="sn"><span class="v">57<small>則入池</small></span><span class="st">正常</span></div><p>93/93 組查詢成功</p></div><div class="scard"><div class="sh">官方公告／漏洞</div><div class="sn"><span class="v">86<small>則入池</small></span><span class="st">正常</span></div><p>GitHub Releases、GitHub 搜尋</p></div><div class="scard"><div class="sh">X</div><div class="sn"><span class="v">145<small>則入池</small></span><span class="st">正常</span></div><p>5 組查詢；去重後入池</p></div><div class="scard"><div class="sh">Meta Muse</div><div class="sn"><span class="v">20<small>則入池</small></span><span class="st">正常</span></div><p>Threads／IG 貼文線索；上頁一律標「社群消息・僅供參考」</p></div><div class="scard"><div class="sh">Google Gemini</div><div class="sn"><span class="v">9<small>則入池</small></span><span class="st">正常</span></div><p>Google 搜尋補漏；連結檢查通過才上頁</p></div><div class="scard m-full d-full"><div class="sh">Hacker News</div><div class="sn"><span class="v">81<small>則入池</small></span><span class="st">正常</span></div><p>19/19 組查詢成功</p></div></div><details class="fd"><summary>逐一來源明細（64 個）</summary><div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>收進池</th><th>備註</th></tr></thead><tbody><tr><td>feed:abmedia</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:bbc_world</td><td>✓ ok</td><td>23</td><td></td></tr><tr><td>feed:bitcoinnews</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:bleeping</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:blocktempo</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:btc_core</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:btcmag</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:cardu</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:chrome_releases</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:cna_finance</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:cna_world</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:cnbc_markets</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:cnbc_top</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:cointelegraph</td><td>✓ ok</td><td>19</td><td></td></tr><tr><td>feed:cryptoslate</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:darkreading</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:decrypt</td><td>✓ ok</td><td>14</td><td></td></tr><tr><td>feed:defiant</td><td>✓ ok</td><td>59</td><td></td></tr><tr><td>feed:dlnews</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ef_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:ettoday_fin</td><td>✓ ok</td><td>35</td><td></td></tr><tr><td>feed:fed_press</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:gh_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:google_blog</td><td>✓ ok</td><td>11</td><td></td></tr><tr><td>feed:google_dev</td><td>✓ ok</td><td>19</td><td></td></tr><tr><td>feed:gsc_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:gtrends_tw</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:hubspot_mkt</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:inside</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:ithome</td><td>✓ ok</td><td>23</td><td></td></tr><tr><td>feed:ithome_sec</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>feed:kev</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:krebs</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kym_memes</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kym_news</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>feed:latent</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:marketwatch</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:martech</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:openai_news</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:portswigger_research</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:project_zero</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:securityweek</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:sej</td><td>✓ ok</td><td>15</td><td></td></tr><tr><td>feed:shopline_blog</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:simonw</td><td>✓ ok</td><td>23</td><td></td></tr><tr><td>feed:slowmist</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:sme</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:socialmediatoday</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:sprout</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:tc_social</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:technews</td><td>✓ ok</td><td>25</td><td></td></tr><tr><td>feed:technews_fin</td><td>✓ ok</td><td>28</td><td></td></tr><tr><td>feed:theblock</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:thn</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:twcert_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:twcert_tvn</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:udn_fin</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:udn_money</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:unchained</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:yahoo_fin</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>feed:yahoo_pf</td><td>✓ ok</td><td>24</td><td></td></tr><tr><td>feed:zombit</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>gnews</td><td>✓ ok</td><td>2882</td><td></td></tr><tr><td>hn</td><td>✓ ok</td><td>112</td><td></td></tr></tbody></table></div></details></div></details><div class="colophon" id="page-bottom"><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><span>由 omnicrawl 主題池產生・不構成投資建議</span><a aria-label="回到頁面頂部" class="jump up" href="#top">↑ 回頂部</a></div></div></footer>
+<script>
+(function(){
+var nav=document.querySelector('nav.toc.jump'),ol=nav&&nav.querySelector('ol');
+var links=nav?[].slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+var tg=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+var cur=-2,tick=false;
+function fade(){if(!ol)return;var m=ol.scrollWidth-ol.clientWidth;nav.classList.toggle('fl',ol.scrollLeft>4);nav.classList.toggle('fr',m>4&&ol.scrollLeft<m-4);}
+function spy(){if(!nav)return;var y=nav.getBoundingClientRect().bottom+24,idx=-1;
+ for(var i=0;i<tg.length;i++){if(tg[i]&&tg[i].getBoundingClientRect().top<=y)idx=i;}
+ if(idx>=0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)idx=tg.length-1;
+ if(idx===cur)return;cur=idx;
+ links.forEach(function(a,i){var on=i===idx;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ if(idx>=0&&ol){var li=links[idx].parentNode;ol.scrollTo({left:li.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:'smooth'});}}
+function upd(){tick=false;spy();}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+window.addEventListener('resize',function(){fade();upd();});
+if(ol)ol.addEventListener('scroll',fade,{passive:true});
+
+fade();upd();
+})();
+</script>
+<dialog aria-labelledby="srcdlg-h" class="srcdlg" id="srcdlg"><div class="srcdlg-hd"><h2 id="srcdlg-h">📋 資料來源</h2><button aria-label="關閉資料來源" class="srcdlg-x" type="button">✕</button></div><div class="srcdlg-body"></div></dialog>
+<script>
+(function(){
+var b=document.querySelector('.themebtn');if(!b)return;var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+function icon(){b.firstChild.textContent=eff()==='dark'?'☀️':'🌙';}
+b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+if(mq.addEventListener)mq.addEventListener('change',icon);icon();
+})();
+</script>
+<script>
+(function(){
+var dlg=document.getElementById('srcdlg'),btn=document.querySelector('.srcopen');if(!dlg||!btn)return;
+var body=dlg.querySelector('.srcdlg-body'),filled=false;
+function fill(){if(filled)return;var w=document.querySelector('footer#sources .wrap');if(!w)return;
+ [].slice.call(w.children).forEach(function(n){if(n.tagName==='H2'||n.classList.contains('colophon'))return;body.appendChild(n.cloneNode(true));});filled=true;}
+function open(){fill();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-open');}
+function close(){if(dlg.open)dlg.close();}
+btn.addEventListener('click',open);
+var tb=document.querySelector('.tobottom');if(tb)tb.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
+dlg.querySelector('.srcdlg-x').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target!==dlg)return;var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
+dlg.addEventListener('close',function(){document.documentElement.classList.remove('dlg-open');btn.focus({preventScroll:true});});
+})();
+</script>
+<script id="bui-polish-js">
+(function(){
+var CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function T(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+function payload(c){var h=c.querySelector('h3');var out=['【'+T(h)+'】'];
+ var lede=c.querySelector('p.lede');if(lede)out.push('摘要：'+T(lede));
+ [].forEach.call(c.querySelectorAll('dl.f>div'),function(d){var t=T(d.querySelector('dt')),v=T(d.querySelector('dd'));if(v)out.push((t||'說明')+'：'+v);});
+ if(!c.querySelector('dl.f'))[].forEach.call(c.querySelectorAll('.snap>li'),function(li){var k=li.querySelector('.k');var v=T(li).replace(T(k),'').trim();if(v)out.push((T(k)||'重點')+'：'+v);});
+ var a=c.querySelector('.links a[href^="http"],.links2 a[href^="http"],.src a[href^="http"]');if(a)out.push('原文連結：'+a.href);return out.join('\n');}
+function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){fb(t);});fb(t);return Promise.resolve();}
+function fb(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(x);}
+[].forEach.call(document.querySelectorAll('main article.card, #main article.card'),function(c){if(c.querySelector('.bui-copy')||!c.querySelector('h3'))return;
+ var b=document.createElement('button');b.type='button';b.className='bui-copy';b.setAttribute('aria-label','複製這則摘要與原文連結');b.innerHTML=CP+'<span>複製</span>';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=payload(c);window.__buiLastCopy=t;copy(t).then(function(){b.classList.add('ok');b.lastChild.textContent='已複製 ✓';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');b.lastChild.textContent='複製';},1500);});});
+ var m=c.querySelector(':scope>.meta, .hx>p.when, :scope>p.when');
+ if(!m){var hd=c.querySelector(':scope>.hd');if(hd){m=hd;}else{m=document.createElement('div');m.className='bui-cmeta';c.insertBefore(m,c.firstChild);}}
+ m.appendChild(b);});
+document.addEventListener('click',function(e){if(!e.target.closest('[data-bui-sources],.srcopen'))return;setTimeout(function(){[].forEach.call(document.querySelectorAll('dialog details.bui-srcfold'),function(d){d.open=true;});},0);});
+})();
+</script><script id="bui-unify-js">
+(function(){
+var b=document.querySelector('.bui-theme[data-unify-theme]');
+if(b){var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+ function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+ function icon(){b.textContent=eff()==='dark'?'☀️':'🌙';}
+ b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+ if(mq.addEventListener)mq.addEventListener('change',icon);icon();}
+if(!document.querySelector('script[data-fold-js]'))document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('article.cc button.fold-close');if(!c)return;var d=c.closest('details');if(!d)return;d.open=false;var s=d.querySelector('summary');if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'center'});});
+})();
+</script></body></html>
