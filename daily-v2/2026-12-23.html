@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>每日晨報</title><style>
+:root{
+  --bg:#f4f5fb; --panel:#ffffff; --text:#1d1d1f; --text2:#3f3f46; --muted:#62626b; --faint:#6c6c76;
+  --line:rgba(30,27,75,.10); --line2:rgba(30,27,75,.06); --fill:rgba(79,70,229,.06);
+  --accent:#4f46e5; --accent-soft:rgba(79,70,229,.08); --up:#d92d20; --down:#067647;
+  --nav:rgba(250,250,255,.80); --shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+  --act-bg:#fff6e6; --act-line:#f59e0b; --act-label:#9a4b00;
+  --band:linear-gradient(120deg,#4338ca 0%,#7c3aed 32%,#c026d3 62%,#f97316 100%);
+  --sa:#4f46e5; --sa-text:#4f46e5; --sa-soft:rgba(79,70,229,.09);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }}:root[data-theme="dark"]{
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }
+.th-ai{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-sec{--sa:#e5484d;--sa-text:#c62a2f;--sa-soft:rgba(229,72,77,.09)}
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-chain{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-meme{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root:not([data-theme="light"]) .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root:not([data-theme="light"]) .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}}:root[data-theme="dark"] .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root[data-theme="dark"] .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root[data-theme="dark"] .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+.subpill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sub-bg);color:var(--sub-text);white-space:nowrap;letter-spacing:.02em}
+.sub-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+.sub-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+.hd-chips{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.topic{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--top-bg);color:var(--top-text);white-space:nowrap;letter-spacing:.02em}
+.topic-celeb{--top-bg:rgba(180,130,20,.12);--top-text:#92650a}
+.topic-pol{--top-bg:rgba(185,28,28,.10);--top-text:#b42318}
+.topic-ent{--top-bg:rgba(190,24,93,.10);--top-text:#be185d}
+.topic-sport{--top-bg:rgba(21,128,61,.10);--top-text:#15803d}
+.topic-tech{--top-bg:rgba(3,105,161,.10);--top-text:#0369a1}
+.topic-life{--top-bg:rgba(13,148,136,.10);--top-text:#0f766e}
+.topic-odd{--top-bg:rgba(124,45,18,.10);--top-text:#9a3412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root:not([data-theme="light"]) .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root:not([data-theme="light"]) .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root:not([data-theme="light"]) .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root:not([data-theme="light"]) .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root:not([data-theme="light"]) .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root:not([data-theme="light"]) .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}}:root[data-theme="dark"] .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root[data-theme="dark"] .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root[data-theme="dark"] .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root[data-theme="dark"] .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root[data-theme="dark"] .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root[data-theme="dark"] .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root[data-theme="dark"] .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--fill);padding:.08em .35em;border-radius:5px;word-break:break-all}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:0}
+.band{background:var(--band);color:#fff;padding:52px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.mast .dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mast .dateline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .pre{margin-top:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.mast .pre p{margin:2px 0}
+.mast .pre code{background:rgba(255,255,255,.18);color:#fff}
+.mast .legend{color:rgba(255,255,255,.85)}
+.mast .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.6)}
+.lift{margin-top:-64px;position:relative;z-index:2}
+/* summary panels */
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px}
+.brief h2,.actions summary{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0}
+ol.hl li{border-top:1px solid var(--line2)}
+ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:12px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}
+ol.hl a:hover .t{color:var(--accent)}
+ol.hl .s{padding-top:3px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);white-space:nowrap}
+ol.hl .t{font-size:16px;font-weight:500;line-height:1.55}
+.actions{margin:0 0 8px;padding:0 22px}
+.actions summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:16px 0}
+.actions summary::-webkit-details-marker{display:none}
+.actions summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .2s}
+.actions[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.actions summary .c{font-weight:600;color:var(--act-label);background:var(--act-bg);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.actions summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act-line)}
+.actions ul{list-style:none;margin:0 0 12px;padding:0}
+.actions li{border-top:1px solid var(--line2);padding:11px 0;font-size:14.5px;line-height:1.65}
+.actions li a{color:var(--text);font-weight:600}
+.actions li a:hover{color:var(--accent)}
+.actions li .s{display:block;margin-bottom:3px}
+.actions li p{margin:2px 0 0;color:var(--text2)}
+
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a[aria-current="true"]{color:var(--sa-text);border-bottom-color:var(--sa);font-weight:600}
+nav.toc li:not([class^="th-"]){--sa-text:var(--text);--sa:var(--text)}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px;opacity:.9}
+nav.toc li:last-child a::before{display:none}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;font-weight:400}
+
+/* sections */
+main{padding-bottom:24px}
+section.sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-head .idx{color:#0c0c14;background:var(--sa)}}:root[data-theme="dark"] .sec-head .idx{color:#0c0c14;background:var(--sa)}
+.sec-head h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--text)}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.sec-head .cnt a{color:var(--faint);margin-left:10px}
+h3.grp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sa-text);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp:first-of-type{margin-top:4px}
+h3.grp .grpc{display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sub-bg,var(--sa-soft));color:var(--sub-text,var(--sa-text))}
+h3.grp.grp-tw,h3.grp.grp-world{letter-spacing:0}
+h3.grp.grp-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+h3.grp.grp-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+dl.f .say dt{color:var(--muted);background:transparent;border:1px dashed var(--line);padding:0 8px}
+.card .hd .subpill{flex:none}
+p.intro{margin:0 0 16px;font-size:15.5px;color:var(--text2);line-height:1.75;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+
+/* cards */
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);font-variant-numeric:tabular-nums;min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;letter-spacing:.005em;overflow-wrap:anywhere}
+.card .lede{margin:-6px 0 0;color:var(--text2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.card .meta .dot{color:var(--faint)}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;color:var(--text);overflow-wrap:anywhere}
+dl.f dd p{margin:0}
+dl.f dd p+p{margin-top:4px}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--sa-text);background:var(--sa-soft)}
+.tag.rep{background:transparent;border:1px dashed var(--line);font-weight:500}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+ul.links li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 0}
+ul.links a{overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links a{color:var(--sa-text)}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+.legend{margin-top:10px;font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+
+/* market tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;margin:0 0 16px}
+.mkt{box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.mkt thead th{background:var(--sa-soft);color:var(--sa-text)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.mkt td{font-variant-numeric:tabular-nums}
+.mkt td.v{font-weight:600;white-space:nowrap}
+.mkt td.ch{white-space:nowrap}
+.mkt .k{font-weight:600;color:var(--text);font-size:14px;letter-spacing:0;white-space:nowrap}
+.mkt td.m{color:var(--muted);font-size:13px}
+.mkt td.m a{color:var(--muted)}
+td.up{color:var(--up)} td.down{color:var(--down)} td.na{color:var(--faint);font-style:italic}
+.mkt-note{display:none;font-size:12px;color:var(--faint);margin:0;padding:10px 16px 12px;border-top:1px solid var(--line2)}
+.mkt-note a{color:var(--muted)}
+
+/* footer */
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:36px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.srcs.fail span{color:var(--up);border-radius:10px}
+footer .tablewrap{margin-top:8px}
+footer table{font-size:13px}
+footer ul{padding-left:18px;margin:4px 0}
+.colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .mast h1{font-size:34px}
+  .brief{padding:4px 18px}
+  .band{padding:38px 0 84px}
+  .lift{margin-top:-60px}
+  .actions{padding:0 18px}
+  ol.hl a{grid-template-columns:1fr;gap:0;padding:11px 0}
+  ol.hl .s{padding:0 0 4px}
+  ol.hl .t{font-size:15.5px}
+  nav.toc{margin-top:16px}
+  nav.toc ol{padding:0 8px}
+  nav.toc a{padding:12px 9px 10px;font-size:14px}
+  section.sec{padding-top:36px}
+  .sec-head h2{font-size:26px}
+  .grid{gap:12px}
+  article.card{padding:18px 18px 14px;border-radius:16px}
+  .card h3{font-size:17px}
+  dl.f dd{font-size:15.5px}
+  /* market tables become stacked rows */
+  .mkt table,.mkt tbody{display:block}
+  .mkt thead{display:none}
+  .mkt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:1px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+  .mkt tr:last-child{border-bottom:none}
+  .mkt th,.mkt td{border:none;padding:0}
+  .mkt .k{grid-row:1;grid-column:1;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:0;white-space:normal}
+  .mkt td.v{grid-row:1;grid-column:2/4;text-align:right;font-size:15px}
+  .mkt td.m{grid-row:2;grid-column:1;font-size:12px}
+  .mkt td.c2{grid-row:2;grid-column:2;text-align:right;font-size:13px}
+  .mkt td.c3{grid-row:2;grid-column:3;text-align:right;font-size:13px}
+  .mkt td.srcc{display:none}
+  .mkt .mkt-note{display:block}
+  footer .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 10px}
+}
+@media print{nav.toc,.actions{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+.th-world{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
+.th-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+.th-pol{--sa:#64748b;--sa-text:#475569;--sa-soft:rgba(100,116,139,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-pol{--sa:#94a3b8;--sa-text:#cbd5e1;--sa-soft:rgba(148,163,184,.16)}}:root[data-theme="dark"] .th-pol{--sa:#94a3b8;--sa-text:#cbd5e1;--sa-soft:rgba(148,163,184,.16)}
+.pol-disclaimer{margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--act-bg);border:1px solid var(--act-line);border-left:4px solid var(--act-line);color:var(--text);font-size:14px;line-height:1.65;box-shadow:var(--shadow)}
+.pol-disclaimer strong{color:var(--act-label)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}}:root[data-theme="dark"] .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}
+.unv{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(219,39,119,.10);color:#be185d;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}}:root[data-theme="dark"] .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}
+.more{margin-top:2px;font-size:14px;font-weight:600}
+ul.hl2{list-style:none;margin:0 0 8px;padding:0 18px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+ul.hl2 li{border-top:1px solid var(--line2);padding:10px 0;font-size:15px;line-height:1.6}
+ul.hl2 li:first-child{border-top:none}
+ul.hl2 .m{display:block;font-size:12.5px;color:var(--faint)}
+.jobs li a{font-weight:600}
+.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 10px}
+.topline .kicker{margin:0}
+.backlinks{margin:0 0 0 auto;display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.backlinks a{display:inline-flex;align-items:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.backlinks a+a{border-left:1px solid rgba(255,255,255,.16);border-top-left-radius:0;border-bottom-left-radius:0}
+.backlinks a:hover,.backlinks a:focus-visible{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+@media (max-width:480px){.topline{align-items:center;row-gap:9px}.backlinks{margin-left:0}.backlinks a{padding:6px 10px;font-size:12px}}
+/* ── 2026-12-12 UI/UX：一組主題列、精簡跳轉列、區塊標題帶完整專區連結、資料來源卡片 ── */
+.topnav.zbar{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.zbar a{font-size:13px;padding:4px 12px;gap:5px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30)}
+.zbar a[aria-current="page"]{background:#fff;color:#3730a3;border-color:#fff}
+.mast .dateline{font-size:14px}
+nav.toc.jump a{padding:10px 9px 9px;font-size:13px}
+nav.toc.jump a::before{width:6px;height:6px}
+nav.toc.jump .lbl{align-self:center;font-size:11.5px;color:var(--faint);padding:0 4px 0 6px;white-space:nowrap;letter-spacing:.04em}
+.sec-head{flex-wrap:wrap;gap:8px 12px}
+.sec-head h2 small{font-size:.55em;font-weight:600;color:var(--faint);margin-left:8px;letter-spacing:0}
+.sec-head .zlink{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--sa-text);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.sec-head .zlink:hover{text-decoration:none;border-color:var(--sa)}
+.intro.legend{font-size:13px;color:var(--faint);margin:0 0 18px}
+.foot h2{font-size:20px;margin:0 0 6px;color:var(--text)}
+.fsum{margin:0 0 14px;color:var(--muted);line-height:1.65}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0 0 12px}
+.scard{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow);min-width:0}
+.scard .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;color:var(--text);font-size:13.5px;line-height:1.35}
+.scard .st{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(22,163,74,.12);color:#15803d}
+.scard .st.warn{background:rgba(217,119,6,.14);color:#b45309}
+.scard .sn{font-size:21px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+.scard .sn small{font-size:11.5px;font-weight:500;color:var(--faint);margin-left:4px}
+.scard .sn.sm{font-size:16px}
+.scard p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.foot details.fd{margin:10px 0;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:0 14px}
+.foot details.fd summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--text);font-size:14px}
+.foot details.fd .tablewrap{margin:0 0 10px}
+.fnote{margin:0 0 12px;font-size:12.5px;color:var(--faint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .zbar a[aria-current="page"]{color:#312e81}:root:not([data-theme="light"]) .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}}:root[data-theme="dark"] .zbar a[aria-current="page"]{color:#312e81}:root[data-theme="dark"] .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+@media (max-width:760px){
+ .zbar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .zbar a{justify-content:center;padding:5px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+ .sec-head{padding:12px 14px}.sec-head h2{font-size:21px}
+ .sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard{padding:10px 11px}.scard .sn{font-size:18px}
+}
+@media (max-width:760px){.grid{grid-template-columns:1fr}ol.hl a{grid-template-columns:1fr;gap:2px}.mast h1{font-size:34px}}
+
+/* ── 2026-12-12 polish ── */
+nav.toc.jump ol{position:relative}
+nav.toc.jump a{transition:color .15s,border-color .15s}
+nav.toc.jump a.active{color:var(--sa-text);border-bottom-color:var(--sa)}
+nav.toc.jump.fr ol{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav.toc.jump.fl ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+nav.toc.jump.fl.fr ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.zmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 20px}
+.zstat{display:inline-flex;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:5px 13px;box-shadow:var(--shadow)}
+.zstat span+span::before{content:"·";margin:0 7px;color:var(--faint)}
+.zstat b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;margin-right:2px}
+details.howto{font-size:12.5px;color:var(--faint)}
+details.howto summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;padding:5px 2px}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"▾";font-size:10px;opacity:.7}
+details.howto[open]{flex-basis:100%}
+details.howto[open] summary::after{content:"▴"}
+details.howto p{margin:2px 0 0;line-height:1.7}
+.scard .sh{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.scard .sn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scard .sn .st{flex-shrink:0;white-space:nowrap}
+.scard .sn{flex-wrap:wrap;row-gap:4px}
+.scard .sn .v{min-width:0}
+.scard .nw{white-space:nowrap}
+.scard p{text-wrap:pretty}
+.foot .fsum{text-wrap:pretty}
+table.btab td:nth-child(3),table.btab th:nth-child(3){white-space:nowrap;text-align:right}
+@media (min-width:761px){
+ .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sgrid .scard.d-full,.sgrid .scard.mk{grid-column:1/-1}
+ .sgrid .scard.d-two{grid-column:span 2}
+}
+@media (max-width:760px){
+ .sgrid .scard.m-full,.sgrid .scard.mk{grid-column:1/-1}
+}
+
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.foot .colophon{align-items:center}
+.foot .up{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s}
+@media (hover:hover){.foot .up:hover{border-color:var(--accent)}}
+.foot .up:focus-visible{border-color:var(--accent)}
+@media (max-width:760px){.foot .colophon{flex-wrap:wrap;gap:8px 12px}.foot .up{margin-left:auto}}
+.backlinks .themebtn{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:0 999px 999px 0;font-size:13px;line-height:1;cursor:pointer;transition:background .15s}
+@media (hover:hover){.backlinks .themebtn:hover{background:rgba(255,255,255,.18)}}
+.backlinks .themebtn:focus-visible{background:rgba(255,255,255,.18)}
+.backlinks a:first-of-type{border-top-left-radius:999px;border-bottom-left-radius:999px}
+
+dialog.srcdlg{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);width:min(94vw,760px);max-width:none;max-height:min(86vh,86dvh);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog.srcdlg[open]{display:flex;flex-direction:column}
+dialog.srcdlg::backdrop{background:rgba(8,8,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.srcdlg-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.srcdlg-hd h2{margin:0;font-size:18px;color:var(--text)}
+.srcdlg-x{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--text);font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.srcdlg-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px 22px;color:var(--muted);font-size:13.5px}
+.srcdlg-body .fsum{margin-top:0}
+html.dlg-open{overflow:hidden}
+@media (max-width:760px){dialog.srcdlg{width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.srcdlg-body{padding:14px 16px 20px}}
+
+/* ── calm hero: tier 2 = title + quiet meta strip, no pills ── */
+.mast .topline{margin-bottom:12px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0}
+.titlerow h1{margin:0}
+.dn{display:inline-flex;align-items:baseline;gap:14px;font-size:14px}
+.dn:empty{display:none}
+.dn a{color:rgba(255,255,255,.80);text-decoration:none;font-weight:600;padding:6px 2px;white-space:nowrap;transition:color .15s}
+@media (hover:hover){.dn a:hover{color:#fff}}
+.dn a:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;margin:10px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+.hmeta i{font-style:normal;opacity:.55;margin:0 7px}
+.hm-l,.hm-r{display:inline-flex;align-items:center;flex-wrap:wrap}
+.hmeta a,.hmeta button{color:rgba(255,255,255,.82);text-decoration:none;transition:color .15s}
+.hmeta button{appearance:none;-webkit-appearance:none;font:inherit;background:none;border:0;padding:6px 0;margin:0;cursor:pointer}
+.hmeta .hm-r a{padding:6px 0}
+@media (hover:hover){.hmeta a:hover,.hmeta button:hover{color:#fff}}
+.hmeta a:focus-visible,.hmeta button:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.zbar{margin-top:26px!important}
+@media (max-width:480px){.hmeta{flex-direction:column;align-items:flex-start;gap:0}.hmeta .hm-r{margin-left:-0px}.hmeta .hm-sep{flex-basis:100%;height:0;margin:0;overflow:hidden;opacity:0}}
+.hmeta .bui-upd{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style><style id="bui-polish-v1">
+/* @polish 2026-12-13：減法整理（摺疊來源、單一導覽、三層卡片、複製、釘選） */
+details.bui-srcfold{margin:6px 0 14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow)}
+details.bui-srcfold>summary{cursor:pointer;list-style:none;display:block;position:relative;padding:12px 40px 12px 16px;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+details.bui-srcfold>summary::-webkit-details-marker{display:none}
+details.bui-srcfold>summary::after{content:"▾";position:absolute;right:16px;top:13px;font-size:11px;color:var(--faint)}
+details.bui-srcfold[open]>summary::after{content:"▴"}
+details.bui-srcfold>summary .bui-sfh{color:var(--faint);font-weight:500;font-size:13px;white-space:nowrap}
+details.bui-srcfold>.bui-sfb{padding:4px 16px 14px;border-top:1px solid var(--line2)}
+details.bui-srcfold>.bui-sfb>:first-child{margin-top:12px}
+.bui-soc,.card .meta .unv.bui-soc{display:inline-block;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-soc,:root:not([data-theme="light"]) .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}}:root[data-theme="dark"] .bui-soc,:root[data-theme="dark"] .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}
+.bui-sep{color:var(--faint);margin:0 6px}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.bui-pt{font-weight:600}
+.mkt-cap{margin:0 0 8px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.mkt-cap a{color:var(--muted)}
+.tablewrap.mkt.bui-m3 table{width:100%;table-layout:auto}
+.tablewrap.mkt.bui-m3{overflow-x:visible}
+.tablewrap.mkt.bui-m3 td.v,.tablewrap.mkt.bui-m3 td.ch,.tablewrap.mkt.bui-m3 th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap.mkt.bui-m3 td.ch small{display:block;font-size:11.5px;opacity:.75;font-weight:500}
+.tablewrap.mkt.bui-m3 .k{white-space:normal}
+dl.f>div.imp{border-left:2px solid var(--sa,var(--accent));padding-left:12px;margin-left:1px}
+dl.f>div.act{background:var(--sa-soft,rgba(79,70,229,.07));border-radius:10px;padding:10px 12px}
+dl.f>div.imp>dt,dl.f>div.act>dt{margin-top:0}
+.bui-copy{appearance:none;-webkit-appearance:none;font:inherit;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1;color:var(--faint);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.bui-copy svg{width:13px;height:13px}
+@media (hover:hover){.bui-copy:hover{color:var(--text);border-color:var(--line)}}
+.bui-copy.ok{color:#15803d;border-color:rgba(22,163,74,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}}:root[data-theme="dark"] .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}
+.bui-cmeta{display:flex;align-items:center;margin:0 0 8px}
+.dn-off,.bui-dn-off{opacity:.45;cursor:default;white-space:nowrap}
+.dn .dn-off{color:rgba(255,255,255,.8);font-weight:600;padding:6px 2px}
+@media (max-width:760px){
+ nav.topnav.zbar,nav.bui-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ nav.topnav.zbar::-webkit-scrollbar,nav.bui-pills::-webkit-scrollbar{display:none}
+ nav.topnav.zbar a,nav.bui-pills a{flex:none!important;padding-left:12px!important;padding-right:12px!important;overflow:visible!important}
+}
+.tablewrap.mkt.bui-m3 table{display:table!important;border-collapse:collapse}
+.tablewrap.mkt.bui-m3 thead{display:table-header-group!important}
+.tablewrap.mkt.bui-m3 tbody{display:table-row-group!important}
+.tablewrap.mkt.bui-m3 tr{display:table-row!important;padding:0!important}
+.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{display:table-cell!important;padding:9px 14px!important;border:none!important;border-bottom:1px solid var(--line2)!important;vertical-align:middle;font-size:14px!important}
+.tablewrap.mkt.bui-m3 tbody tr:last-child>*{border-bottom:none!important}
+.tablewrap.mkt.bui-m3 thead th{font-size:12.5px!important;font-weight:700;text-align:left}
+.tablewrap.mkt.bui-m3 thead th.r{text-align:right}
+.tablewrap.mkt.bui-m3 td.ch{font-weight:600}
+@media (max-width:480px){.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{padding:8px 10px!important;font-size:13.5px!important}}
+</style><style id="bui-unify-v1">
+/* @unify 2026-12-13：全站樣式統一（頂列分段、主題色、hero 膠囊、精簡卡片「看細節」、舊單頁頂列） */
+/* 1. 頂列分段列：中間直角、首尾圓角、分隔線筆直 */
+.bui-nav>a,.bui-nav>button{border-radius:0!important}
+.bui-nav>:first-child{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
+.bui-nav>:last-child{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important}
+/* 2. 主題色：股市＝青綠、行銷與廣告＝洋紅、個人理財＝琥珀 */
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-mktg{--sa:#c026d3;--sa-text:#a21caf;--sa-soft:rgba(192,38,211,.09)}
+.th-pf,.zc-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root:not([data-theme="light"]) .th-pf,:root:not([data-theme="light"]) .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root[data-theme="dark"] .th-pf,:root[data-theme="dark"] .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+/* 3. hero：band 底部、浮起面板、切換膠囊（32px／13px） */
+.mast .band{padding-bottom:92px!important}
+.lift{margin-top:-64px!important}
+.mast nav.zbar,.mast nav.bui-pills{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-top:22px!important}
+.mast nav.zbar>a,.mast nav.bui-pills>a{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;box-sizing:border-box;padding:0 12px!important;font-size:13px!important;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);border-radius:999px;white-space:nowrap;text-decoration:none;overflow:visible!important;flex:none}
+.mast nav.zbar>a[aria-current],.mast nav.bui-pills>a[aria-current]{background:#fff;color:#1d1d1f;border-color:#fff}
+@media (hover:hover){.mast nav.zbar>a:not([aria-current]):hover,.mast nav.bui-pills>a:not([aria-current]):hover{background:rgba(255,255,255,.26);text-decoration:none}}
+@media (max-width:760px){
+ .mast nav.zbar,.mast nav.bui-pills{flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 28px 2px 0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+ .mast nav.zbar::-webkit-scrollbar,.mast nav.bui-pills::-webkit-scrollbar{display:none}
+ .mast nav.zbar>a,.mast nav.bui-pills>a{flex:none!important}
+}
+@media (max-width:600px){.mast .band{padding-bottom:84px!important}.lift{margin-top:-60px!important}}
+/* 4. 精簡卡片（領域知識專區＋職業日報）：標題＋重點預覽＋來源，「看細節」展開三層 */
+.grid:has(>article.cc){gap:14px!important}
+article.card.cc{padding:18px 20px 14px!important;border-radius:18px!important;display:flex;flex-direction:column;gap:10px}
+article.card.cc>*{margin-top:0;margin-bottom:0}
+article.card.cc>.hd{display:flex;align-items:flex-start;gap:10px;margin:0}
+article.card.cc>.hd>.no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);min-width:1.6em;line-height:20px;font-variant-numeric:tabular-nums}
+article.card.cc .hx{min-width:0;flex:1;display:grid;gap:6px}
+article.card.cc .hx>p.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:12px;color:var(--faint);line-height:20px}
+article.card.cc .hx>p.when .bui-copy{margin-left:auto}
+article.card.cc>.hd h3{margin:0!important;font-size:17px!important;line-height:1.45!important;font-weight:750!important;letter-spacing:-.005em;color:var(--text);overflow-wrap:anywhere}
+article.card.cc .tp{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;background:var(--sa-soft);color:var(--sa-text);line-height:1.5}
+article.card.cc .fresh{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;line-height:1.5}
+article.card.cc .fresh.today{background:#dc2626;color:#fff}
+article.card.cc .fresh.week{background:var(--fill);color:var(--muted)}
+article.card.cc .lab-unv,article.card.cc .bui-soc{display:inline-block;margin:0!important;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+article.card.cc ul.snap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+article.card.cc ul.snap>li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.55;color:var(--text2);margin:0}
+article.card.cc .snap .k{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--sa-text);background:var(--sa-soft);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .snap .k.mat{color:var(--act-label);background:var(--act-bg)}
+article.card.cc p.csrc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font-size:12.5px;line-height:1.6;color:var(--faint)}
+article.card.cc p.csrc .cl{font-weight:600}
+article.card.cc p.csrc a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc p.csrc .cn{color:var(--faint)}
+article.card.cc details.more{margin:2px 0 0;padding:0;border:0;background:transparent}
+article.card.cc details.more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 14px;margin:0;border-radius:12px;background:var(--sa-soft);color:var(--sa-text);font-size:13.5px;font-weight:700;cursor:pointer;list-style:none;box-shadow:none}
+article.card.cc details.more>summary::-webkit-details-marker{display:none}
+article.card.cc details.more>summary::marker{content:""}
+article.card.cc details.more>summary::after{content:none}
+@media (hover:hover){article.card.cc details.more>summary:hover{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+article.card.cc details.more>summary .when-open{display:none}
+article.card.cc details.more[open]>summary .when-closed{display:none}
+article.card.cc details.more[open]>summary .when-open{display:inline}
+article.card.cc .chev{transition:transform .15s;flex:none}
+article.card.cc details.more[open]>summary .chev,article.card.cc button.fold-close .chev{transform:rotate(180deg)}
+article.card.cc .more-body{display:grid;gap:12px;padding:12px 2px 2px}
+article.card.cc .more-body>p.when{font-size:12px;color:var(--faint);margin:0}
+article.card.cc dl.f{margin:0;display:grid;gap:12px}
+article.card.cc dl.f>div,article.card.cc .blk{margin:0}
+article.card.cc dl.f dt,article.card.cc .blk .lab{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:6px;background:var(--sa-soft);color:var(--sa-text);margin:0 0 6px;line-height:1.6}
+article.card.cc dl.f dd{margin:0}
+article.card.cc dl.f dd p,article.card.cc .blk p{margin:0;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc dl.f>div.imp,article.card.cc .blk+.blk{border-left:2px solid var(--sa);padding-left:12px;margin-left:1px;background:transparent;border-radius:0}
+article.card.cc dl.f>div.imp>dt,article.card.cc .blk+.blk .lab{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act{background:var(--act-bg);border-left:3px solid var(--act-line);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.act>dt{background:transparent;padding:0;color:var(--act-label)}
+article.card.cc dl.f>div.say{background:rgba(219,39,119,.05);border:1px solid rgba(219,39,119,.16);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.say>dt{background:transparent;padding:0;color:#be185d}
+article.card.cc ul.facts,article.card.cc ul.uses{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+article.card.cc .facts li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc .facts li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--sa-text)}
+article.card.cc .uses li{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:14px;line-height:1.6;color:var(--text2)}
+article.card.cc .uses .k{font-size:11px;font-weight:800;color:var(--muted);background:var(--fill);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .src{margin:0;padding:10px 0 0;border-top:1px solid var(--line2)}
+article.card.cc .src .tags:empty{display:none}
+article.card.cc .src ul.links,article.card.cc .src ul.links2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;line-height:1.6}
+article.card.cc .src ul.links>li{display:flex;flex-wrap:wrap;gap:4px 14px}
+article.card.cc .src a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc button.fold-close{appearance:none;-webkit-appearance:none;font:inherit;display:flex;width:100%;align-items:center;justify-content:center;gap:6px;min-height:38px;margin:2px 0 0;padding:8px 14px;border:0;border-radius:12px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) article.card.cc .lab-unv,:root:not([data-theme="light"]) article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root:not([data-theme="light"]) article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root:not([data-theme="light"]) article.card.cc dl.f>div.say>dt{color:#f9a8d4}}:root[data-theme="dark"] article.card.cc .lab-unv,:root[data-theme="dark"] article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root[data-theme="dark"] article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root[data-theme="dark"] article.card.cc dl.f>div.say>dt{color:#f9a8d4}
+@media (max-width:600px){article.card.cc{padding:16px 16px 12px!important}article.card.cc>.hd h3{font-size:16.5px!important}}
+.sec:has(article.cc) .sec-head h2{font-size:24px}
+@media (max-width:760px){.sec:has(article.cc) .sec-head h2{font-size:20px}}
+/* 5. 舊單頁晨報：複製鈕併入標題列，不再多佔一列 */
+.card>.hd>.bui-copy{margin-left:auto;flex:none;align-self:flex-start}
+
+article.card.cc dl.f dd p,article.card.cc dl.f dd,article.card.cc .blk p{font-weight:400!important}
+@media (max-width:480px){.hmeta .hm-l{display:flex;flex-direction:column;align-items:flex-start}.hmeta .hm-l>i{display:none}}
+
+/* 6. 專區「更多延伸標題」預設摺疊（與 .more 看細節同一組 chevron／表面語言） */
+details.hl-fold{margin:14px 0 6px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+details.hl-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:11px 16px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.5}
+details.hl-fold>summary::-webkit-details-marker{display:none}
+details.hl-fold>summary::marker{content:""}
+details.hl-fold>summary::after{content:none}
+details.hl-fold .hl-hint{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);font-size:12.5px;font-weight:700}
+details.hl-fold .hl-hint .when-open{display:none}
+details.hl-fold[open] .hl-hint .when-open{display:inline}
+details.hl-fold[open] .hl-hint .when-closed{display:none}
+details.hl-fold .chev{transition:transform .15s;flex:none}
+details.hl-fold[open] .chev{transform:rotate(180deg)}
+@media (hover:hover){details.hl-fold>summary:hover .hl-hint{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+details.hl-fold>summary:focus-visible{outline:2px solid var(--sa);outline-offset:-2px;border-radius:16px}
+details.hl-fold[open]>summary{border-bottom:1px solid var(--line2)}
+details.hl-fold>ul.hl2{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+
+/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝詳細內容（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
+article.card.cc>p.tldr{margin:0;font-size:15px;line-height:1.7;color:var(--text);font-weight:500;letter-spacing:.005em;text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc>p.tldr.legacy{font-weight:400;color:var(--text2)}
+article.card.cc dl.f>div.facts>dd{margin:0}
+article.card.cc dl.f>div.facts ul.facts{gap:8px}
+article.card.cc dl.f>div.facts ul.facts li{text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc dl.f>div.bg>dt{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act dd p{color:var(--text)}
+@media (max-width:600px){article.card.cc>p.tldr{font-size:14.5px;line-height:1.68}article.card.cc .facts li,article.card.cc dl.f dd p{font-size:14px;line-height:1.7}}
+</style><style id="bui-navsync">
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style></head>
+<body class="" id="top"><a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<div class="bui-top"><p class="kicker">Daily Briefing</p><nav aria-label="網站導覽" class="bui-nav"><a href="../">首頁</a><a aria-current="page" href="../daily-v2/">晨報</a><a href="../#domain">領域知識</a><a href="../jobs/">職業別</a><a href="../dates/">重要日子</a><a href="../archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme themebtn" data-bui-theme="" type="button">🌙</button></nav></div>
+<div class="titlerow"><h1>每日晨報</h1><!--dn--><span class="dn" data-date="2026-12-23" data-zone=""><a href="2026-12-22.html" rel="prev" aria-label="前一天 2026-12-22">‹ 12/22</a><span class="dn-off" aria-disabled="true" title="已是最新一期">最新 ›</span></span><!--/dn--></div>
+<div class="hmeta"><span class="hm-l" data-u="1"><span>2026 年 12 月 23 日（週三）</span><i aria-hidden="true">·</i><time class="bui-upd" data-upd="" datetime="2026-12-23T06:19:00+08:00">更新時間：2026-12-23 06:19 (UTC+8)</time><i aria-hidden="true" class="hm-sep">·</i><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span></span><span class="hm-r"><button aria-controls="srcdlg" aria-haspopup="dialog" class="srcopen" type="button">資料來源</button></span></div>
+</div></div></header>
+<div class="wrap lift"><section class="brief panel"><h2>今日重點</h2><ol class="hl"><li class="th-ai"><a href="#s-63c7010b"><span class="s"><span class="pill">AI</span></span><span class="t">Anthropic 推出 Claude Opus 5.6 與 Sonnet 5.6：強化空間推理與 3D 建模，免費版同步升級</span></a></li><li class="th-sec"><a href="#s-faf1780d"><span class="s"><span class="pill">資安</span></span><span class="t">蘋果緊急釋出 iOS 27.3.1 修補零時差漏洞（CVE-2026-145459），疑遭鎖定攻擊、CISA 列入 KEV</span></a></li><li class="th-mkt"><a href="#s-16b3ce4d"><span class="s"><span class="pill">股市</span></span><span class="t">台股 12/22 重挫 853 點失守 39,000 與月線！台積電跌 50 元、外資翻臉賣超 158 億</span></a></li><li class="th-world"><a href="#t5-spacex-starship"><span class="s"><span class="pill">國際</span></span><span class="t">SpaceX 創航太史里程碑！星艦第 16 次試飛首度完成推進器與上級飛船「雙重捕獲」</span></a></li><li class="th-chain"><a href="#c1-anthropic-pq-zcash"><span class="s"><span class="pill">區塊鏈</span></span><span class="t">Anthropic 發布後量子密碼學研究點名 BTC 與 Zcash，激勵 ZEC 飆 25%、BTC 反彈近 7% 站回 4.79 萬美元</span></a></li><li class="th-meme"><a href="#s-515dfc08"><span class="s"><span class="pill">社群熱議</span></span><span class="t">「反指標女神」巴逆逆脆上放話「台股再跌 800 點就蓋廟」，隔天大盤真重挫 853 點掀全網朝聖</span></a></li><li class="th-ai"><a href="#s-c663ec3b"><span class="s"><span class="pill">AI 實戰</span></span><span class="t">Google 推出 Antigravity 原生手機版（iOS／Android），免回電腦就能遠端指派 AI 寫程式與審碼</span></a></li><li class="th-pf"><a href="#s-b82b00f3"><span class="s"><span class="pill">個人理財</span></span><span class="t">中華郵政 12/23 起調升存款利率 0.08–0.125 個百分點！定存百萬年息約 1.85 萬、房貸地板價同步更新</span></a></li></ol></section></div><nav aria-label="本頁段落" class="toc jump"><ol><li aria-hidden="true" class="lbl">本頁</li><li class="th-ai"><a href="#z-ai">AI</a></li><li class="th-sec"><a href="#z-sec">資安</a></li><li class="th-mkt"><a href="#z-mkt">股市</a></li><li class="th-world"><a href="#z-world">國際</a></li><li class="th-chain"><a href="#z-chain">區塊鏈</a></li><li class="th-meme"><a href="#z-tw_hot">社群熱議</a></li><li class="th-ai"><a href="#z-ai_practice">AI 實戰</a></li><li class="th-pf"><a href="#z-pf">個人理財</a></li><li class="th-mktg"><a href="#z-mktg">行銷與廣告</a></li><li><a href="#z-jobs">職業日報</a></li><li><a href="#sources">資料來源</a></li></ol></nav><main class="wrap" id="main"><p class="intro legend">每區只挑最重要的幾則；區塊標題旁「完整專區」看當天全部。「社群消息・僅供參考」＝社群貼文；「據報導」＝新聞提到該平台、但沒找到原始貼文。</p><section class="sec th-ai" id="z-ai"><div class="sec-head"><span class="idx">01</span><h2>🤖 AI</h2><a class="zlink" href="zones/ai/2026-12-23.html">完整專區（53 則）→</a></div><div class="grid"><article class="card panel" id="s-63c7010b"><div class="hd"><span class="no">01</span><h3>Anthropic 推出 Claude Opus 5.6 與 Sonnet 5.6：強化空間推理與 3D 建模，免費版同步升級</h3></div><div class="meta"><span>12/22 09:52</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Anthropic 發布 Claude Opus 5.6 與 Sonnet 5.6，強化程式設計、視覺與 3D 空間推理能力，免費版同步升級至 Sonnet 5.6，付費方案則祭出限時額度翻倍。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>面對 OpenAI 與開源陣營夾擊，Anthropic 一方面把新模型下放到免費層鞏固用戶黏著度，另一方面也拉高科研安全門檻。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>既有 Claude 免費或付費用戶可直接切換至 Sonnet 5.6／Opus 5.6 實測程式與空間推理任務，並把握限時額度翻倍期間。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.ithome.com.tw/news/181542" rel="noopener" target="_blank">iThome（12/22）</a><a href="https://www.bnext.com.tw/article/93604/claude-sonnet-5-6-opus-5-6-free-upgrade" rel="noopener" target="_blank">數位時代（12/22）</a><a href="https://x.com/i/trending/2135422742119985446" rel="noopener" target="_blank">X 熱議（12/23）</a></li></ul></div></article><article class="card panel" id="s-ef8ae093"><div class="hd"><span class="no">02</span><h3>Claude Opus 5.6 預設強制資料保留＋擋下自家網站 XSS 稽核，HN 掀 Max 退訂潮</h3></div><div class="meta"><span>12/23 01:21</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Claude Opus 5.6 上線後因預設資料保留與「防禦權限」誤擋自家網站 XSS 稽核，在 Hacker News 引爆千分級討論與 Max 方案退訂潮。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>AI 模型的安全護欄若缺乏對合法開發與資安測試的彈性，極易把最核心的付費工程師推向競品或開源本機方案。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>使用 Claude Opus 5.6 處理企業程式碼前，務必檢查帳號隱私與資料保留設定，並評估備援編程模型。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.ycombinator.com/item?id=51009951" rel="noopener" target="_blank">HN 資料保留討論（12/23）</a><a href="https://news.ycombinator.com/item?id=51002442" rel="noopener" target="_blank">HN XSS 稽核遭拒（12/22）</a><a href="https://news.ycombinator.com/item?id=51002983" rel="noopener" target="_blank">HN 退訂 Max 討論（12/22）</a></li></ul></div></article><article class="card panel" id="s-7d546a78"><div class="hd"><span class="no">03</span><h3>Mistral 推出「Mistral Discovery」：把前沿 AI 交給科學家，直球挑戰封閉實驗室限制</h3></div><div class="meta"><span>12/22 23:58</span><span aria-hidden="true" class="bui-sep">·</span><span class="unv bui-soc">社群消息・僅供參考</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Mistral AI 推出科研計畫「Mistral Discovery」，公開批評由少數 AI 大廠審查科學家提問的做法既不科學又危險，在 HN 與 X 獲得破千分與破萬讚迴響。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>在美國主流實驗室陸續加嚴科研安全審查之際，Mistral 正以「開放科研友善」作為差異化定位搶攻學界與研發團隊。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.ycombinator.com/item?id=51008586" rel="noopener" target="_blank">Hacker News（12/22）</a><a href="https://x.com/MistralAI/status/2135411818650534072" rel="noopener" target="_blank">X @MistralAI（12/23）</a></li></ul></div></article><article class="card panel" id="x-voyager-ada"><div class="hd"><span class="no">04</span><h3>OpenAI 推出「Voyager」早鳥計畫，向特選合作夥伴開放未發布新模型 GPT-Ada</h3></div><div class="meta"><span class="unv bui-soc">社群消息・僅供參考</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>OpenAI 推出「Voyager」早鳥計畫，向特選合作夥伴開放尚未公開的新世代進階模型 GPT-Ada 進行提前測試。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>前沿 AI 競爭正從單純公測轉向「高價值企業優先共研」，大型機構與一般開發者取得的模型代差可能進一步拉大。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://x.com/i/trending/2134696655245259169" rel="noopener" target="_blank">X 熱議（12/22）</a><a href="https://www.instagram.com/p/DhPj6dGkQgP/" rel="noopener" target="_blank">Instagram @metav3rse（12/22）</a></li></ul></div></article><article class="card panel" id="x-openai-finance"><div class="hd"><span class="no">05</span><h3>OpenAI 升級 ChatGPT 金融服務版，導入 GPT-6.3 Astra 強化投資研究與財報分析</h3></div><div class="meta"><span class="unv bui-soc">社群消息・僅供參考</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>OpenAI 升級 ChatGPT 金融服務版，導入 GPT-6.3 Astra 強化財務推理並新增投資研究與分析工具。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>通用聊天機器人正全面深化垂直產業套件，金融研究與投顧工作流的自動化門檻再降一階。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://x.com/OpenAI/status/2135466129850249397" rel="noopener" target="_blank">X @OpenAI（12/23）</a></li></ul></div></article></div></section><section class="sec th-sec" id="z-sec"><div class="sec-head"><span class="idx">02</span><h2>🔐 資安</h2><a class="zlink" href="zones/sec/2026-12-23.html">完整專區（55 則）→</a></div><div class="grid"><article class="card panel" id="s-faf1780d"><div class="hd"><span class="no">01</span><h3>蘋果緊急釋出 iOS 27.3.1 修補零時差漏洞（CVE-2026-145459），疑遭鎖定攻擊、CISA 列入 KEV</h3></div><div class="meta"><span>12/22 10:39</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>蘋果發布 iOS 27.3.1 修補 MobileBackup 零時差 SQL 注入漏洞（CVE-2026-145459），因疑似已遭鎖定攻擊，CISA 已同步列入 KEV 必修清單。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>零時差漏洞已被 CISA 確認列入積極利用警戒，尚未更新的 iPhone 與 iPad 裝置面臨針對性入侵風險。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>立即前往 iPhone／iPad「設定 → 一般 → 軟體更新」升級至 iOS／iPadOS 27.3.1。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.ithome.com.tw/news/181558" rel="noopener" target="_blank">iThome（12/22）</a><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener" target="_blank">The Hacker News（12/22）</a><a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA KEV（12/22）</a></li></ul></div></article><article class="card panel" id="s-03da5e1a"><div class="hd"><span class="no">02</span><h3>ServiceNow AI Platform 爆不安全反射高危漏洞（CVE-2026-138442），已遭積極利用列入 CISA KEV</h3></div><div class="meta"><span>12/22 20:00</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>ServiceNow AI Platform 存在不安全反射漏洞（CVE-2026-138442），因已遭實際利用，CISA 於 12 月 22 日將其列入 KEV 必修清單。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>ServiceNow 廣泛部署於大型企業 IT 流程與工單系統，一旦遭入侵恐波及內部核心權限與敏感資料。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>使用 ServiceNow AI Platform 的企業資安團隊應立即核對版本並套用官方修補程式，同時清查異常存取日誌。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://nvd.nist.gov/vuln/detail/cve-2026-138442" rel="noopener" target="_blank">NVD（12/22）</a><a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">CISA KEV（12/22）</a></li></ul></div></article><article class="card panel" id="s-814ec63a"><div class="hd"><span class="no">03</span><h3>國巨雲端資料庫疑遭駭客入侵！急發重訊稱事件已受控、初步未見個資外洩跡象</h3></div><div class="meta"><span>12/22 23:08</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>被動元件大廠國巨（2327）公告部分雲端資料庫疑遭非法入侵，並緊急發布重訊表示事件已受控、未見個資外洩且對營運財務無重大影響。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>台灣製造業龍頭接連成為駭客鎖定目標，雲端資料庫權限控管與異常監控已成上市櫃公司基本防線。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://finance.ettoday.net/news/3292918" rel="noopener" target="_blank">ETtoday 財經（12/22）</a><a href="https://tw.stock.yahoo.com/news/%E5%9C%8B%E5%B7%A8%E9%9B%B2%E7%AB%AF%E8%B3%87%E6%96%99%E5%BA%AB%E9%A9%9A%E5%82%B3%E9%81%AD%E9%A7%AD-%E5%AE%98%E6%96%B9%E6%80%A5%E7%99%BC%E9%87%8D%E8%A8%8A-%E6%9C%AA%E7%99%BC%E7%8F%BE%E5%80%8B%E8%B3%87%E5%A4%96%E6%B4%A9-041000770.html" rel="noopener" target="_blank">Yahoo 股市（12/22）</a></li></ul></div></article><article class="card panel" id="s-c1fdfe0d"><div class="hd"><span class="no">04</span><h3>Ivanti 遭 AI 驅動網路攻擊，緊急全面暫停 ITSM 雲端服務環境</h3></div><div class="meta"><span>12/22 19:11</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Ivanti 週一緊急全面暫停 ITSM 雲端服務環境，以應對一起由 AI 驅動、最早波及華盛頓相關環境的網路攻擊事件。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>攻擊者開始大規模導入 AI 自動化探測與橫向移動，連帶拉高企業雲端 SaaS 供應鏈停擺風險。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>採用 Ivanti ITSM 雲端服務的企業應密切追蹤官方復原公告，並盤點串接該平台的 API 金鑰與憑證是否需輪換。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" rel="noopener" target="_blank">BleepingComputer（12/22）</a></li></ul></div></article></div></section><section class="sec th-mkt" id="z-mkt"><div class="sec-head"><span class="idx">03</span><h2>📈 股市<small>台股／美股</small></h2><a class="zlink" href="zones/mkt/2026-12-23.html">完整專區（55 則）→</a></div><p class="mkt-cap">報價基準：2026-12-22（來源：<a href="https://www.twse.com.tw/zh/trading/historical/mi-index.html" rel="noopener" target="_blank">TWSE 臺灣證券交易所</a>／<a href="https://finance.yahoo.com/quote/%5EGSPC/" rel="noopener" target="_blank">Yahoo Finance</a>）</p><div class="tablewrap mkt bui-m3"><table><thead><tr><th scope="col">標的</th><th class="r" scope="col">收盤</th><th class="r" scope="col">漲跌</th></tr></thead><tbody><tr><th class="k" scope="row">台股加權指數</th><td class="v">38,667.49</td><td class="ch down">-2.16%</td></tr><tr><th class="k" scope="row">台積電 2330</th><td class="v">2,145.00</td><td class="ch down">-2.28%</td></tr><tr><th class="k" scope="row">S&amp;P 500</th><td class="v">7,318.07</td><td class="ch down">-0.42%</td></tr><tr><th class="k" scope="row">Nasdaq 綜合</th><td class="v">24,745.98</td><td class="ch down">-1.08%</td></tr><tr><th class="k" scope="row">道瓊工業</th><td class="v">49,781.23</td><td class="ch down">-0.04%</td></tr><tr><th class="k" scope="row">費城半導體 SOX</th><td class="v">9,662.64</td><td class="ch down">-4.57%</td></tr><tr><th class="k" scope="row">台積電 ADR (TSM)</th><td class="v">347.09</td><td class="ch down">-3.06%</td></tr><tr><th class="k" scope="row">美元/新台幣</th><td class="v">33.09</td><td class="ch down">-0.04%</td></tr><tr><th class="k" scope="row">美國 10 年期公債殖利率</th><td class="v">5.01</td><td class="ch up">+0.02%</td></tr></tbody></table></div><div class="grid"><article class="card panel" id="s-16b3ce4d"><div class="hd"><span class="no">01</span><h3>台股 12/22 重挫 853 點失守 39,000 與月線！台積電跌 50 元、外資翻臉賣超 158 億</h3></div><div class="meta"><span>12/22 15:13</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>受美國 AI 晶片出口管制衝擊，台股 12/22 暴跌 853.20 點收 38,667.49 點、失守月線與 39,000 點，台積電跌 50 元，外資賣超 158.1 億元，台幣貶 8.8 分收 33.12 元。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>短線權值電子股面臨外資調節與政策不確定性雙重壓力，本週五又逢聖誕假期美股休市，盤面震盪恐加劇。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>投資人留意今日早盤是否反映美股費半續跌壓力，操作上控管半導體權值股部位與槓桿風險。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://finance.ettoday.net/news/3292871" rel="noopener" target="_blank">ETtoday 財經（12/22）</a><a href="https://news.cnyes.com/news/id/6701707" rel="noopener" target="_blank">鉅亨網（12/22）</a></li></ul></div></article><article class="card panel" id="s-364430c2"><div class="hd"><span class="no">02</span><h3>美國會通過「2026 出口管制現代化法」重擊晶片股！費半收盤狂瀉 4.57%、台積電 ADR 跌 3.06%</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>美國國會壓倒性通過晶片出口管制現代化法案，引爆美股半導體賣壓，12/22 費城半導體指數收盤暴跌 4.57%、台積電 ADR 跌 3.06%，ASML 警告恐適得其反。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>晶片管制從行政命令升級為國會立法層級，全球半導體設備與 AI 晶片廠的中國及轉口營收估值正面臨重新定價。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6701798" rel="noopener" target="_blank">鉅亨網（12/22）</a><a href="https://finance.ettoday.net/news/3293191" rel="noopener" target="_blank">ETtoday 財經（12/22）</a><a href="https://www.cna.com.tw/news/afe/202612220264.aspx" rel="noopener" target="_blank">中央社（12/22）</a></li></ul></div></article><article class="card panel" id="c3-sp-nvidia"><div class="hd"><span class="no">03</span><h3>標普（S&amp;P）將輝達長期信評降一級至 AA-、展望負面，點名內控缺失與出口管制調查</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>標普（S&amp;P）將輝達長期信用評等由 AA 下調一級至 AA-、展望列為負面，點名內控與治理監督缺失及出口管制調查風險。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>信評降級加上負面展望，可能提高機構法人對輝達治理風險的折價要求，連帶牽動台灣 AI 伺服器供應鏈情緒。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612230005.aspx" rel="noopener" target="_blank">中央社（12/23）</a><a href="https://www.blocktempo.com/sp-downgrades-nvidia-aa-minus-negative-outlook/" rel="noopener" target="_blank">動區動趨（12/23）</a></li></ul></div></article><article class="card panel" id="c4-fed-williams"><div class="hd"><span class="no">04</span><h3>紐約 Fed 主席威廉姆斯放鷹：AI 投資潮推升通膨壓力，聯準會利率恐還有再升空間</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>紐約 Fed 主席威廉姆斯受訪表示，AI 投資熱潮帶來持久需求並推高通膨壓力，暗示聯準會利率可能仍有再升空間。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>若 10 年期美債殖利率長期站穩 5% 以上，高本益比成長股與科技股的融資及估值壓力將揮之不去。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.blocktempo.com/ny-fed-williams-ai-investment-inflation-higher-rates/" rel="noopener" target="_blank">動區動趨（12/23）</a></li></ul></div></article></div></section><section class="sec th-world" id="z-world"><div class="sec-head"><span class="idx">04</span><h2>🌍 國際</h2><a class="zlink" href="zones/world/2026-12-23.html">完整專區（53 則）→</a></div><div class="grid"><article class="card panel" id="t5-spacex-starship"><div class="hd"><span class="no">01</span><h3>SpaceX 創航太史里程碑！星艦第 16 次試飛首度完成推進器與上級飛船「雙重捕獲」</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>SpaceX 星艦第 16 次試飛創下歷史，首度同時完成超重型推進器與上級飛船的「雙重捕獲」，大幅推進重型火箭完全重複使用進程。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>一旦星艦雙級回收進入常態化商轉，全球航太發射成本與太空基礎建設格局將迎來世代級洗牌。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&amp;at_campaign=rss" rel="noopener" target="_blank">BBC World（12/23）</a></li></ul></div></article><article class="card panel" id="s-9b7ce196"><div class="hd"><span class="no">02</span><h3>烏克蘭國產 FP-7 彈道飛彈首度成功擊中俄軍目標，俄烏在聖誕停火前夕猛攻橋梁</h3></div><div class="meta"><span>12/23 02:04</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>烏克蘭總統澤倫斯基宣布首度動用國產 FP-7 彈道飛彈成功打擊俄軍目標，同時俄烏雙方在首度聖誕停火前夕加強攻擊彼此橋梁設施。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>烏克蘭取得國產彈道飛彈實戰能力，將降低對西方遠程武器授權的依賴，並提升在未來停火談判桌上的籌碼。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612230004.aspx" rel="noopener" target="_blank">中央社（12/23）</a><a href="https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&amp;at_campaign=rss" rel="noopener" target="_blank">BBC World（12/23）</a></li></ul></div></article><article class="card panel" id="s-6ef73c38"><div class="hd"><span class="no">03</span><h3>烏克蘭外交人事大洗牌！澤倫斯基一口氣任命駐美、英、法等 10 多國新大使</h3></div><div class="meta"><span>12/23 01:52</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>烏克蘭總統澤倫斯基宣布外交人事大變動，任命駐美國、英國與法國等十多國新大使，補齊 8 月以來懸缺的駐外戰力。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>在美國新政局與歐洲援助協調壓力下，換上新一批駐外團隊將直接影響烏克蘭爭取軍援與安全保障的效率。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612230003.aspx" rel="noopener" target="_blank">中央社（12/23）</a></li></ul></div></article></div></section><section class="sec th-chain" id="z-chain"><div class="sec-head"><span class="idx">05</span><h2>⛓️ 區塊鏈</h2><a class="zlink" href="zones/chain/2026-12-23.html">完整專區（53 則）→</a></div><div class="grid"><article class="card panel" id="c1-anthropic-pq-zcash"><div class="hd"><span class="no">01</span><h3>Anthropic 發布後量子密碼學研究點名 BTC 與 Zcash，激勵 ZEC 飆 25%、BTC 反彈近 7% 站回 4.79 萬美元</h3></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Anthropic 發布涵蓋比特幣與 Zcash 的後量子密碼學研究筆記，激勵 ZEC 狂飆 25%、BTC 反彈 6.81% 至 47,944 美元（12/23 06:01 台北），但市場仍處極度恐懼區間。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>量子運算對公鏈加密演算法的威脅已成 2026 年底幣圈核心敘事，具備抗量子研究進展或升級共識的資產更受資金青睞。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611" rel="noopener" target="_blank">The Block（12/23）</a><a href="https://x.com/WuBlockchain/status/2135479597752070277" rel="noopener" target="_blank">X @WuBlockchain（12/23）</a></li></ul></div></article><article class="card panel" id="s-0a95ab81"><div class="hd"><span class="no">02</span><h3>TAC 跨鏈橋遭駭失竊 497 萬美元！單一投票者共識合約批准偽造跨鏈訊息成致命破口</h3></div><div class="meta"><span>12/23 00:01</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>TAC 跨鏈橋遭駭失竊約 497 萬美元，主因共識合約僅由單一投票者掌控並批准了偽造的跨鏈訊息，導致託管資產遭領空。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>跨鏈橋仍是 DeFi 生態風險最高的單點故障環節，使用前務必檢視多簽門檻與驗證節點分散程度。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>若有資產存放於中小型跨鏈橋或相關流動性池，應定期檢視合約權限並避免長期滯留大額資金。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.cnyes.com/news/id/6701975" rel="noopener" target="_blank">鉅亨網（12/23）</a></li></ul></div></article></div></section><section class="sec th-meme" id="z-tw_hot"><div class="sec-head"><span class="idx">06</span><h2>🔥 社群熱議</h2><a class="zlink" href="zones/social/2026-12-23.html">完整專區（55 則）→</a></div><div class="grid"><article class="card panel" id="s-515dfc08"><div class="hd"><span class="no">01</span><h3>「反指標女神」巴逆逆脆上放話「台股再跌 800 點就蓋廟」，隔天大盤真重挫 853 點掀全網朝聖</h3></div><div class="meta"><span>12/22 12:00</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>財經網紅「巴逆逆」在 Threads 放話台股再跌 800 點就蓋廟，隔天台股果真大跌 853 點，精準應驗的「反指標神蹟」引爆全網朝聖。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>在台股大跌的肅殺氣氛下，這則祭品文迅速成為台灣股民苦中作樂的共同話題與社群迷因。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.blocktempo.com/banini-threads-vows-build-temple-taiwan-stocks-plunge-next-day/" rel="noopener" target="_blank">動區動趨（12/22）</a></li></ul></div></article><article class="card panel" id="muse-tw-coffee-milk"><div class="hd"><span class="no">02</span><h3>台灣 IG 搞笑短片雙雙爆紅：咖啡店顧客要求複誦訂單狂吸 5.3 萬讚、喝不到鮮奶茶鬧脾氣破 5,400 讚</h3></div><div class="meta"><span class="unv bui-soc">社群消息・僅供參考</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>台灣 IG 搞笑生活短片爆紅：@palmier_bakery 的咖啡店顧客要求複誦訂單短片狂吸 5.3 萬讚，@sunnyrainy0707 演繹喝不到鮮奶茶鬧脾氣也破 5,400 讚。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>貼近台灣日常點餐與手搖飲體驗的短劇，仍是本地社群最容易跨圈層擴散的流量密碼。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.instagram.com/reel/DhPmkZGzygq/" rel="noopener" target="_blank">Instagram @palmier_bakery（12/22）</a><a href="https://www.instagram.com/reel/DhPXxD7TyUT/" rel="noopener" target="_blank">Instagram @sunnyrainy0707（12/22）</a></li></ul></div></article><article class="card panel" id="s-cbc4c971"><div class="hd"><span class="no">03</span><h3>好市多人氣美食回歸！Kiri 鮮奶油乳酪市價 6 折上架，脆友嗨喊「終於回來了」</h3></div><div class="meta"><span>12/22 16:00</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>好市多人氣商品 Kiri 鮮奶油乳酪以市價約 6 折回歸上架，引發 Threads 網友狂喜分享與各地分店搶購熱潮。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>高 CP 值進口食品與賣場斷貨王回歸，始終是台灣生活消費圈最受歡迎的即時情報。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.walkerland.com.tw/subject/view/426076" rel="noopener" target="_blank">WalkerLand 窩客島（12/22）</a></li></ul></div></article></div></section><section class="sec th-ai" id="z-ai_practice"><div class="sec-head"><span class="idx">07</span><h2>🛠️ AI 實戰</h2><a class="zlink" href="zones/ai-practice/2026-12-23.html">完整專區（51 則）→</a></div><div class="grid"><article class="card panel" id="s-c663ec3b"><div class="hd"><span class="no">01</span><h3>Google 推出 Antigravity 原生手機版（iOS／Android），免回電腦就能遠端指派 AI 寫程式與審碼</h3></div><div class="meta"><span>12/22 00:00</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>Google 推出 Android 與 iOS 原生版 Antigravity 手機 App，讓開發者離開電腦也能遠端指派 AI 代理寫程式與審查程式碼。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>AI 編程工具正從單純 IDE 副駕駛進化成 24 小時非同步遠端工程團隊，手機成為新的任務調度中控台。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>有使用 Google Antigravity 的開發者可下載行動版 App，實測通勤期間審核 PR 與指派背景修改任務。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.ithome.com.tw/news/181561" rel="noopener" target="_blank">iThome（12/22）</a><a href="https://technews.tw/2026/12/22/google-antigravity-mobile-remote-ai-agents/" rel="noopener" target="_blank">科技新報（12/22）</a></li></ul></div></article><article class="card panel" id="s-e0cfe6f7"><div class="hd"><span class="no">02</span><h3>Cursor、Antigravity 與 Positron 爆「開資料夾即觸發」零點擊 RCE 漏洞，AI IDE 開發者必看</h3></div><div class="meta"><span>12/22 05:46</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>研究人員揭露 Cursor、Antigravity 與 Positron 存在開啟專案資料夾即觸發的零點擊 RCE 漏洞，提醒開發者開啟外部 Repo 前做好隔離。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>AI IDE 為了自動索引與執行工具往往具備極高本機權限，工作區信任（Workspace Trust）與沙盒隔離已是工程師必備習慣。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>開啟不熟悉的外部 Git Repo 前，務必先在容器／DevContainer 或沙盒環境檢視設定檔，並儘速將 Cursor／Antigravity 更新至最新版本。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://news.ycombinator.com/item?id=50997945" rel="noopener" target="_blank">Hacker News（12/22）</a></li></ul></div></article></div></section><section class="sec th-pf" id="z-pf"><div class="sec-head"><span class="idx">08</span><h2>💳 個人理財</h2><a class="zlink" href="zones/pf/2026-12-23.html">完整專區（51 則）→</a></div><div class="grid"><article class="card panel" id="s-b82b00f3"><div class="hd"><span class="no">01</span><h3>中華郵政 12/23 起調升存款利率 0.08–0.125 個百分點！定存百萬年息約 1.85 萬、房貸地板價同步更新</h3></div><div class="meta"><span>12/22 22:48</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>中華郵政 12/23 起調升存款利率 0.08 至 0.125 個百分點，定存百萬年息約 1.85 萬元，同步牽動公教築巢優利貸與市場房貸地板價走升。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>升息效應正式傳導至全台存戶與房貸族：純定存族利息增加，但浮動利率房貸族下期月付金壓力將隨之微升。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>有郵局大額定存且近期到期者，可留意機動利率與固定利率差異；房貸族應提前檢視明年每月還款現金流。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://money.udn.com/money/story/5613/9956002" rel="noopener" target="_blank">經濟日報（12/22）</a><a href="https://money.udn.com/money/story/5613/9956365" rel="noopener" target="_blank">經濟日報房貸地板價（12/22）</a><a href="https://tw.news.yahoo.com/%E9%83%B5%E5%B1%80%E6%96%B0%E5%88%B6-%E8%AA%BF%E5%8D%87%E5%AD%98%E6%AC%BE%E5%88%A9%E7%8E%87-%E5%AE%9A%E5%AD%98%E7%99%BE%E8%90%AC%E5%B9%B4%E9%A0%981-85%E8%90%AC%E5%85%83-144800252.html" rel="noopener" target="_blank">Yahoo 理財（12/22）</a></li></ul></div></article><article class="card panel" id="s-42a8bc3c"><div class="hd"><span class="no">02</span><h3>新青安 2.0 撥款潮落幕！11 月五大銀行新增房貸大減逾 200 億元，房貸利率創近 18 年新高</h3></div><div class="meta"><span>12/22 19:02</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>隨著新青安 2.0 撥款潮落幕，11 月五大銀行新增房貸大減逾 200 億元，平均房貸利率則攀升至近 18 年新高。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>房貸利率處於近 18 年高檔且銀行審核趨嚴，首購與換屋族的貸款成數與自備款門檻都比過去更高。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>近期有購屋貸款需求者務必多向 3 家以上銀行詢價與試算成數，並預留充足自備款與利息緩衝。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/afe/202612220265.aspx" rel="noopener" target="_blank">中央社（12/22）</a><a href="https://news.cnyes.com/news/id/6701730" rel="noopener" target="_blank">鉅亨網（12/22）</a></li></ul></div></article><article class="card panel" id="s-2ec1706e"><div class="hd"><span class="no">03</span><h3>青安 3.0 購屋調查：逾 5 成準新婚族最怕養不起，54% 消費者最看重「低利率」誘因</h3></div><div class="meta"><span>12/22 07:00</span></div><dl class="f"><div class="sum"><dt>摘要</dt><dd><p>房仲針對青安 3.0 調查顯示，54% 消費者最青睞低利率誘因，但逾五成準新婚族與 31–40 歲族群仍直言買房最怕後續「養不起」。</p></dd></div><div class="imp"><dt>影響</dt><dd><p>政策補貼雖能降低初期門檻，但寬限期結束後的本息攤還能力仍是決定家庭財務健康的關鍵。</p></dd></div><div class="act"><dt>建議行動</dt><dd><p>評估申請青安貸款時，應以「無寬限期、且利率調升 0.5%」的保守情境試算月付金，確保不超過家庭月收入三分之一。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.mirrormedia.mg/story/20261222mkt001" rel="noopener" target="_blank">鏡週刊（12/22）</a><a href="https://www.cna.com.tw/news/afe/202612210196.aspx" rel="noopener" target="_blank">中央社（12/21）</a></li></ul></div></article></div></section><section class="sec th-mktg" id="z-mktg"><div class="sec-head"><span class="idx">09</span><h2>📣 行銷與廣告<small>領域知識</small></h2></div><p class="intro">今日行銷日報尚未產出，產出後會出現在這裡；可先看<a href="../jobs/marketing-sales.html">最新一期行銷日報</a>。</p></section><section class="sec" id="z-jobs"><div class="sec-head"><span class="idx">10</span><h2>💼 職業日報</h2></div><ul class="hl2 jobs"><li><a href="../jobs/fangzhong-sales.html">房仲日報</a><span class="m">12/22 版・預售屋解約潮月達 500～600 件！內政部表態檢討換約限制、央行指投資客下車為主因</span></li><li><a href="../jobs/insurance-sales.html">保險日報</a><span class="m">12/22 版・前 11 月壽險新契約保費衝 1.38 兆元年增 52.7%！21 張「百億神單」吸金近 5,900 億</span></li><li><a href="../jobs/pet-sales.html">寵物日報</a><span class="m">12/22 版・農業部首屆「全國犬隻活動區域表揚」揭曉！高雄岡山公園奪大型場域全國特優第一</span></li><li><a href="../jobs/loan-sales.html">信貸日報</a><span class="m">12/22 版・純網銀與公股數位金融齊發：LINE Bank 奪菁業獎優等（58 秒外匯）、合庫導 TWQR 跨境、兆豐線上結匯增 2 </span></li></ul></section></main><footer class="foot" id="sources"><div class="wrap"><h2>📋 資料來源</h2><details class="bui-srcfold"><summary><span>共從 91/91 個來源彙整 5,390 則去重資訊</span><span class="bui-sfh">・點擊展開來源明細</span></summary><div class="bui-sfb"><p class="fsum">今天主題池共 5,390 則（去重後），91 個自動來源中 0 個失敗（失敗的不重試、不繞過）。連結檢查 675 個網址：646 個正常、27 個被網站擋機器人（保留）、2 個失效不上頁。</p><div class="sgrid"><div class="scard"><div class="sh">新聞 RSS／網站</div><div class="sn"><span class="v">682<small>則入池</small></span><span class="st">正常</span></div><p>67/67 個來源正常</p></div><div class="scard"><div class="sh">Google 新聞搜尋</div><div class="sn"><span class="v">2,563<small>則入池</small></span><span class="st">正常</span></div><p>93/93 組查詢成功</p></div><div class="scard"><div class="sh">官方公告／漏洞</div><div class="sn"><span class="v">164<small>則入池</small></span><span class="st">正常</span></div><p>CISA KEV、NVD、GitHub Advisory、GitHub Releases、GitHub 搜尋</p></div><div class="scard"><div class="sh">X</div><div class="sn"><span class="v">795<small>則入池</small></span><span class="st">正常</span></div><p>40 組查詢；去重後入池</p></div><div class="scard"><div class="sh">Meta Muse</div><div class="sn"><span class="v">258<small>則入池</small></span><span class="st">正常</span></div><p>分 14 個主題詢問；Threads／IG 貼文線索；上頁一律標「社群消息・僅供參考」</p></div><div class="scard"><div class="sh">Google Gemini</div><div class="sn"><span class="v">117<small>則入池</small></span><span class="st">正常</span></div><p>分 13 個主題詢問；Google 搜尋補漏；連結檢查通過才上頁</p></div><div class="scard"><div class="sh">PTT</div><div class="sn"><span class="v">649<small>則入池</small></span><span class="st">正常</span></div><p>17/17 個看板正常</p></div><div class="scard d-two"><div class="sh">Hacker News</div><div class="sn"><span class="v">162<small>則入池</small></span><span class="st">正常</span></div><p>19/19 組查詢成功</p></div><div class="scard mk"><div class="sh">行情與幣價</div><div class="sn sm"><span class="v"><span class="nw">股市 9/9</span>、<span class="nw">幣價 8/8</span></span><span class="st">正常</span></div><p>TWSE、Yahoo、CoinGecko、alternative.me</p></div></div><details class="fd"><summary>逐一來源明細（91 個）</summary><div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>收進池</th><th>備註</th></tr></thead><tbody><tr><td>feed:abmedia</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:bbc_world</td><td>✓ ok</td><td>22</td><td></td></tr><tr><td>feed:bitcoinnews</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:bleeping</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:blocktempo</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:btc_core</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:btcmag</td><td>✓ ok</td><td>9</td><td></td></tr><tr><td>feed:cardu</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:chrome_releases</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:cna_finance</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:cna_world</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:cnbc_markets</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:cnbc_top</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:cnyes_crypto</td><td>✓ ok</td><td>29</td><td></td></tr><tr><td>feed:cnyes_forex</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:cnyes_head</td><td>✓ ok</td><td>30</td><td></td></tr><tr><td>feed:cnyes_tw</td><td>✓ ok</td><td>30</td><td></td></tr><tr><td>feed:cnyes_us</td><td>✓ ok</td><td>30</td><td></td></tr><tr><td>feed:cointelegraph</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:cryptoslate</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:darkreading</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:decrypt</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:defiant</td><td>✓ ok</td><td>50</td><td></td></tr><tr><td>feed:dlnews</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ef_blog</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ettoday_fin</td><td>✓ ok</td><td>33</td><td></td></tr><tr><td>feed:fed_press</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:gh_blog</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:gh_releases</td><td>✓ ok</td><td>25</td><td></td></tr><tr><td>feed:gh_search</td><td>✓ ok</td><td>60</td><td></td></tr><tr><td>feed:ghsa</td><td>✓ ok</td><td>60</td><td></td></tr><tr><td>feed:google_blog</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:google_dev</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:gsc_blog</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:gtrends_tw</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:hubspot_mkt</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:inside</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>feed:ithome</td><td>✓ ok</td><td>25</td><td></td></tr><tr><td>feed:ithome_sec</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>feed:kev</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:krebs</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:kym_memes</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:kym_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:latent</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:marketwatch</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:martech</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:nvd_critical</td><td>✓ ok</td><td>18</td><td></td></tr><tr><td>feed:openai_news</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:portswigger_research</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:project_zero</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:rekt</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:securityweek</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:sej</td><td>✓ ok</td><td>11</td><td></td></tr><tr><td>feed:shopline_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:simonw</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>feed:slowmist</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:sme</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:socialmediatoday</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:sprout</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:tc_social</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:technews</td><td>✓ ok</td><td>24</td><td></td></tr><tr><td>feed:technews_fin</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:theblock</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:thn</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:twcert_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:twcert_tvn</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:udn_fin</td><td>✓ ok</td><td>15</td><td></td></tr><tr><td>feed:udn_money</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:unchained</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:yahoo_fin</td><td>✓ ok</td><td>26</td><td></td></tr><tr><td>feed:yahoo_pf</td><td>✓ ok</td><td>32</td><td></td></tr><tr><td>feed:zombit</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>gnews</td><td>✓ ok</td><td>2856</td><td></td></tr><tr><td>hn</td><td>✓ ok</td><td>155</td><td></td></tr><tr><td>ptt:Bank_Service</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>ptt:CFP</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>ptt:C_Chat</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>ptt:DigiCurrency</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>ptt:Gossiping</td><td>✓ ok</td><td>311</td><td></td></tr><tr><td>ptt:HatePolitics</td><td>✓ ok</td><td>150</td><td></td></tr><tr><td>ptt:Insurance</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>ptt:Loan</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>ptt:Marketing</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>ptt:Pet_Get</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>ptt:Stock</td><td>✓ ok</td><td>59</td><td></td></tr><tr><td>ptt:Tech_Job</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>ptt:cat</td><td>✓ ok</td><td>9</td><td></td></tr><tr><td>ptt:creditcard</td><td>✓ ok</td><td>11</td><td></td></tr><tr><td>ptt:dog</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>ptt:e-shopping</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>ptt:home-sale</td><td>✓ ok</td><td>71</td><td></td></tr></tbody></table></div></details></div></details><div class="colophon" id="page-bottom"><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><span>由 omnicrawl 主題池產生・不構成投資建議</span><a aria-label="回到頁面頂部" class="jump up" href="#top">↑ 回頂部</a></div></div></footer>
+<script>
+(function(){
+var nav=document.querySelector('nav.toc.jump'),ol=nav&&nav.querySelector('ol');
+var links=nav?[].slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+var tg=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+var cur=-2,tick=false;
+function fade(){if(!ol)return;var m=ol.scrollWidth-ol.clientWidth;nav.classList.toggle('fl',ol.scrollLeft>4);nav.classList.toggle('fr',m>4&&ol.scrollLeft<m-4);}
+function spy(){if(!nav)return;var y=nav.getBoundingClientRect().bottom+24,idx=-1;
+ for(var i=0;i<tg.length;i++){if(tg[i]&&tg[i].getBoundingClientRect().top<=y)idx=i;}
+ if(idx>=0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)idx=tg.length-1;
+ if(idx===cur)return;cur=idx;
+ links.forEach(function(a,i){var on=i===idx;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ if(idx>=0&&ol){var li=links[idx].parentNode;ol.scrollTo({left:li.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:'smooth'});}}
+function upd(){tick=false;spy();}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+window.addEventListener('resize',function(){fade();upd();});
+if(ol)ol.addEventListener('scroll',fade,{passive:true});
+
+fade();upd();
+})();
+</script>
+<dialog aria-labelledby="srcdlg-h" class="srcdlg" id="srcdlg"><div class="srcdlg-hd"><h2 id="srcdlg-h">📋 資料來源</h2><button aria-label="關閉資料來源" class="srcdlg-x" type="button">✕</button></div><div class="srcdlg-body"></div></dialog>
+<script>
+(function(){
+var b=document.querySelector('.themebtn');if(!b)return;var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+function icon(){b.firstChild.textContent=eff()==='dark'?'☀️':'🌙';}
+b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+if(mq.addEventListener)mq.addEventListener('change',icon);icon();
+})();
+</script>
+<script>
+(function(){
+var dlg=document.getElementById('srcdlg'),btn=document.querySelector('.srcopen');if(!dlg||!btn)return;
+var body=dlg.querySelector('.srcdlg-body'),filled=false;
+function fill(){if(filled)return;var w=document.querySelector('footer#sources .wrap');if(!w)return;
+ [].slice.call(w.children).forEach(function(n){if(n.tagName==='H2'||n.classList.contains('colophon'))return;body.appendChild(n.cloneNode(true));});filled=true;}
+function open(){fill();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-open');}
+function close(){if(dlg.open)dlg.close();}
+btn.addEventListener('click',open);
+var tb=document.querySelector('.tobottom');if(tb)tb.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
+dlg.querySelector('.srcdlg-x').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target!==dlg)return;var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
+dlg.addEventListener('close',function(){document.documentElement.classList.remove('dlg-open');btn.focus({preventScroll:true});});
+})();
+</script>
+<script id="bui-polish-js">
+(function(){
+var CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function T(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+function payload(c){var h=c.querySelector('h3');var out=['【'+T(h)+'】'];
+ var lede=c.querySelector('p.lede');if(lede)out.push('摘要：'+T(lede));
+ [].forEach.call(c.querySelectorAll('dl.f>div'),function(d){var t=T(d.querySelector('dt')),v=T(d.querySelector('dd'));if(v)out.push((t||'說明')+'：'+v);});
+ if(!c.querySelector('dl.f'))[].forEach.call(c.querySelectorAll('.snap>li'),function(li){var k=li.querySelector('.k');var v=T(li).replace(T(k),'').trim();if(v)out.push((T(k)||'重點')+'：'+v);});
+ var a=c.querySelector('.links a[href^="http"],.links2 a[href^="http"],.src a[href^="http"]');if(a)out.push('原文連結：'+a.href);return out.join('\n');}
+function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){fb(t);});fb(t);return Promise.resolve();}
+function fb(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(x);}
+[].forEach.call(document.querySelectorAll('main article.card, #main article.card'),function(c){if(c.querySelector('.bui-copy')||!c.querySelector('h3'))return;
+ var b=document.createElement('button');b.type='button';b.className='bui-copy';b.setAttribute('aria-label','複製這則摘要與原文連結');b.innerHTML=CP+'<span>複製</span>';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=payload(c);window.__buiLastCopy=t;copy(t).then(function(){b.classList.add('ok');b.lastChild.textContent='已複製 ✓';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');b.lastChild.textContent='複製';},1500);});});
+ var m=c.querySelector(':scope>.meta, .hx>p.when, :scope>p.when');
+ if(!m){var hd=c.querySelector(':scope>.hd');if(hd){m=hd;}else{m=document.createElement('div');m.className='bui-cmeta';c.insertBefore(m,c.firstChild);}}
+ m.appendChild(b);});
+document.addEventListener('click',function(e){if(!e.target.closest('[data-bui-sources],.srcopen'))return;setTimeout(function(){[].forEach.call(document.querySelectorAll('dialog details.bui-srcfold'),function(d){d.open=true;});},0);});
+})();
+</script><script id="bui-unify-js">
+(function(){
+var b=document.querySelector('.bui-theme[data-unify-theme]');
+if(b){var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+ function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+ function icon(){b.textContent=eff()==='dark'?'☀️':'🌙';}
+ b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+ if(mq.addEventListener)mq.addEventListener('change',icon);icon();}
+if(!document.querySelector('script[data-fold-js]'))document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('article.cc button.fold-close');if(!c)return;var d=c.closest('details');if(!d)return;d.open=false;var s=d.querySelector('summary');if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'center'});});
+})();
+</script></body></html>
