@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<script>try{var t=localStorage.getItem('db-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>🌍 國際專區</title><style>
+:root{
+  --bg:#f4f5fb; --panel:#ffffff; --text:#1d1d1f; --text2:#3f3f46; --muted:#62626b; --faint:#6c6c76;
+  --line:rgba(30,27,75,.10); --line2:rgba(30,27,75,.06); --fill:rgba(79,70,229,.06);
+  --accent:#4f46e5; --accent-soft:rgba(79,70,229,.08); --up:#d92d20; --down:#067647;
+  --nav:rgba(250,250,255,.80); --shadow:0 1px 2px rgba(30,27,75,.04),0 6px 20px rgba(30,27,75,.06);
+  --act-bg:#fff6e6; --act-line:#f59e0b; --act-label:#9a4b00;
+  --band:linear-gradient(120deg,#4338ca 0%,#7c3aed 32%,#c026d3 62%,#f97316 100%);
+  --sa:#4f46e5; --sa-text:#4f46e5; --sa-soft:rgba(79,70,229,.09);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }}:root[data-theme="dark"]{
+    --bg:#0c0c14; --panel:#17172a; --text:#f4f4f8; --text2:#d4d4de; --muted:#a8a8b8; --faint:#8e8ea0;
+    --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07); --fill:rgba(165,161,255,.10);
+    --accent:#a5a1ff; --accent-soft:rgba(165,161,255,.12); --up:#ff7a70; --down:#47d68a;
+    --nav:rgba(18,18,32,.80); --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --act-bg:rgba(251,191,36,.12); --act-line:#fbbf24; --act-label:#fcd34d;
+    --band:linear-gradient(120deg,#312e81 0%,#5b21b6 35%,#86198f 68%,#9a3412 100%);
+    --sa:#a5a1ff; --sa-text:#b9b6ff; --sa-soft:rgba(165,161,255,.14);
+  }
+.th-ai{--sa:#5b4ee6;--sa-text:#4f46e5;--sa-soft:rgba(91,78,230,.09)}
+.th-sec{--sa:#e5484d;--sa-text:#c62a2f;--sa-soft:rgba(229,72,77,.09)}
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-chain{--sa:#f08c00;--sa-text:#a85200;--sa-soft:rgba(240,140,0,.11)}
+.th-meme{--sa:#db2777;--sa-text:#be185d;--sa-soft:rgba(219,39,119,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root:not([data-theme="light"]) .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root:not([data-theme="light"]) .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}}:root[data-theme="dark"] .th-ai{--sa:#8b85ff;--sa-text:#b4b0ff;--sa-soft:rgba(139,133,255,.16)}:root[data-theme="dark"] .th-sec{--sa:#ff6b6b;--sa-text:#ff9b96;--sa-soft:rgba(255,107,107,.15)}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-chain{--sa:#fbbf24;--sa-text:#fcd34d;--sa-soft:rgba(251,191,36,.14)}:root[data-theme="dark"] .th-meme{--sa:#f472b6;--sa-text:#f9a8d4;--sa-soft:rgba(244,114,182,.15)}
+.subpill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sub-bg);color:var(--sub-text);white-space:nowrap;letter-spacing:.02em}
+.sub-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+.sub-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] .sub-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] .sub-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+.hd-chips{margin-left:auto;flex:none;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end}
+.topic{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--top-bg);color:var(--top-text);white-space:nowrap;letter-spacing:.02em}
+.topic-celeb{--top-bg:rgba(180,130,20,.12);--top-text:#92650a}
+.topic-pol{--top-bg:rgba(185,28,28,.10);--top-text:#b42318}
+.topic-ent{--top-bg:rgba(190,24,93,.10);--top-text:#be185d}
+.topic-sport{--top-bg:rgba(21,128,61,.10);--top-text:#15803d}
+.topic-tech{--top-bg:rgba(3,105,161,.10);--top-text:#0369a1}
+.topic-life{--top-bg:rgba(13,148,136,.10);--top-text:#0f766e}
+.topic-odd{--top-bg:rgba(124,45,18,.10);--top-text:#9a3412}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root:not([data-theme="light"]) .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root:not([data-theme="light"]) .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root:not([data-theme="light"]) .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root:not([data-theme="light"]) .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root:not([data-theme="light"]) .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root:not([data-theme="light"]) .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}}:root[data-theme="dark"] .topic-celeb{--top-bg:rgba(251,191,36,.16);--top-text:#fcd34d}:root[data-theme="dark"] .topic-pol{--top-bg:rgba(248,113,113,.16);--top-text:#fca5a5}:root[data-theme="dark"] .topic-ent{--top-bg:rgba(244,114,182,.16);--top-text:#f9a8d4}:root[data-theme="dark"] .topic-sport{--top-bg:rgba(74,222,128,.16);--top-text:#86efac}:root[data-theme="dark"] .topic-tech{--top-bg:rgba(56,189,248,.16);--top-text:#7dd3fc}:root[data-theme="dark"] .topic-life{--top-bg:rgba(45,212,191,.16);--top-text:#5eead4}:root[data-theme="dark"] .topic-odd{--top-bg:rgba(251,146,60,.16);--top-text:#fdba74}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro TC","PingFang TC","Helvetica Neue","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--fill);padding:.08em .35em;border-radius:5px;word-break:break-all}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:6px 12px;border-radius:8px;z-index:20}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:0}
+.band{background:var(--band);color:#fff;padding:52px 0 92px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(50% 70% at 10% 100%,rgba(255,255,255,.12),transparent 60%);pointer-events:none}
+.band .wrap{position:relative;z-index:1}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);margin:0 0 10px}
+.mast h1{margin:0;font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:#fff}
+.mast .dateline{margin:12px 0 0;color:rgba(255,255,255,.92);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mast .dateline a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.mast .pre{margin-top:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.mast .pre p{margin:2px 0}
+.mast .pre code{background:rgba(255,255,255,.18);color:#fff}
+.mast .legend{color:rgba(255,255,255,.85)}
+.mast .legend .tag.rep{color:#fff;border-color:rgba(255,255,255,.6)}
+.lift{margin-top:-64px;position:relative;z-index:2}
+/* summary panels */
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--shadow)}
+.brief{margin:0 0 14px;padding:8px 22px}
+.brief h2,.actions summary{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:14px 0 4px}
+ol.hl{list-style:none;margin:0;padding:0}
+ol.hl li{border-top:1px solid var(--line2)}
+ol.hl li:first-child{border-top:none}
+ol.hl a{display:grid;grid-template-columns:168px 1fr;gap:12px;padding:12px 0;color:var(--text)}
+ol.hl a:hover{text-decoration:none}
+ol.hl a:hover .t{color:var(--accent)}
+ol.hl .s{padding-top:3px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);white-space:nowrap}
+ol.hl .t{font-size:16px;font-weight:500;line-height:1.55}
+.actions{margin:0 0 8px;padding:0 22px}
+.actions summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;margin:0;padding:16px 0}
+.actions summary::-webkit-details-marker{display:none}
+.actions summary::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--faint);border-bottom:1.5px solid var(--faint);transform:rotate(45deg);margin:-4px 0 0 auto;transition:transform .2s}
+.actions[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.actions summary .c{font-weight:600;color:var(--act-label);background:var(--act-bg);border-radius:999px;padding:1px 9px;letter-spacing:0}
+.actions summary::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act-line)}
+.actions ul{list-style:none;margin:0 0 12px;padding:0}
+.actions li{border-top:1px solid var(--line2);padding:11px 0;font-size:14.5px;line-height:1.65}
+.actions li a{color:var(--text);font-weight:600}
+.actions li a:hover{color:var(--accent)}
+.actions li .s{display:block;margin-bottom:3px}
+.actions li p{margin:2px 0 0;color:var(--text2)}
+
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);margin-top:24px}
+nav.toc ol{list-style:none;margin:0 auto;padding:0 16px;max-width:1040px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc ol::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;padding:14px 10px 12px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent}
+nav.toc a:hover{color:var(--text);text-decoration:none}
+nav.toc a[aria-current="true"]{color:var(--sa-text);border-bottom-color:var(--sa);font-weight:600}
+nav.toc li:not([class^="th-"]){--sa-text:var(--text);--sa:var(--text)}
+nav.toc a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sa);margin-right:6px;vertical-align:1px;opacity:.9}
+nav.toc li:last-child a::before{display:none}
+nav.toc .n{font-size:12px;color:var(--faint);margin-left:4px;font-variant-numeric:tabular-nums;font-weight:400}
+
+/* sections */
+main{padding-bottom:24px}
+section.sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:var(--sa-soft);border-left:4px solid var(--sa)}
+.sec-head .idx{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--sa-text);width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sec-head .idx{color:#0c0c14;background:var(--sa)}}:root[data-theme="dark"] .sec-head .idx{color:#0c0c14;background:var(--sa)}
+.sec-head h2{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.005em;color:var(--text)}
+.sec-head .cnt{margin-left:auto;font-size:13px;color:var(--faint)}
+.sec-head .cnt a{color:var(--faint);margin-left:10px}
+h3.grp{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--sa-text);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+h3.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp:first-of-type{margin-top:4px}
+h3.grp .grpc{display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sub-bg,var(--sa-soft));color:var(--sub-text,var(--sa-text))}
+h3.grp.grp-tw,h3.grp.grp-world{letter-spacing:0}
+h3.grp.grp-tw{--sub-bg:rgba(37,99,235,.10);--sub-text:#1d4ed8}
+h3.grp.grp-world{--sub-bg:rgba(109,40,217,.10);--sub-text:#6d28d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root:not([data-theme="light"]) h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}}:root[data-theme="dark"] h3.grp.grp-tw{--sub-bg:rgba(96,165,250,.16);--sub-text:#93c5fd}:root[data-theme="dark"] h3.grp.grp-world{--sub-bg:rgba(167,139,250,.16);--sub-text:#c4b5fd}
+dl.f .say dt{color:var(--muted);background:transparent;border:1px dashed var(--line);padding:0 8px}
+.card .hd .subpill{flex:none}
+p.intro{margin:0 0 16px;font-size:15.5px;color:var(--text2);line-height:1.75;max-width:52em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+
+/* cards */
+article.card{padding:22px 24px 18px;display:flex;flex-direction:column;gap:14px;min-width:0;box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.card .hd{display:flex;gap:12px;align-items:baseline}
+.card .no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);font-variant-numeric:tabular-nums;min-width:1.4em}
+.card h3{margin:0;font-size:18px;line-height:1.5;font-weight:650;letter-spacing:.005em;overflow-wrap:anywhere}
+.card .lede{margin:-6px 0 0;color:var(--text2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.card .meta .dot{color:var(--faint)}
+.badge{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+dl.f{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.f dt{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--sa-text);background:var(--sa-soft);padding:1px 9px;border-radius:6px;margin:0 0 5px}
+dl.f .imp dt{color:var(--muted);background:var(--fill)}
+dl.f dd{margin:0;font-size:15.5px;line-height:1.78;color:var(--text);overflow-wrap:anywhere}
+dl.f dd p{margin:0}
+dl.f dd p+p{margin-top:4px}
+dl.f .act{background:var(--act-bg);border-radius:12px;padding:10px 14px 12px;border-left:3px solid var(--act-line)}
+dl.f .act dt{color:var(--act-label);background:transparent;padding:0;margin-bottom:2px}
+.src{border-top:1px solid var(--line2);padding-top:12px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:5px;color:var(--sa-text);background:var(--sa-soft)}
+.tag.rep{background:transparent;border:1px dashed var(--line);font-weight:500}
+ul.links{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+ul.links li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 0}
+ul.links a{overflow-wrap:anywhere}
+ul.links a::after{content:" ↗";font-size:.85em;opacity:.55}
+ul.links a{color:var(--sa-text)}
+ul.links a.orig{color:var(--muted)}
+ul.links .plain{color:var(--muted)}
+.legend{margin-top:10px;font-size:12.5px;color:var(--faint);display:flex;gap:8px;align-items:center}
+
+/* market tables */
+.tablewrap{background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto;margin:0 0 16px}
+.mkt{box-shadow:inset 0 3px 0 var(--sa),var(--shadow)}
+.mkt thead th{background:var(--sa-soft);color:var(--sa-text)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+.mkt td{font-variant-numeric:tabular-nums}
+.mkt td.v{font-weight:600;white-space:nowrap}
+.mkt td.ch{white-space:nowrap}
+.mkt .k{font-weight:600;color:var(--text);font-size:14px;letter-spacing:0;white-space:nowrap}
+.mkt td.m{color:var(--muted);font-size:13px}
+.mkt td.m a{color:var(--muted)}
+td.up{color:var(--up)} td.down{color:var(--down)} td.na{color:var(--faint);font-style:italic}
+.mkt-note{display:none;font-size:12px;color:var(--faint);margin:0;padding:10px 16px 12px;border-top:1px solid var(--line2)}
+.mkt-note a{color:var(--muted)}
+
+/* footer */
+footer.foot{border-top:3px solid transparent;border-image:var(--band) 1;margin-top:40px;padding:36px 0 56px;color:var(--muted);font-size:13.5px}
+footer h2{font-size:20px;color:var(--text);margin:0 0 16px;font-weight:700}
+footer h3{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--faint);margin:20px 0 8px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.srcs span{background:var(--fill);color:var(--text2);padding:3px 10px;border-radius:12px;font-size:12.5px}
+.srcs.fail span{color:var(--up);border-radius:10px}
+footer .tablewrap{margin-top:8px}
+footer table{font-size:13px}
+footer ul{padding-left:18px;margin:4px 0}
+.colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.colophon a{color:var(--muted)}
+
+/* site navigation: injected by site_nav.py at publish time (NAVTOP and NAV comment markers); empty locally */
+.topnav{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.topnav a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.topnav a:hover{background:rgba(255,255,255,.28);text-decoration:none}
+nav.issues{margin:40px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+nav.issues a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);box-shadow:var(--shadow);color:var(--text)}
+nav.issues a:hover{text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--accent),var(--shadow)}
+nav.issues .k{font-size:12.5px;font-weight:600;color:var(--accent)}
+nav.issues .d{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+nav.issues .next{grid-column:2;text-align:right}
+nav.issues .latest,nav.issues .all{grid-column:1/-1;text-align:center;flex-direction:row;justify-content:center;padding:12px 20px}
+nav.issues .latest{background:var(--band);color:#fff;border:none;font-weight:600}
+nav.issues .latest:hover{box-shadow:var(--shadow);opacity:.92}
+nav.issues .all{font-weight:600;color:var(--accent)}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .mast h1{font-size:34px}
+  .brief{padding:4px 18px}
+  .band{padding:38px 0 84px}
+  .lift{margin-top:-60px}
+  .actions{padding:0 18px}
+  ol.hl a{grid-template-columns:1fr;gap:0;padding:11px 0}
+  ol.hl .s{padding:0 0 4px}
+  ol.hl .t{font-size:15.5px}
+  nav.toc{margin-top:16px}
+  nav.toc ol{padding:0 8px}
+  nav.toc a{padding:12px 9px 10px;font-size:14px}
+  section.sec{padding-top:36px}
+  .sec-head h2{font-size:26px}
+  .grid{gap:12px}
+  article.card{padding:18px 18px 14px;border-radius:16px}
+  .card h3{font-size:17px}
+  dl.f dd{font-size:15.5px}
+  /* market tables become stacked rows */
+  .mkt table,.mkt tbody{display:block}
+  .mkt thead{display:none}
+  .mkt tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;row-gap:1px;padding:11px 16px;border-bottom:1px solid var(--line2)}
+  .mkt tr:last-child{border-bottom:none}
+  .mkt th,.mkt td{border:none;padding:0}
+  .mkt .k{grid-row:1;grid-column:1;font-size:14.5px;font-weight:600;color:var(--text);letter-spacing:0;white-space:normal}
+  .mkt td.v{grid-row:1;grid-column:2/4;text-align:right;font-size:15px}
+  .mkt td.m{grid-row:2;grid-column:1;font-size:12px}
+  .mkt td.c2{grid-row:2;grid-column:2;text-align:right;font-size:13px}
+  .mkt td.c3{grid-row:2;grid-column:3;text-align:right;font-size:13px}
+  .mkt td.srcc{display:none}
+  .mkt .mkt-note{display:block}
+  footer .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 10px}
+}
+@media print{nav.toc,.actions{display:none}.grid{grid-template-columns:1fr}article.card{break-inside:avoid;box-shadow:none}body{background:#fff}}
+
+.th-world{--sa:#2563eb;--sa-text:#1d4ed8;--sa-soft:rgba(37,99,235,.09)}
+.th-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+.th-pol{--sa:#64748b;--sa-text:#475569;--sa-soft:rgba(100,116,139,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-pol{--sa:#94a3b8;--sa-text:#cbd5e1;--sa-soft:rgba(148,163,184,.16)}}:root[data-theme="dark"] .th-pol{--sa:#94a3b8;--sa-text:#cbd5e1;--sa-soft:rgba(148,163,184,.16)}
+.pol-disclaimer{margin:0 0 18px;padding:14px 18px;border-radius:14px;background:var(--act-bg);border:1px solid var(--act-line);border-left:4px solid var(--act-line);color:var(--text);font-size:14px;line-height:1.65;box-shadow:var(--shadow)}
+.pol-disclaimer strong{color:var(--act-label)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}}:root[data-theme="dark"] .th-world{--sa:#60a5fa;--sa-text:#93c5fd;--sa-soft:rgba(96,165,250,.15)}
+.unv{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(219,39,119,.10);color:#be185d;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}}:root[data-theme="dark"] .unv{color:#f9a8d4;background:rgba(244,114,182,.15)}
+.more{margin-top:2px;font-size:14px;font-weight:600}
+ul.hl2{list-style:none;margin:0 0 8px;padding:0 18px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow)}
+ul.hl2 li{border-top:1px solid var(--line2);padding:10px 0;font-size:15px;line-height:1.6}
+ul.hl2 li:first-child{border-top:none}
+ul.hl2 .m{display:block;font-size:12.5px;color:var(--faint)}
+.jobs li a{font-weight:600}
+.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin:0 0 10px}
+.topline .kicker{margin:0}
+.backlinks{margin:0 0 0 auto;display:inline-flex;align-items:center;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.backlinks a{display:inline-flex;align-items:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.backlinks a+a{border-left:1px solid rgba(255,255,255,.16);border-top-left-radius:0;border-bottom-left-radius:0}
+.backlinks a:hover,.backlinks a:focus-visible{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}
+@media (max-width:480px){.topline{align-items:center;row-gap:9px}.backlinks{margin-left:0}.backlinks a{padding:6px 10px;font-size:12px}}
+/* ── 2026-12-12 UI/UX：一組主題列、精簡跳轉列、區塊標題帶完整專區連結、資料來源卡片 ── */
+.topnav.zbar{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.zbar a{font-size:13px;padding:4px 12px;gap:5px;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30)}
+.zbar a[aria-current="page"]{background:#fff;color:#3730a3;border-color:#fff}
+.mast .dateline{font-size:14px}
+nav.toc.jump a{padding:10px 9px 9px;font-size:13px}
+nav.toc.jump a::before{width:6px;height:6px}
+nav.toc.jump .lbl{align-self:center;font-size:11.5px;color:var(--faint);padding:0 4px 0 6px;white-space:nowrap;letter-spacing:.04em}
+.sec-head{flex-wrap:wrap;gap:8px 12px}
+.sec-head h2 small{font-size:.55em;font-weight:600;color:var(--faint);margin-left:8px;letter-spacing:0}
+.sec-head .zlink{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--sa-text);background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.sec-head .zlink:hover{text-decoration:none;border-color:var(--sa)}
+.intro.legend{font-size:13px;color:var(--faint);margin:0 0 18px}
+.foot h2{font-size:20px;margin:0 0 6px;color:var(--text)}
+.fsum{margin:0 0 14px;color:var(--muted);line-height:1.65}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:0 0 12px}
+.scard{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow);min-width:0}
+.scard .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;color:var(--text);font-size:13.5px;line-height:1.35}
+.scard .st{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:rgba(22,163,74,.12);color:#15803d}
+.scard .st.warn{background:rgba(217,119,6,.14);color:#b45309}
+.scard .sn{font-size:21px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.3;margin-top:4px}
+.scard .sn small{font-size:11.5px;font-weight:500;color:var(--faint);margin-left:4px}
+.scard .sn.sm{font-size:16px}
+.scard p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.foot details.fd{margin:10px 0;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:0 14px}
+.foot details.fd summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--text);font-size:14px}
+.foot details.fd .tablewrap{margin:0 0 10px}
+.fnote{margin:0 0 12px;font-size:12.5px;color:var(--faint)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .zbar a[aria-current="page"]{color:#312e81}:root:not([data-theme="light"]) .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root:not([data-theme="light"]) .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}}:root[data-theme="dark"] .zbar a[aria-current="page"]{color:#312e81}:root[data-theme="dark"] .scard .st{background:rgba(74,222,128,.14);color:#86efac}:root[data-theme="dark"] .scard .st.warn{background:rgba(251,191,36,.15);color:#fcd34d}
+@media (max-width:760px){
+ .zbar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .zbar a{justify-content:center;padding:5px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+ .sec-head{padding:12px 14px}.sec-head h2{font-size:21px}
+ .sgrid{grid-template-columns:1fr 1fr;gap:8px}.scard{padding:10px 11px}.scard .sn{font-size:18px}
+}
+@media (max-width:760px){.grid{grid-template-columns:1fr}ol.hl a{grid-template-columns:1fr;gap:2px}.mast h1{font-size:34px}}
+
+/* ── 2026-12-12 polish ── */
+nav.toc.jump ol{position:relative}
+nav.toc.jump a{transition:color .15s,border-color .15s}
+nav.toc.jump a.active{color:var(--sa-text);border-bottom-color:var(--sa)}
+nav.toc.jump.fr ol{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+nav.toc.jump.fl ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+nav.toc.jump.fl.fr ol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.zmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 20px}
+.zstat{display:inline-flex;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:5px 13px;box-shadow:var(--shadow)}
+.zstat span+span::before{content:"·";margin:0 7px;color:var(--faint)}
+.zstat b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;margin-right:2px}
+details.howto{font-size:12.5px;color:var(--faint)}
+details.howto summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;padding:5px 2px}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"▾";font-size:10px;opacity:.7}
+details.howto[open]{flex-basis:100%}
+details.howto[open] summary::after{content:"▴"}
+details.howto p{margin:2px 0 0;line-height:1.7}
+.scard .sh{display:block;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.scard .sn{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.scard .sn .st{flex-shrink:0;white-space:nowrap}
+.scard .sn{flex-wrap:wrap;row-gap:4px}
+.scard .sn .v{min-width:0}
+.scard .nw{white-space:nowrap}
+.scard p{text-wrap:pretty}
+.foot .fsum{text-wrap:pretty}
+table.btab td:nth-child(3),table.btab th:nth-child(3){white-space:nowrap;text-align:right}
+@media (min-width:761px){
+ .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sgrid .scard.d-full,.sgrid .scard.mk{grid-column:1/-1}
+ .sgrid .scard.d-two{grid-column:span 2}
+}
+@media (max-width:760px){
+ .sgrid .scard.m-full,.sgrid .scard.mk{grid-column:1/-1}
+}
+
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+.foot .colophon{align-items:center}
+.foot .up{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:7px 13px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s}
+@media (hover:hover){.foot .up:hover{border-color:var(--accent)}}
+.foot .up:focus-visible{border-color:var(--accent)}
+@media (max-width:760px){.foot .colophon{flex-wrap:wrap;gap:8px 12px}.foot .up{margin-left:auto}}
+.backlinks .themebtn{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:transparent;border:0;border-left:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:0 999px 999px 0;font-size:13px;line-height:1;cursor:pointer;transition:background .15s}
+@media (hover:hover){.backlinks .themebtn:hover{background:rgba(255,255,255,.18)}}
+.backlinks .themebtn:focus-visible{background:rgba(255,255,255,.18)}
+.backlinks a:first-of-type{border-top-left-radius:999px;border-bottom-left-radius:999px}
+
+dialog.srcdlg{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--text);width:min(94vw,760px);max-width:none;max-height:min(86vh,86dvh);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+dialog.srcdlg[open]{display:flex;flex-direction:column}
+dialog.srcdlg::backdrop{background:rgba(8,8,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.srcdlg-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.srcdlg-hd h2{margin:0;font-size:18px;color:var(--text)}
+.srcdlg-x{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--text);font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.srcdlg-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px 22px;color:var(--muted);font-size:13.5px}
+.srcdlg-body .fsum{margin-top:0}
+html.dlg-open{overflow:hidden}
+@media (max-width:760px){dialog.srcdlg{width:100vw;max-height:88dvh;margin:auto 0 0;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}.srcdlg-body{padding:14px 16px 20px}}
+
+/* ── calm hero: tier 2 = title + quiet meta strip, no pills ── */
+.mast .topline{margin-bottom:12px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0}
+.titlerow h1{margin:0}
+.dn{display:inline-flex;align-items:baseline;gap:14px;font-size:14px}
+.dn:empty{display:none}
+.dn a{color:rgba(255,255,255,.80);text-decoration:none;font-weight:600;padding:6px 2px;white-space:nowrap;transition:color .15s}
+@media (hover:hover){.dn a:hover{color:#fff}}
+.dn a:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;margin:10px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.82)}
+.hmeta i{font-style:normal;opacity:.55;margin:0 7px}
+.hm-l,.hm-r{display:inline-flex;align-items:center;flex-wrap:wrap}
+.hmeta a,.hmeta button{color:rgba(255,255,255,.82);text-decoration:none;transition:color .15s}
+.hmeta button{appearance:none;-webkit-appearance:none;font:inherit;background:none;border:0;padding:6px 0;margin:0;cursor:pointer}
+.hmeta .hm-r a{padding:6px 0}
+@media (hover:hover){.hmeta a:hover,.hmeta button:hover{color:#fff}}
+.hmeta a:focus-visible,.hmeta button:focus-visible{color:#fff;outline:2px solid rgba(255,255,255,.7);outline-offset:2px;border-radius:4px}
+.zbar{margin-top:26px!important}
+@media (max-width:480px){.hmeta{flex-direction:column;align-items:flex-start;gap:0}.hmeta .hm-r{margin-left:-0px}.hmeta .hm-sep{flex-basis:100%;height:0;margin:0;overflow:hidden;opacity:0}}
+.hmeta .bui-upd{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style><style id="bui-polish-v1">
+/* @polish 2026-12-13：減法整理（摺疊來源、單一導覽、三層卡片、複製、釘選） */
+details.bui-srcfold{margin:6px 0 14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--shadow)}
+details.bui-srcfold>summary{cursor:pointer;list-style:none;display:block;position:relative;padding:12px 40px 12px 16px;font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+details.bui-srcfold>summary::-webkit-details-marker{display:none}
+details.bui-srcfold>summary::after{content:"▾";position:absolute;right:16px;top:13px;font-size:11px;color:var(--faint)}
+details.bui-srcfold[open]>summary::after{content:"▴"}
+details.bui-srcfold>summary .bui-sfh{color:var(--faint);font-weight:500;font-size:13px;white-space:nowrap}
+details.bui-srcfold>.bui-sfb{padding:4px 16px 14px;border-top:1px solid var(--line2)}
+details.bui-srcfold>.bui-sfb>:first-child{margin-top:12px}
+.bui-soc,.card .meta .unv.bui-soc{display:inline-block;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-soc,:root:not([data-theme="light"]) .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}}:root[data-theme="dark"] .bui-soc,:root[data-theme="dark"] .card .meta .unv.bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}
+.bui-sep{color:var(--faint);margin:0 6px}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0}
+.bui-pt{font-weight:600}
+.mkt-cap{margin:0 0 8px;font-size:12.5px;color:var(--faint);line-height:1.6}
+.mkt-cap a{color:var(--muted)}
+.tablewrap.mkt.bui-m3 table{width:100%;table-layout:auto}
+.tablewrap.mkt.bui-m3{overflow-x:visible}
+.tablewrap.mkt.bui-m3 td.v,.tablewrap.mkt.bui-m3 td.ch,.tablewrap.mkt.bui-m3 th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tablewrap.mkt.bui-m3 td.ch small{display:block;font-size:11.5px;opacity:.75;font-weight:500}
+.tablewrap.mkt.bui-m3 .k{white-space:normal}
+dl.f>div.imp{border-left:2px solid var(--sa,var(--accent));padding-left:12px;margin-left:1px}
+dl.f>div.act{background:var(--sa-soft,rgba(79,70,229,.07));border-radius:10px;padding:10px 12px}
+dl.f>div.imp>dt,dl.f>div.act>dt{margin-top:0}
+.bui-copy{appearance:none;-webkit-appearance:none;font:inherit;margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1;color:var(--faint);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s}
+.bui-copy svg{width:13px;height:13px}
+@media (hover:hover){.bui-copy:hover{color:var(--text);border-color:var(--line)}}
+.bui-copy.ok{color:#15803d;border-color:rgba(22,163,74,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}}:root[data-theme="dark"] .bui-copy.ok{color:#86efac;border-color:rgba(74,222,128,.35)}
+.bui-cmeta{display:flex;align-items:center;margin:0 0 8px}
+.dn-off,.bui-dn-off{opacity:.45;cursor:default;white-space:nowrap}
+.dn .dn-off{color:rgba(255,255,255,.8);font-weight:600;padding:6px 2px}
+@media (max-width:760px){
+ nav.topnav.zbar,nav.bui-pills{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ nav.topnav.zbar::-webkit-scrollbar,nav.bui-pills::-webkit-scrollbar{display:none}
+ nav.topnav.zbar a,nav.bui-pills a{flex:none!important;padding-left:12px!important;padding-right:12px!important;overflow:visible!important}
+}
+.tablewrap.mkt.bui-m3 table{display:table!important;border-collapse:collapse}
+.tablewrap.mkt.bui-m3 thead{display:table-header-group!important}
+.tablewrap.mkt.bui-m3 tbody{display:table-row-group!important}
+.tablewrap.mkt.bui-m3 tr{display:table-row!important;padding:0!important}
+.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{display:table-cell!important;padding:9px 14px!important;border:none!important;border-bottom:1px solid var(--line2)!important;vertical-align:middle;font-size:14px!important}
+.tablewrap.mkt.bui-m3 tbody tr:last-child>*{border-bottom:none!important}
+.tablewrap.mkt.bui-m3 thead th{font-size:12.5px!important;font-weight:700;text-align:left}
+.tablewrap.mkt.bui-m3 thead th.r{text-align:right}
+.tablewrap.mkt.bui-m3 td.ch{font-weight:600}
+@media (max-width:480px){.tablewrap.mkt.bui-m3 th,.tablewrap.mkt.bui-m3 td{padding:8px 10px!important;font-size:13.5px!important}}
+</style><style id="bui-unify-v1">
+/* @unify 2026-12-13：全站樣式統一（頂列分段、主題色、hero 膠囊、精簡卡片「看細節」、舊單頁頂列） */
+/* 1. 頂列分段列：中間直角、首尾圓角、分隔線筆直 */
+.bui-nav>a,.bui-nav>button{border-radius:0!important}
+.bui-nav>:first-child{border-top-left-radius:999px!important;border-bottom-left-radius:999px!important}
+.bui-nav>:last-child{border-top-right-radius:999px!important;border-bottom-right-radius:999px!important}
+.bui-nav>*+*{border-left:1px solid rgba(255,255,255,.16)!important}
+/* 2. 主題色：股市＝青綠、行銷與廣告＝洋紅、個人理財＝琥珀 */
+.th-mkt{--sa:#0d9488;--sa-text:#0f766e;--sa-soft:rgba(13,148,136,.10)}
+.th-mktg{--sa:#c026d3;--sa-text:#a21caf;--sa-soft:rgba(192,38,211,.09)}
+.th-pf,.zc-pf{--sa:#d97706;--sa-text:#b45309;--sa-soft:rgba(217,119,6,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root:not([data-theme="light"]) .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root:not([data-theme="light"]) .th-pf,:root:not([data-theme="light"]) .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}}:root[data-theme="dark"] .th-mkt{--sa:#2dd4bf;--sa-text:#5eead4;--sa-soft:rgba(45,212,191,.14)}:root[data-theme="dark"] .th-mktg{--sa:#e879f9;--sa-text:#f0abfc;--sa-soft:rgba(232,121,249,.15)}:root[data-theme="dark"] .th-pf,:root[data-theme="dark"] .zc-pf{--sa:#fb923c;--sa-text:#fdba74;--sa-soft:rgba(251,146,60,.15)}
+/* 3. hero：band 底部、浮起面板、切換膠囊（32px／13px） */
+.mast .band{padding-bottom:92px!important}
+.lift{margin-top:-64px!important}
+.mast nav.zbar,.mast nav.bui-pills{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-top:22px!important}
+.mast nav.zbar>a,.mast nav.bui-pills>a{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;box-sizing:border-box;padding:0 12px!important;font-size:13px!important;font-weight:600;line-height:1;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);border-radius:999px;white-space:nowrap;text-decoration:none;overflow:visible!important;flex:none}
+.mast nav.zbar>a[aria-current],.mast nav.bui-pills>a[aria-current]{background:#fff;color:#1d1d1f;border-color:#fff}
+@media (hover:hover){.mast nav.zbar>a:not([aria-current]):hover,.mast nav.bui-pills>a:not([aria-current]):hover{background:rgba(255,255,255,.26);text-decoration:none}}
+@media (max-width:760px){
+ .mast nav.zbar,.mast nav.bui-pills{flex-wrap:nowrap!important;grid-template-columns:none!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 28px 2px 0!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+ .mast nav.zbar::-webkit-scrollbar,.mast nav.bui-pills::-webkit-scrollbar{display:none}
+ .mast nav.zbar>a,.mast nav.bui-pills>a{flex:none!important}
+}
+@media (max-width:600px){.mast .band{padding-bottom:84px!important}.lift{margin-top:-60px!important}}
+/* 4. 精簡卡片（領域知識專區＋職業日報）：標題＋重點預覽＋來源，「看細節」展開三層 */
+.grid:has(>article.cc){gap:14px!important}
+article.card.cc{padding:18px 20px 14px!important;border-radius:18px!important;display:flex;flex-direction:column;gap:10px}
+article.card.cc>*{margin-top:0;margin-bottom:0}
+article.card.cc>.hd{display:flex;align-items:flex-start;gap:10px;margin:0}
+article.card.cc>.hd>.no{flex:none;font-size:13px;font-weight:700;color:var(--sa-text);min-width:1.6em;line-height:20px;font-variant-numeric:tabular-nums}
+article.card.cc .hx{min-width:0;flex:1;display:grid;gap:6px}
+article.card.cc .hx>p.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:12px;color:var(--faint);line-height:20px}
+article.card.cc .hx>p.when .bui-copy{margin-left:auto}
+article.card.cc>.hd h3{margin:0!important;font-size:17px!important;line-height:1.45!important;font-weight:750!important;letter-spacing:-.005em;color:var(--text);overflow-wrap:anywhere}
+article.card.cc .tp{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;background:var(--sa-soft);color:var(--sa-text);line-height:1.5}
+article.card.cc .fresh{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;line-height:1.5}
+article.card.cc .fresh.today{background:#dc2626;color:#fff}
+article.card.cc .fresh.week{background:var(--fill);color:var(--muted)}
+article.card.cc .lab-unv,article.card.cc .bui-soc{display:inline-block;margin:0!important;font-size:11px!important;font-weight:600!important;padding:0 7px!important;border-radius:999px;background:transparent!important;border:1px solid rgba(219,39,119,.28);color:#be185d!important;line-height:1.6;white-space:nowrap}
+article.card.cc ul.snap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+article.card.cc ul.snap>li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:14px;line-height:1.55;color:var(--text2);margin:0}
+article.card.cc .snap .k{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--sa-text);background:var(--sa-soft);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .snap .k.mat{color:var(--act-label);background:var(--act-bg)}
+article.card.cc p.csrc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0;font-size:12.5px;line-height:1.6;color:var(--faint)}
+article.card.cc p.csrc .cl{font-weight:600}
+article.card.cc p.csrc a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc p.csrc .cn{color:var(--faint)}
+article.card.cc details.more{margin:2px 0 0;padding:0;border:0;background:transparent}
+article.card.cc details.more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:9px 14px;margin:0;border-radius:12px;background:var(--sa-soft);color:var(--sa-text);font-size:13.5px;font-weight:700;cursor:pointer;list-style:none;box-shadow:none}
+article.card.cc details.more>summary::-webkit-details-marker{display:none}
+article.card.cc details.more>summary::marker{content:""}
+article.card.cc details.more>summary::after{content:none}
+@media (hover:hover){article.card.cc details.more>summary:hover{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+article.card.cc details.more>summary .when-open{display:none}
+article.card.cc details.more[open]>summary .when-closed{display:none}
+article.card.cc details.more[open]>summary .when-open{display:inline}
+article.card.cc .chev{transition:transform .15s;flex:none}
+article.card.cc details.more[open]>summary .chev,article.card.cc button.fold-close .chev{transform:rotate(180deg)}
+article.card.cc .more-body{display:grid;gap:12px;padding:12px 2px 2px}
+article.card.cc .more-body>p.when{font-size:12px;color:var(--faint);margin:0}
+article.card.cc dl.f{margin:0;display:grid;gap:12px}
+article.card.cc dl.f>div,article.card.cc .blk{margin:0}
+article.card.cc dl.f dt,article.card.cc .blk .lab{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:6px;background:var(--sa-soft);color:var(--sa-text);margin:0 0 6px;line-height:1.6}
+article.card.cc dl.f dd{margin:0}
+article.card.cc dl.f dd p,article.card.cc .blk p{margin:0;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc dl.f>div.imp,article.card.cc .blk+.blk{border-left:2px solid var(--sa);padding-left:12px;margin-left:1px;background:transparent;border-radius:0}
+article.card.cc dl.f>div.imp>dt,article.card.cc .blk+.blk .lab{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act{background:var(--act-bg);border-left:3px solid var(--act-line);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.act>dt{background:transparent;padding:0;color:var(--act-label)}
+article.card.cc dl.f>div.say{background:rgba(219,39,119,.05);border:1px solid rgba(219,39,119,.16);border-radius:10px;padding:10px 12px}
+article.card.cc dl.f>div.say>dt{background:transparent;padding:0;color:#be185d}
+article.card.cc ul.facts,article.card.cc ul.uses{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+article.card.cc .facts li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.7;color:var(--text2)}
+article.card.cc .facts li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--sa-text)}
+article.card.cc .uses li{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:14px;line-height:1.6;color:var(--text2)}
+article.card.cc .uses .k{font-size:11px;font-weight:800;color:var(--muted);background:var(--fill);padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6}
+article.card.cc .src{margin:0;padding:10px 0 0;border-top:1px solid var(--line2)}
+article.card.cc .src .tags:empty{display:none}
+article.card.cc .src ul.links,article.card.cc .src ul.links2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;line-height:1.6}
+article.card.cc .src ul.links>li{display:flex;flex-wrap:wrap;gap:4px 14px}
+article.card.cc .src a{color:var(--sa-text);overflow-wrap:anywhere}
+article.card.cc button.fold-close{appearance:none;-webkit-appearance:none;font:inherit;display:flex;width:100%;align-items:center;justify-content:center;gap:6px;min-height:38px;margin:2px 0 0;padding:8px 14px;border:0;border-radius:12px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) article.card.cc .lab-unv,:root:not([data-theme="light"]) article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root:not([data-theme="light"]) article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root:not([data-theme="light"]) article.card.cc dl.f>div.say>dt{color:#f9a8d4}}:root[data-theme="dark"] article.card.cc .lab-unv,:root[data-theme="dark"] article.card.cc .bui-soc{border-color:rgba(244,114,182,.35);color:#f9a8d4!important}:root[data-theme="dark"] article.card.cc dl.f>div.say{background:rgba(244,114,182,.07);border-color:rgba(244,114,182,.22)}:root[data-theme="dark"] article.card.cc dl.f>div.say>dt{color:#f9a8d4}
+@media (max-width:600px){article.card.cc{padding:16px 16px 12px!important}article.card.cc>.hd h3{font-size:16.5px!important}}
+.sec:has(article.cc) .sec-head h2{font-size:24px}
+@media (max-width:760px){.sec:has(article.cc) .sec-head h2{font-size:20px}}
+/* 5. 舊單頁晨報：複製鈕併入標題列，不再多佔一列 */
+.card>.hd>.bui-copy{margin-left:auto;flex:none;align-self:flex-start}
+
+article.card.cc dl.f dd p,article.card.cc dl.f dd,article.card.cc .blk p{font-weight:400!important}
+@media (max-width:480px){.hmeta .hm-l{display:flex;flex-direction:column;align-items:flex-start}.hmeta .hm-l>i{display:none}}
+
+/* 6. 專區「更多延伸標題」預設摺疊（與 .more 看細節同一組 chevron／表面語言） */
+details.hl-fold{margin:14px 0 6px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+details.hl-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:11px 16px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;color:var(--text);line-height:1.5}
+details.hl-fold>summary::-webkit-details-marker{display:none}
+details.hl-fold>summary::marker{content:""}
+details.hl-fold>summary::after{content:none}
+details.hl-fold .hl-hint{display:inline-flex;align-items:center;gap:6px;flex:none;padding:3px 10px;border-radius:999px;background:var(--sa-soft);color:var(--sa-text);font-size:12.5px;font-weight:700}
+details.hl-fold .hl-hint .when-open{display:none}
+details.hl-fold[open] .hl-hint .when-open{display:inline}
+details.hl-fold[open] .hl-hint .when-closed{display:none}
+details.hl-fold .chev{transition:transform .15s;flex:none}
+details.hl-fold[open] .chev{transform:rotate(180deg)}
+@media (hover:hover){details.hl-fold>summary:hover .hl-hint{box-shadow:inset 0 0 0 1.5px var(--sa)}}
+details.hl-fold>summary:focus-visible{outline:2px solid var(--sa);outline-offset:-2px;border-radius:16px}
+details.hl-fold[open]>summary{border-bottom:1px solid var(--line2)}
+details.hl-fold>ul.hl2{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+
+/* 7. 主題專區兩層深度（2026-12-13）：外層一句結論 p.tldr；「看細節」內＝詳細內容（條列）＋背景與影響＋建議行動。外層文字內層不重印。 */
+article.card.cc>p.tldr{margin:0;font-size:15px;line-height:1.7;color:var(--text);font-weight:500;letter-spacing:.005em;text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc>p.tldr.legacy{font-weight:400;color:var(--text2)}
+article.card.cc dl.f>div.facts>dd{margin:0}
+article.card.cc dl.f>div.facts ul.facts{gap:8px}
+article.card.cc dl.f>div.facts ul.facts li{text-wrap:pretty;overflow-wrap:anywhere}
+article.card.cc dl.f>div.bg>dt{background:var(--fill);color:var(--muted)}
+article.card.cc dl.f>div.act dd p{color:var(--text)}
+@media (max-width:600px){article.card.cc>p.tldr{font-size:14.5px;line-height:1.68}article.card.cc .facts li,article.card.cc dl.f dd p{font-size:14px;line-height:1.7}}
+</style><style id="bui-navsync">
+header.mast .band{padding-top:48px}
+header.mast .band .wrap{max-width:1040px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.bui-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px 14px;margin:0 0 16px}
+.bui-top .kicker{margin:0;padding:0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.bui-nav{margin:0 0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:center;flex:none;padding:2px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bui-nav>a,.bui-nav>button{appearance:none;-webkit-appearance:none;font:inherit;display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.01em;line-height:16px;height:30px;padding:0 12px;margin:0;border-radius:999px;white-space:nowrap;background:transparent;border:0;cursor:pointer;transition:background .15s,color .15s}
+.bui-nav>a+a,.bui-nav>a+button{border-left:1px solid rgba(255,255,255,.16)!important}
+.bui-nav>a,.bui-nav>button{border-radius:0}
+.bui-nav>a:first-child{border-radius:999px 0 0 999px}
+.bui-nav>:last-child{border-radius:0 999px 999px 0}
+.bui-nav>a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.18)}
+.bui-nav>.bui-theme{font-size:14px;padding:0 12px;min-width:42px}
+@media (hover:hover){.bui-nav>a:hover,.bui-nav>button:hover{background:rgba(255,255,255,.18);color:#fff;text-decoration:none}}
+.bui-nav>a:focus-visible,.bui-nav>button:focus-visible{background:rgba(255,255,255,.18);color:#fff}
+/* 手機（<720px）：kicker 永遠在上、毛玻璃列永遠在第 2 列靠左，不依賴 kicker 字數換行 */
+/* 2026-12-14 加入「重要日子」（6 顆）：手機改成滿版分段列、☀️/🌙 移到 kicker 同列右側（nav 有 backdrop-filter＝絕對定位的包含區塊，top 以 kicker 16px＋間距 10px＋邊框 1px 推算） */
+@media (max-width:719px){.bui-top{flex-direction:column;align-items:stretch;gap:10px}.bui-top .kicker{padding-right:48px}.bui-nav{margin:0;display:flex;width:100%;position:relative}.bui-nav>a{flex:1 1 auto;padding:0 6px}.bui-nav>a:nth-last-child(2){border-radius:0 999px 999px 0}.bui-nav>.bui-theme{position:absolute;top:-34px;right:-1px;min-width:38px;padding:0 10px;border-radius:999px!important;border:1px solid rgba(255,255,255,.20)!important;background:rgba(255,255,255,.10)}}
+@media (max-width:600px){header.mast .band{padding-top:34px}header.mast .band .wrap{padding-left:16px;padding-right:16px}}
+</style></head>
+<body class="th-world" id="top"><a class="skip" href="#main">跳到內容</a>
+<header class="mast"><div class="band"><div class="wrap">
+<div class="bui-top"><p class="kicker">主題專區</p><nav aria-label="網站導覽" class="bui-nav"><a href="../../../">首頁</a><a href="../../../daily-v2/">晨報</a><a aria-current="page" href="../../../#domain">領域知識</a><a href="../../../jobs/">職業別</a><a href="../../../dates/">重要日子</a><a href="../../../archive.html">歷期</a><button aria-label="切換深色／淺色模式" class="bui-theme themebtn" data-bui-theme="" type="button">🌙</button></nav></div>
+<div class="titlerow"><h1>🌍 國際專區</h1><!--dn--><span class="dn" data-date="2026-12-29" data-zone="world"><a href="2026-12-28.html" rel="prev" aria-label="前一天 2026-12-28">‹ 12/28</a><span class="dn-off" aria-disabled="true" title="已是最新一期">最新 ›</span></span><!--/dn--></div>
+<div class="hmeta"><span class="hm-l" data-u="1"><span>2026 年 12 月 29 日（週二）</span><i aria-hidden="true">·</i><time class="bui-upd" data-upd="" datetime="2026-12-29T06:16:00+08:00">更新時間：2026-12-29 06:16 (UTC+8)</time><i aria-hidden="true" class="hm-sep">·</i><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span></span><span class="hm-r"><button aria-controls="srcdlg" aria-haspopup="dialog" class="srcopen" type="button">資料來源</button></span></div><nav aria-label="主題" class="topnav zbar"><a href="../../index.html">📰 今日</a><a href="../../zones/ai/index.html">🤖 AI</a><a href="../../zones/sec/index.html">🔐 資安</a><a href="../../zones/mkt/index.html">📈 股市</a><a aria-current="page" href="../../zones/world/index.html">🌍 國際</a><a href="../../zones/chain/index.html">⛓️ 區塊鏈</a><a href="../../zones/social/index.html">🔥 社群熱議</a><a href="../../zones/ai-practice/index.html">🛠️ AI 實戰</a><a href="../../../jobs/marketing-sales.html">📣 行銷與廣告</a><a href="../../zones/pf/index.html">💳 個人理財</a></nav>
+</div></div></header>
+<div class="wrap lift"><section class="brief panel"><h2>今日重點</h2><ol class="hl"><li class="th-world"><a href="#s-2129e47f"><span class="s"><span class="pill">戰爭與衝突</span></span><span class="t">美軍空襲古巴哈瓦那港軍事設施，古巴宣布與美國斷交，聯合國秘書長批違反國際法</span></a></li><li class="th-world"><a href="#s-df2f2d5a"><span class="s"><span class="pill">美國</span></span><span class="t">川普拒簽 AI 晶片出口管制法案但不動用否決權，法案仍將生效；白宮簡訊兩度稱台灣是中國一部分</span></a></li><li class="th-world"><a href="#s-3933e92a"><span class="s"><span class="pill">戰爭與衝突</span></span><span class="t">俄羅斯外長拉夫羅夫再拒「永久停火」，稱在達成協議前軍事行動不會停止</span></a></li></ol></section></div><nav aria-label="本頁段落" class="toc jump"><ol><li aria-hidden="true" class="lbl">本頁</li><li class="th-world"><a href="#sub-0">戰爭與衝突<span class="n">27</span></a></li><li class="th-world"><a href="#sub-1">美國<span class="n">9</span></a></li><li class="th-world"><a href="#sub-2">亞洲與兩岸<span class="n">8</span></a></li><li class="th-world"><a href="#sub-3">其他國際<span class="n">14</span></a></li><li><a href="#sources">資料來源</a></li></ol></nav><main class="wrap th-world" id="main"><div class="zmeta"><p class="zstat"><span><b>13</b> 則摘要</span><span><b>45</b> 則標題</span><span>12/28 06:00–12/29 06:09</span></p><details class="howto"><summary>閱讀說明</summary><p>資料視窗為台北時間 12/28 06:00 至 12/29 06:09。主題池中本主題 244 則，去重後 225 個事件；本頁列出 13 則摘要＋45 則標題，連結都已檢查。標「社群消息・僅供參考」的是社群貼文；「據報導」＝新聞提到該平台、但沒找到原始貼文。</p></details></div><section class="sec th-world" id="sub-0"><div class="sec-head"><span class="idx">01</span><h2>戰爭與衝突</h2><span class="cnt">27 則</span></div><div class="grid"><article class="card panel two cc" id="s-2129e47f"><div class="hd"><span class="no">01</span><div class="hx"><p class="when"><span>12/28 22:48</span></p><h3>美軍空襲古巴哈瓦那港軍事設施，古巴宣布與美國斷交，聯合國秘書長批違反國際法</h3></div></div><p class="tldr">川普稱要清除古巴攻擊型無人機與飛彈計畫，古巴總統反駁絕不會攻擊美國</p><p class="csrc"><span class="cl">來源</span><a href="https://www.cna.com.tw/news/aopl/202612280317.aspx" rel="noopener" target="_blank">中央社（12/28）</a><span class="cn">＋3</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>中央社報導，美國總統川普 12/28 下令對古巴發動「精準打擊」，稱摧毀了哈瓦那港一處軍事設施與海軍造船廠，並警告若古巴報復將採取行動。</li><li>BBC 引述美國官員說法，行動在美東時間週一凌晨 2 時開始，由南方司令部主導、F-35 戰機執行；川普稱戰機投下 32 枚炸彈。古巴總統狄亞士－卡奈說，這次「有限但完全不合理」的攻擊造成 1 人受傷。</li><li>古巴外交部長宣布與美國斷絕外交關係；古巴駐聯合國代表要求安理會與聯合國大會召開緊急會議。</li><li>聯合國秘書長古特瑞斯譴責攻擊違反國際法；法國總統馬克宏也稱違反國際法，美國與歐盟並禁止旗下航空公司飛越古巴上空。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>美國對古巴從制裁升級為直接軍事打擊，拉美與歐洲多國表態關切，後續是否再有攻擊、古巴是否報復仍不確定。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/aopl/202612280317.aspx" rel="noopener" target="_blank">中央社（12/28）</a><a href="https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo" rel="noopener" target="_blank">BBC（12/28）</a><a href="https://www.cna.com.tw/news/aopl/202612290010.aspx" rel="noopener" target="_blank">中央社（12/29）</a><a href="https://www.cna.com.tw/news/aopl/202612290009.aspx" rel="noopener" target="_blank">中央社（12/29）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-3933e92a"><div class="hd"><span class="no">02</span><div class="hx"><p class="when"><span>12/28 15:45</span></p><h3>俄羅斯外長拉夫羅夫再拒「永久停火」，稱在達成協議前軍事行動不會停止</h3></div></div><p class="tldr">莫斯科認為永久停火只會讓烏軍重整，雙方同時準備元旦假期的短暫停火</p><p class="csrc"><span class="cl">來源</span><a href="https://www.epochtimes.com/b5/26/12/28/n14915335.htm" rel="noopener" target="_blank">大紀元（12/28）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>大紀元報導，俄羅斯外長拉夫羅夫 12/28 告訴塔斯社，莫斯科不同意永久停火，稱烏克蘭與西方希望藉此讓烏軍重新集結。</li><li>他強調，在俄烏達成協議前，俄羅斯的軍事行動不會停止。</li><li>假期停火分三階段：西方聖誕（約 12/24 至 26）、元旦（12/31 至明年 1/2）與東正教聖誕（明年 1/6 至 8）。</li><li>澤連斯基表示，基輔曾提議整個新年假期停火但遭俄方拒絕；他也說過去一週俄軍發射超過 1,750 架攻擊無人機。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>短期節日停火與長期停戰之間仍有明顯差距，新年前後的和談進展仍不明朗。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.epochtimes.com/b5/26/12/28/n14915335.htm" rel="noopener" target="_blank">大紀元（12/28）</a><a href="https://www.courthousenews.com/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-planned-ceasefire/" rel="noopener" target="_blank">Courthouse News（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-c9ef4970"><div class="hd"><span class="no">03</span><div class="hx"><p class="when"><span>12/28 07:05</span></p><h3>澤連斯基：烏克蘭首次只用國產巡弋與彈道飛彈，打擊俄羅斯境內目標</h3></div></div><p class="tldr">目標是布良斯克供應俄軍飛彈電子零件的工廠，他說年底前讓自製彈道飛彈投入使用</p><p class="csrc"><span class="cl">來源</span><a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do" rel="noopener" target="_blank">BBC（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>BBC 報導，澤連斯基表示烏克蘭首度只用自製巡弋飛彈與彈道飛彈，成功打擊俄羅斯境內目標。</li><li>目標是布良斯克州卡拉切夫的 Elektrodetal 工廠，該廠為俄羅斯飛彈供應電子零件，距烏克蘭邊境約 120 公里。</li><li>攻擊使用 FP-5、海王星巡弋飛彈，以及 Sapsan 與新開發的 FP-7 彈道飛彈。</li><li>布良斯克州長稱卡拉切夫遭飛彈擊中，3 人受傷，建築與民用基礎設施受損。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>烏克蘭減少對外國武器的依賴，可能影響俄烏遠程打擊的攻防態勢。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/cx2447z85m8do" rel="noopener" target="_blank">BBC（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（24 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-49bf2a27"><a href="https://www.ettoday.net/news/20261228/3295636.htm" rel="noopener" target="_blank">美軍機密報告揭伊朗戰爭重大失誤　警告不改善恐難贏中國 - ETtoday新聞雲</a><span class="m">ETtoday新聞雲・12/28 06:13</span></li><li id="s-1be77f39"><a href="https://www.ftvnews.com.tw/news/detail/2026C28W0638" rel="noopener" target="_blank">美軍空襲古巴軍事目標 中國強烈譴責促立即停火 - 民視新聞網</a><span class="m">民視新聞網・12/28 19:45</span></li><li id="s-dd4c1538"><a href="https://www.cna.com.tw/news/aopl/202612280299.aspx" rel="noopener" target="_blank">美國攻擊古巴　英法德齊提國際法表關切</a><span class="m">中央社國際・12/28 21:12</span></li><li id="s-639bb3ea"><a href="https://www.cna.com.tw/news/aopl/202612280302.aspx" rel="noopener" target="_blank">古巴革命後5大關鍵時刻回顧　豬玀灣事件釀2百死、飛彈危機持續13天</a><span class="m">中央社國際・12/28 21:27</span></li><li id="s-60d726ec"><a href="https://www.cna.com.tw/news/aopl/202612280304.aspx" rel="noopener" target="_blank">美國為何選此刻攻擊古巴？「精準打擊」有何目的？衝突背景一次看</a><span class="m">中央社國際・12/28 21:44</span></li><li id="s-3a4ed2c5"><a href="https://www.cna.com.tw/news/aopl/202612280307.aspx" rel="noopener" target="_blank">美國打擊哈瓦那軍事設施　川普將召開記者會</a><span class="m">中央社國際・12/28 21:52</span></li><li id="s-121f8137"><a href="https://www.cna.com.tw/news/aopl/202612280312.aspx" rel="noopener" target="_blank">美襲哈瓦那　美媒：共軍失去監控美軍動態黃金地段</a><span class="m">中央社國際・12/28 22:06</span></li><li id="s-2d4fc9fe"><a href="https://www.cna.com.tw/news/aopl/202612280313.aspx" rel="noopener" target="_blank">美攻擊古巴　哥倫比亞總統力挺：不能坐視共產獨裁政權</a><span class="m">中央社國際・12/28 22:10</span></li><li id="s-3067df75"><a href="https://www.cna.com.tw/news/aopl/202612280320.aspx" rel="noopener" target="_blank">美軍空襲哈瓦那　川普：古巴遭外國勢力利用作為基地</a><span class="m">中央社國際・12/28 23:16</span></li><li id="s-24e90862"><a href="https://www.cna.com.tw/news/aopl/202612290002.aspx" rel="noopener" target="_blank">美軍攻擊古巴　川普：確保美國在西半球不受威脅</a><span class="m">中央社國際・12/29 00:02</span></li><li id="s-b6cb4346"><a href="https://www.cna.com.tw/news/aopl/202612290004.aspx" rel="noopener" target="_blank">川普稱空襲哈瓦那為首階段　未設古巴政權更迭期限</a><span class="m">中央社國際・12/29 01:22</span></li><li id="s-ddc5665b"><a href="https://www.cna.com.tw/news/aopl/202612290007.aspx" rel="noopener" target="_blank">川普：攻擊哈瓦那前告知古巴當局　行動無涉地面部隊</a><span class="m">中央社國際・12/29 02:16</span></li><li id="s-82ab137a"><a href="https://www.cna.com.tw/news/aopl/202612290009.aspx" rel="noopener" target="_blank">古巴總統首度在空襲後於電視露面　稱無意攻擊美國</a><span class="m">中央社國際・12/29 03:57</span></li><li id="s-32f087ec"><a href="https://www.courthousenews.com/russian-strikes-on-ukraine-kill-4-and-bring-new-blackouts-ahead-of-planned-ceasefire/" rel="noopener" target="_blank">俄軍在預定停火前夕空襲烏克蘭致4死並引發新一輪停電 ｜ Courthouse News Service ｜  ｜ 烏克蘭外交部緊急照會聯合國、歐盟與北約示警俄軍動向。</a><span class="m">gemini・</span></li><li id="s-53a6389e"><a href="https://udn.com/news/story/6809/9965455" rel="noopener" target="_blank">川普喊「我們有機會解放古巴」說他對古巴擴大無人機與飛彈感到不滿| 國際焦點| 全球 - UDN</a><span class="m">UDN・12/28 08:05</span></li><li id="s-aeae8824"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBZenFOUHd6QTd5QV9xMndleWwtTnpZb0RWOXJaNnVFdnRUZFlNUGs1eUtlVzdfMV9CMlN2aG1ab0FFUG1VZEJlbHRUZ0tPOEFWM0h6TXluUGlqS1c1Y1BjWUZSQ2x1R3hVVDJ5VlJyalI?oc=5" rel="noopener" target="_blank">川普簡訊外流了！竟喊「台灣就是中國」1情況恐爆發戰爭 外交部急回應 | 民視新聞網 - LINE TODAY</a><span class="m">LINE TODAY・12/28 12:04</span></li><li id="s-0011b4b3"><a href="https://www.fountmedia.io/article/458901" rel="noopener" target="_blank">川普又向聯準會開砲！痛批聯準會比中國、俄羅斯更危險，要求美國享有全球最低利率 - 放言Fount Media</a><span class="m">放言Fount Media・12/28 16:20</span></li><li id="s-a38499d0"><a href="https://www.flamingwheels.online/news-view.html?_FgID=aKE9AHMwBHgy" rel="noopener" target="_blank">古巴國家主席：不希望但也不懼怕發生戰爭 - 風火輪傳媒有限公司</a><span class="m">風火輪傳媒有限公司・12/28 18:32</span></li><li id="s-21c7e071"><a href="https://today.line.me/tw/v3/article/x26wgG1?referral=globalnews" rel="noopener" target="_blank">美軍空襲古巴哈瓦那摧毀武器 各國強烈反應與國際局勢引關注 | 民視新聞網 - LINE TODAY</a><span class="m">LINE TODAY・12/28 21:26</span></li><li id="s-f00517c9"><a href="https://www.ftvnews.com.tw/news/detail/2026C27W0294" rel="noopener" target="_blank">印度神童2027震撼預言！示警：3、4年內爆大衝突 - 民視新聞網</a><span class="m">民視新聞網・12/29 03:54</span></li><li id="s-76ed5683"><a href="https://www.starnewskorea.com/zh-hant/sports/2026/12/28/2026122810030454774" rel="noopener" target="_blank">俄羅斯花式滑冰名教練Tarasova逝世 享壽79歲 - 스타뉴스</a><span class="m">스타뉴스・12/28 09:54</span></li><li id="s-a9c72bc5"><a href="https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?SN=6403644001&amp;PU=0010" rel="noopener" target="_blank">《國際政治》聖誕停火結束 俄羅斯攻擊基輔等各地、多人死亡 - 富聯網</a><span class="m">富聯網・12/28 11:26</span></li><li id="s-883d6041"><a href="https://www.ftvnews.com.tw/news/detail/2026C28I03M1" rel="noopener" target="_blank">耶誕停火結束戰火重燃！ 俄軍大規模空襲孕婦不幸喪命 - 民視新聞網</a><span class="m">民視新聞網・12/28 14:04</span></li><li id="s-01ae764d"><a href="https://www.worldjournal.com/wj/story/123308/9966013?from=wj_catelistnews" rel="noopener" target="_blank">戰火再起 以色列新總理出手 空襲擊殺真主黨參謀長 伊朗恐報復 - 世界新聞網</a><span class="m">世界新聞網・12/28 14:28</span></li></ul></details></section><section class="sec th-world" id="sub-1"><div class="sec-head"><span class="idx">02</span><h2>美國</h2><span class="cnt">9 則</span></div><div class="grid"><article class="card panel two cc" id="s-df2f2d5a"><div class="hd"><span class="no">04</span><div class="hx"><p class="when"><span>12/28 07:25</span></p><h3>川普拒簽 AI 晶片出口管制法案但不動用否決權，法案仍將生效；白宮簡訊兩度稱台灣是中國一部分</h3></div></div><p class="tldr">他說法案會嚴重損害美中關係，外流簡訊的涉台說法被指偏離美國長期政策</p><p class="csrc"><span class="cl">來源</span><a href="https://www.mirrormedia.mg/story/20261228edi009" rel="noopener" target="_blank">鏡週刊（12/28）</a><span class="cn">＋2</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>BBC 報導，川普表示不會簽署國會一致通過的《出口管制現代化法案》，稱其「沒有必要」，且會「嚴重損害」美中關係，但會讓法案在未經簽署下生效。</li><li>法案整合五項法案，限制對中國等國家出售半導體製造設備，並要求盟友同步限制出口。</li><li>鏡週刊引述 Axios，白宮耶誕假期曾以川普名義傳簡訊給共和黨議員，警告法案可能讓中國攻打台灣「無可避免」，並兩度提及台灣是中國的一部分。</li><li>中央社指出，依美國憲法，總統在期限內既不簽署也不否決，法案仍會自動成為法律；中央社稱預計 1/2 生效，鏡週刊則寫 2027 年 1 月 1 日。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>晶片管制牽動美中科技競爭與全球半導體供應鏈，中國外交部已警告法案會衝擊全球半導體供應鏈穩定。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.mirrormedia.mg/story/20261228edi009" rel="noopener" target="_blank">鏡週刊（12/28）</a><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo" rel="noopener" target="_blank">BBC（12/28）</a><a href="https://www.cna.com.tw/news/aopl/202612280012.aspx" rel="noopener" target="_blank">中央社（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-738bff8f"><div class="hd"><span class="no">05</span><div class="hx"><p class="when"><span>12/29 02:50</span></p><h3>川普關稅副作用浮現：今年歐洲對美投資將激增 70%，美企赴歐投資金額卻將銳減近五成</h3></div></div><p class="tldr">研究機構指出美國貿易限制措施大增，而且這類規定往往難以取消</p><p class="csrc"><span class="cl">來源</span><a href="https://money.udn.com/money/story/5599/9967204" rel="noopener" target="_blank">經濟日報（12/29）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>經濟日報綜合外電報導，今年歐洲對美國的投資將激增 70%，美國企業赴歐洲的投資交易金額卻將銳減近五成。</li><li>瑞士非營利研究機構 Global Trade Alert 的專家指出，自川普再次入主白宮以來，美國貿易限制措施大幅增加。</li><li>報導指出，對美國企業而言，在海外就地生產與銷售通常比出口更有利，在歐洲尤其如此。</li><li>美國與歐盟之間的外國直接投資規模，是雙方進出口貿易額的好幾倍。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>貿易限制不只影響進出口，也改變跨國投資流向，對美國企業的海外布局造成壓力。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://money.udn.com/money/story/5599/9967204" rel="noopener" target="_blank">經濟日報（12/29）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（7 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-357b3b90"><a href="https://www.cna.com.tw/news/aopl/202612280303.aspx" rel="noopener" target="_blank">美國出手打擊古巴　副總統范斯保持沉默引關注</a><span class="m">中央社國際・12/28 21:29</span></li><li id="s-a480fc2d"><a href="https://www.cna.com.tw/news/aopl/202612280322.aspx" rel="noopener" target="_blank">川普：願與古巴對話　但美方耐心並非無限</a><span class="m">中央社國際・12/28 23:37</span></li><li id="s-d82a9ac5"><a href="https://money.udn.com/money/story/5599/9965433" rel="noopener" target="_blank">川普簡訊直言「台灣就是中國」 警告晶片管制恐引爆第三次世界大戰 - 經濟日報</a><span class="m">經濟日報・12/28 07:34</span></li><li id="s-2ebf4e57"><a href="https://tw.stock.yahoo.com/news/%E5%82%B3%E5%B7%9D%E6%99%AE%E7%A8%B1%E5%8F%B0%E7%81%A3-%E6%98%AF%E4%B8%AD%E5%9C%8B-%E9%83%A8%E5%88%86-%E8%AD%A6%E5%91%8A%E6%99%B6%E7%89%87%E6%B3%95%E6%A1%88%E6%81%90%E6%8E%80%E7%AC%AC%E4%B8%89%E6%AC%A1%E4%B8%96%E7%95%8C%E5%A4%A7%E6%88%B0-%E7%99%BD%E5%AE%AE%E5%AF%86%E8%A8%8A%E5%85%A7%E5%AE%B9%E6%9B%9D%E5%85%89-040000891.html" rel="noopener" target="_blank">傳川普稱台灣「是中國一部分」！警告晶片法案恐掀第三次世界大戰 白宮密訊內容曝光 - Yahoo股市</a><span class="m">Yahoo股市・12/28 12:11</span></li><li id="s-5500686e"><a href="https://www.ftvnews.com.tw/news/detail/2026C28W0620" rel="noopener" target="_blank">川普出兵開炸古巴！靈媒2個月前早預言 再預告「台灣、中國掀大戰」最終結局這國沒了 - 民視新聞網</a><span class="m">民視新聞網・12/28 19:18</span></li><li id="s-f8125261"><a href="https://tw.news.yahoo.com/%E5%8F%B0%E7%81%A3%E9%81%95%E8%A6%8F%E7%A7%91%E6%8A%80%E5%BB%A0%E5%95%86%E6%9B%B4%E6%80%95%E7%BE%8E%E5%9C%8B%E5%88%B6%E8%A3%81-%E4%B8%8D%E6%80%95%E5%8F%B0%E7%81%A3%E6%94%BF%E5%BA%9C-%E5%91%A8%E6%B0%B8%E9%B4%BB%E7%9B%B4%E8%A8%80%E4%BC%81%E6%A5%AD%E4%B8%8D%E5%8F%AF%E8%83%BD%E5%B0%8D%E9%80%B2%E5%87%BA%E8%B2%A8%E6%AF%AB%E4%B8%8D%E7%9F%A5%E6%83%85-%E5%91%A8%E7%8E%89%E8%94%BB%E5%96%8A%E8%A9%B1%E9%BE%94%E6%98%8E%E9%91%AB%E5%85%AC%E5%B8%83%E9%BB%91%E5%90%8D%E5%96%AE-%E5%9A%B4%E6%A0%BC%E5%9F%B7%E6%B3%95-035152130.html" rel="noopener" target="_blank">台灣違規科技廠商更怕美國制裁、不怕台灣政府？周永鴻直言企業不可能對進出貨毫不知情周玉蔻喊話龔明鑫公布黑名單、嚴格執法 - Yahoo新聞</a><span class="m">Yahoo新聞・12/28 12:11</span></li><li id="s-6eb8d32d"><a href="https://www.bannedbook.org/bnews/zh-tw/sohnews/20261228/2396140.html" rel="noopener" target="_blank">2028美國總統大選提前布局 誰能接替川普入主白宮������������ 中國觀察 - 禁闻网</a><span class="m">禁闻网・12/28 12:25</span></li></ul></details></section><section class="sec th-world" id="sub-2"><div class="sec-head"><span class="idx">03</span><h2>亞洲與兩岸</h2><span class="cnt">8 則</span></div><div class="grid"><article class="card panel two cc" id="s-d710c6db"><div class="hd"><span class="no">06</span><div class="hx"><p class="when"><span>12/28 15:15</span></p><h3>日本執行兩名死刑犯，包括 2016 年在相模原身障者照護機構殺害 19 人的植松聖</h3></div></div><p class="tldr">法務大臣山下貴司稱這是震撼社會的重大犯罪，此案當年引發日本對身障者處境的討論</p><p class="csrc"><span class="cl">來源</span><a href="https://www.bbc.co.uk/news/articles/cv5yyewknr3go" rel="noopener" target="_blank">BBC（12/28）</a><span class="cn">＋1</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>BBC 報導，日本 12/28 執行兩名死刑犯，其中 36 歲的植松聖 2016 年在東京近郊相模原市的照護機構刺殺 19 名身心障礙者，另有 26 人受傷。</li><li>另一名被執行的是 73 歲的西山，因 1992 年一起強盜殺人案被判死刑。</li><li>植松聖是該機構前員工，承認行凶但否認有罪，律師主張他濫用大麻且患有精神疾病；檢方則認為他有責任能力。</li><li>橫濱地方法院 2020 年判他死刑，最高法院駁回他的再審請求。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>此案當年震驚暴力犯罪少見的日本，也引發社會對身心障礙者處境的討論。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/cv5yyewknr3go" rel="noopener" target="_blank">BBC（12/28）</a><a href="https://www.ptt.cc/bbs/Gossiping/M.1798463234.A.B13.html" rel="noopener" target="_blank">PTT 八卦板（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-e9001c7c"><div class="hd"><span class="no">07</span><div class="hx"><p class="when"><span>12/28 18:58</span></p><h3>孟加拉前總理哈西娜試圖回國未果，抵達印度一側邊境後被擋下，揚言會再嘗試</h3></div></div><p class="tldr">她因鎮壓示威被判死刑，檢察官表示若她入境孟加拉就會執行死刑</p><p class="csrc"><span class="cl">來源</span><a href="https://www.bbc.co.uk/news/articles/cm755z9y31plo" rel="noopener" target="_blank">BBC（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>BBC 報導，遭罷黜的孟加拉前總理哈西娜 12/28 抵達印度一側邊境，但表示自己被禁止進入孟加拉。</li><li>她說過境處的大門被粗鐵鍊鎖住，並被貨櫃擋住，質問為何不能回到自己的國家。</li><li>哈西娜 2024 年在大規模示威中辭職並逃往印度，後因下令鎮壓示威被判死刑；聯合國估計約 1,400 人在鎮壓中喪生。</li><li>判處她死刑的國際罪行法庭首席檢察官告訴路透社，若她進入孟加拉，當局將執行死刑。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>哈西娜回國問題牽動孟加拉政局與孟印關係，後續動向仍待觀察。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/cm755z9y31plo" rel="noopener" target="_blank">BBC（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-84f4ad17"><div class="hd"><span class="no">08</span><div class="hx"><p class="when"><span>12/29 01:39</span></p><h3>喀什米爾北部馬奇爾地區雪崩掩埋前線軍事前哨，4 名印度陸軍人員罹難</h3></div></div><p class="tldr">連日大雪與降雨後高山地區接連發生雪崩，這是一週內庫普瓦拉第二起軍人遇難雪崩</p><p class="csrc"><span class="cl">來源</span><a href="https://www.deccanherald.com/india/jammu-and-kashmir/four-army-personnel-killed-in-machil-avalanche-third-deadly-incident-in-kashmir-in-a-week-4269968" rel="noopener" target="_blank">Deccan Herald（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>Deccan Herald 報導，北喀什米爾庫普瓦拉縣馬奇爾地區、鄰近實際控制線的一處前線軍事前哨遭雪崩掩埋，4 名陸軍人員罹難。</li><li>雪崩在週日發生，4 人被埋在數英尺深的雪下，搜救隊在惡劣天候與地形中搜尋，週一尋獲全部 4 人遺體。</li><li>罹難者包括一名 Subedar、一名 Naib Subedar 與一名 Havildar（皆為軍階），第四人的身分與軍階尚未公布。</li><li>這是一週內庫普瓦拉縣第二起造成陸軍人員死亡的雪崩。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>冬季惡劣天氣持續威脅高山地區的駐軍與居民，雪崩風險仍高。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.deccanherald.com/india/jammu-and-kashmir/four-army-personnel-killed-in-machil-avalanche-third-deadly-incident-in-kashmir-in-a-week-4269968" rel="noopener" target="_blank">Deccan Herald（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-60d7e5ac"><div class="hd"><span class="no">09</span><div class="hx"><p class="when"><span>12/29 03:13</span></p><h3>印度曼尼普爾邦坎瓊縣發生伏擊，7 名那加族人喪生，包括 4 名公民團體領袖</h3></div></div><p class="tldr">一行 9 人搭兩輛車巡查時遭疑似武裝分子開槍，另有 2 人受傷</p><p class="csrc"><span class="cl">來源</span><a href="https://indianexpress.com/article/india/seven-naga-men-killed-as-suspected-militants-ambush-vehicles-in-manipur-11024696/" rel="noopener" target="_blank">Indian Express（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>Indian Express 報導，12/28 下午約 5 時，曼尼普爾邦坎瓊縣發生伏擊，至少 7 名那加族人遭疑似武裝分子開槍殺害。</li><li>唐庫爾那加公民團體 Tangkhul Naga Long 表示，遇襲地點在距坎瓊總部約 16 公里的 Chahong Khunou 路口附近。</li><li>該團體指出，死者包括 4 名公民團體領袖、1 名學生運動人士與 2 名那加村落警衛；一行 9 人當時分乘兩輛車進行巡查。</li><li>曼尼普爾警察總長表示，2 名傷者正在接受治療，情況穩定。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>族群衝突持續升高，對曼尼普爾邦今年 2 月改組後的政府形成挑戰。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://indianexpress.com/article/india/seven-naga-men-killed-as-suspected-militants-ambush-vehicles-in-manipur-11024696/" rel="noopener" target="_blank">Indian Express（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="b-world-hangzhou"><div class="hd"><span class="no">10</span><div class="hx"><p class="when"></p><h3>杭州湖濱商圈轎車衝撞斑馬線行人，多人送醫，警方排除駕駛酒駕</h3></div></div><p class="tldr">白色轎車在紅燈時衝進過馬路的人潮，目擊者稱車輛沒有煞車，事故原因仍在調查</p><p class="csrc"><span class="cl">來源</span><a href="https://www.cna.com.tw/news/acn/202612280189.aspx" rel="noopener" target="_blank">中央社（12/28）</a><span class="cn">＋2</span></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>中央社報導，杭州市公安局交通管理支隊通報，12/28 下午 1 時 17 分許，杭州延安路發生交通事故，造成多人受傷，其中 2 人傷勢較重。</li><li>25 歲的高姓駕駛已被公安機關控制，警方排除酒駕嫌疑，事故原因仍在調查。</li><li>ETtoday 引述陸媒，現場畫面顯示當時是紅燈，白色小轎車高速衝向正在過斑馬線的行人，多名行人被撞飛。</li><li>中央社報導，杭州市第一人民醫院有 8 人正在急診搶救；網友議論這是否又是一起「報復社會」案件。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>事故影片在網路上流傳後引發議論，確切原因與傷亡情況仍待官方進一步說明。</p></dd></div><div class="say"><dt>社群消息・僅供參考</dt><dd><p>社群消息・僅供參考</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.cna.com.tw/news/acn/202612280189.aspx" rel="noopener" target="_blank">中央社（12/28）</a><a href="https://www.ettoday.net/news/20261228/3295966.htm" rel="noopener" target="_blank">ETtoday（12/28）</a><a href="https://www.ptt.cc/bbs/Gossiping/M.1798475676.A.C06.html" rel="noopener" target="_blank">PTT 八卦板（12/29）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-5b82e06b"><div class="hd"><span class="no">11</span><div class="hx"><p class="when"><span>12/28 09:35</span></p><h3>中國完成對美兩起貿易壁壘調查，傳北京考慮以限制甚至禁止稀土出口反制美國</h3></div></div><p class="tldr">美中貿易休戰雖延到 2027 年 7 月，晶片管制法案仍讓雙方緊張再度升高</p><p class="csrc"><span class="cl">來源</span><a href="https://www.worldjournal.com/wj/story/121339/9965536" rel="noopener" target="_blank">世界新聞網（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>世界新聞網報導，中國已完成對美國的兩起貿易壁壘調查，但尚未公布結果。</li><li>中國商務部 12 月下旬發出警告，揚言「必將堅決反制」。</li><li>據報導，北京正在考慮禁止出口稀土；稀土常用於電子產品與噴射引擎。</li><li>美中貿易休戰協議已延長六個月至 2027 年 7 月 10 日，但美國國會通過晶片出口管制法案，使緊張再度升高。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>稀土是高科技與製造業的重要原料，若中國限制出口，可能衝擊美國與全球供應鏈。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.worldjournal.com/wj/story/121339/9965536" rel="noopener" target="_blank">世界新聞網（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（2 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-425dae95"><a href="https://topick.hket.com/article/4247014/2026%E5%B9%B4%E9%9B%A2%E4%B8%96%E5%90%8D%E9%86%AB%E5%9B%9E%E9%A1%A7%E4%B8%A82026%E5%B9%B4%E9%80%81%E5%88%A55%E4%BD%8D%E8%BE%AD%E4%B8%96%E9%A6%99%E6%B8%AF%E4%BB%81%E9%86%AB%E3%80%80%E7%94%B1%E3%80%8C%E6%B5%81%E6%B0%93%E4%BF%A0%E9%86%AB%E3%80%8D%E5%88%B0%E6%88%B0%E5%9C%B0%E9%86%AB%E7%94%9F%E4%B8%80%E7%94%9F%E7%84%A1%E7%A7%81%E5%A5%89%E7%8D%BB%E5%AE%88%E8%AD%B7%E6%B8%AF%E4%BA%BA%E5%81%A5%E5%BA%B7" rel="noopener" target="_blank">2026年離世名醫回顧丨2026年送別5位辭世香港仁醫由「流氓俠醫」到戰地醫生一生無私奉獻守護港人健康 - 香港經濟日報HKET</a><span class="m">香港經濟日報HKET・12/28 12:36</span></li><li id="s-673063de"><a href="https://topick.hket.com/article/4247079/%E4%B9%B3%E7%99%8C%EF%BD%9C58%E6%AD%B2%E3%80%8A%E7%B4%85%E6%A8%93%E5%A4%A2%E3%80%8B%E3%80%8C%E6%9C%80%E7%BE%8E%E4%B8%AB%E9%AC%9F%E6%99%B4%E9%9B%AF%E3%80%8D%E5%AE%89%E9%9B%AF%E4%B9%B3%E7%99%8C%E9%80%9D%E4%B8%96%E3%80%80%E6%9C%80%E5%BE%8C%E5%B8%96%E6%96%87%E6%A5%B5%E5%94%8F%E5%99%93%E3%80%80%E6%9B%BE%E7%86%AC9%E5%B9%B4%E7%82%BA%E4%B8%88%E5%A4%AB%E9%82%84%E5%8D%83%E8%90%AC%E5%B7%A8%E5%82%B5?mtc=10004" rel="noopener" target="_blank">乳癌｜58歲《紅樓夢》「最美丫鬟晴雯」安雯乳癌逝世最後帖文極唏噓曾熬9年為丈夫還千萬巨債 - 香港經濟日報HKET</a><span class="m">香港經濟日報HKET・12/28 13:16</span></li></ul></details></section><section class="sec th-world" id="sub-3"><div class="sec-head"><span class="idx">04</span><h2>其他國際</h2><span class="cnt">14 則</span></div><div class="grid"><article class="card panel two cc" id="s-7625b1c3"><div class="hd"><span class="no">12</span><div class="hx"><p class="when"><span>12/28 11:37</span></p><h3>新加坡起訴輝達晶片醜聞核心公司 Megaspeed，是全球第一個對其提出刑事指控的國家</h3></div></div><p class="tldr">兩項指控涉及轉移含輝達晶片的伺服器，美國也在調查該公司是否違反出口管制</p><p class="csrc"><span class="cl">來源</span><a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo" rel="noopener" target="_blank">BBC（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>BBC 報導，新加坡 12/28 依反貪腐相關法律，對 Megaspeed 提出兩項與輝達晶片流向有關的指控。</li><li>法院文件指稱，Megaspeed 與新加坡科技公司 Aperia International 在 2024 年共謀轉移以犯罪方式取得的電腦伺服器。</li><li>相關指控涉及非法轉移 576 台含輝達晶片的伺服器，價值約 1.62 億美元。</li><li>美國也在調查 Megaspeed，懷疑它協助把輝達晶片運往中國而違反美國出口管制。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>案件凸顯先進 AI 晶片經第三地轉運的風險，與美國收緊晶片出口管制的討論相互呼應。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo" rel="noopener" target="_blank">BBC（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article><article class="card panel two cc" id="s-b6d86da2"><div class="hd"><span class="no">13</span><div class="hx"><p class="when"><span>12/29 01:03</span></p><h3>奈及利亞耶誕期間多起物資發放活動發生踩踏，三州死亡人數升至 52 人</h3></div></div><p class="tldr">警察總長要求大型捐贈活動事先通知警方，並警告疏失的主辦單位將被追究</p><p class="csrc"><span class="cl">來源</span><a href="https://punchng.com/stampede-deaths-hit-52-ig-vows-prosecution/" rel="noopener" target="_blank">Punch（12/28）</a></p><details class="more"><summary><span class="when-closed">看細節</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></summary><div class="more-body"><dl class="f"><div class="facts"><dt>詳細內容</dt><dd><ul class="facts"><li>Punch 報導，奈及利亞 Cross River、Bauchi 與 Ebonyi 三州耶誕期間踩踏事件的死亡人數，在週日升至 52 人。</li><li>Ebonyi 州警方確認週六 Ezzangbo 的踩踏造成 12 人死亡；先前 Bauchi 州政府大樓有 21 人死亡，Cross River 州卡拉巴有 19 人死亡。</li><li>警察總長 Disu 要求各地警察首長加強人潮管制，並表示安全措施不足而導致死亡的主辦單位將被調查，若有責任將被起訴。</li><li>他要求大型活動主辦方讓警方參與規劃、設置清楚標示的出入口，並分批讓民眾入場。</li></ul></dd></div><div class="imp"><dt>背景與影響</dt><dd><p>連續發生的踩踏悲劇引發追究責任的聲浪，也凸顯經濟困難下民眾搶領物資的風險。</p></dd></div></dl><div class="src"><ul class="links"><li><a href="https://punchng.com/stampede-deaths-hit-52-ig-vows-prosecution/" rel="noopener" target="_blank">Punch（12/28）</a></li></ul></div><button class="fold-close" type="button">收起<svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></button></div></details></article></div><details class="hl-fold"><summary><span class="hl-t">更多延伸標題（12 則）</span><span class="hl-hint"><span class="when-closed">展開</span><span class="when-open">收起</span><svg aria-hidden="true" class="chev" focusable="false" height="16" viewbox="0 0 24 24" width="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></span></summary><ul class="hl2"><li id="s-244fc5a4"><a href="https://ctinews.com/news/items/bKxrMDvRa9" rel="noopener" target="_blank">《全明星》林玉書維基被改「逝世」！前經紀人：已斷聯很久 - 中天新聞網</a><span class="m">中天新聞網・12/28 14:07</span></li><li id="s-c0791958"><a href="https://en.armradio.am/2026/12/28/olympic-champion-levon-julfalakyan-dies-at-62/" rel="noopener" target="_blank">奧運摔角金牌得主列馮·朱爾法拉基揚辭世享壽62歲 ｜ 亞美尼亞公共廣播電台（Armradio） ｜  ｜ 1988年漢城奧運希羅式摔角金牌名將逝世。</a><span class="m">gemini・12/28 12:00</span></li><li id="s-fe25dc57"><a href="https://www.cp24.com/news/entertainment/2026/12/28/donnie-walsh-downchild-co-founder-who-inspired-the-blues-brothers-dies-at-79/" rel="noopener" target="_blank">啟發《福祿雙霸天》的藍調樂團共同創辦人唐尼·沃爾什辭世享壽79歲 ｜ CP24 ｜ 2026-12-29 03:31 ｜ 加拿大傳奇Downchild藍調樂團靈魂人物離世。</a><span class="m">gemini・12/29 03:31</span></li><li id="s-5f266773"><a href="https://news.google.com/rss/articles/CBMivAJBVV95cUxPWXgtX1RLNWNqb0gtN2o2bWdyNGVZRGpkckU3dVFYQUxaUlBiNzVDX1BwRnVkX29EZkhVbURGeXNZX21rM2FxeDJ4UzFFdFl5Qkh2TlVLWG1OUTZ1YjlPekF6b3oxSzV5ZHktOFJyUU1TOGd1QWoyQWtmVnNtNV9MUzZobUVOT250d01KcDFDOTgwM2ZCNHEyVWJCcWl4ajFtWDBTSE83bkVYLXplX1E2RFMtYlMycVh3MU53Rl9sT05tZEhDMjM5eHVjRU5aajJuQmFJTnNIVUdYS3ptZVdFQ3VTelVYeWRoRTlYejFSVEZFeTd4bGswUlg0Z2ZyUFBEdDYyZ2ZvdW9tRHFjUXFlMkpnUlRKMGZyWWxHejNoLXo0NkZ3SXVmYUVEdjc2c2V6ckt3YUhfSlZSYmRm?oc=5" rel="noopener" target="_blank">33歲林玉書維基遭標「逝世」！疑友人連發黑白照悼念 - LIFE 生活網</a><span class="m">LIFE 生活網・12/28 12:19</span></li><li id="s-48b880e0"><a href="https://tw.news.yahoo.com/%E7%AE%A1%E4%B8%AD%E9%96%94%E5%86%8D%E6%8B%8B2028%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%81%AD%E6%8E%8F%E7%A9%BA%E8%AB%96-%E5%91%A8%E6%B0%B8%E9%B4%BB%E6%8E%A5%E5%8F%97%E5%91%A8%E7%8E%89%E8%94%BB%E5%B0%88%E8%A8%AA%E7%97%9B%E6%89%B9%E4%BF%A1%E5%8F%A3%E9%96%8B%E6%B2%B3-%E5%85%A9%E4%BA%BA%E5%8F%8D%E8%AB%B7-%E4%B9%BE%E8%84%86%E6%8A%8A%E7%A6%81%E6%AD%A2%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B5%B4%E7%BE%8E%E6%8A%95%E8%B3%87%E5%88%97%E7%82%BA%E7%B8%BD%E7%B5%B1%E5%80%99%E9%81%B8%E4%BA%BA%E6%94%BF%E8%A6%8B-044442991.html" rel="noopener" target="_blank">管中閔再拋2028台積電遭掏空論周永鴻接受周玉蔻專訪痛批信口開河兩人反諷：乾脆把禁止台積電赴美投資列為總統候選人政見 - Yahoo新聞</a><span class="m">Yahoo新聞・12/28 13:36</span></li><li id="s-6ac9be0d"><a href="https://www.mirrormedia.mg/external/setn_1962793" rel="noopener" target="_blank">林玉書維基遭改「逝世」！8月才辦音樂會 - 鏡週刊Mirror Media</a><span class="m">鏡週刊Mirror Media・12/28 13:52</span></li><li id="s-04750b5a"><a href="https://life.tw/article/%E5%85%A8%E6%98%8E%E6%98%9F4-%E6%9E%97%E7%8E%89%E6%9B%B8%E7%B6%AD%E5%9F%BA%E7%99%BE%E7%A7%91%E9%81%AD%E6%94%B9-1227%E9%80%9D%E4%B8%96-%E5%89%8D%E7%B6%93%E7%B4%80%E4%BA%BA%E6%9B%9D%E9%9B%99%E6%96%B9%E8%BF%91-3286507" rel="noopener" target="_blank">《全明星4》林玉書維基百科遭改「12／27逝世」 前經紀人曝雙方近況 - LIFE 生活網</a><span class="m">LIFE 生活網・12/28 14:37</span></li><li id="s-b578bdd0"><a href="https://www.teepr.com/1975734/liz-tsai/%E6%9E%97%E7%8E%89%E6%9B%B8/" rel="noopener" target="_blank">33歲《全明星》女星維基遭傳「逝世」？前經紀人發聲了 - TEEPR 亮新聞</a><span class="m">TEEPR 亮新聞・12/28 14:58</span></li><li id="s-0dd569a1"><a href="https://www.storm.mg/lifestyle/11195138" rel="noopener" target="_blank">林玉書維基百科遭加註逝世日期 消息未獲證實、本人與家屬未回應 | 江勳紘 | 風生活 - 風傳媒</a><span class="m">風傳媒・12/28 15:03</span></li><li id="s-fa96cca1"><a href="https://ctinews.com/news/items/ogxwM410WG" rel="noopener" target="_blank">羽生結弦也叫她「媽媽」！花滑傳奇教練逝世 生前送一首神曲成永恆回憶 - 中天新聞網</a><span class="m">中天新聞網・12/28 15:35</span></li><li id="s-11dbc3fe"><a href="https://news.ttv.com.tw/news/11512280003100W" rel="noopener" target="_blank">縱橫影壇70年 伊斯威特96高齡辭世 - 台視新聞網</a><span class="m">台視新聞網・12/28 15:35</span></li><li id="s-4affe9d1"><a href="https://newtalk.tw/news/view/2026-12-28/1079110" rel="noopener" target="_blank">林玉書維基百科「遭標逝世」！前經紀人認斷聯 粉絲嚇壞急喊話：快出面闢謠 - Newtalk新聞</a><span class="m">Newtalk新聞・12/28 15:35</span></li></ul></details></section></main><footer class="foot" id="sources"><div class="wrap"><h2>📋 資料來源</h2><details class="bui-srcfold"><summary><span>本區取用 246 則去重資訊（64 個來源）</span><span class="bui-sfh">・點擊展開來源明細</span></summary><div class="bui-sfb"><p class="fsum">本區從今天的主題池取用 246 則（去重後），下面是各來源的供稿與狀態。</p><div class="sgrid"><div class="scard"><div class="sh">新聞 RSS／網站</div><div class="sn"><span class="v">33<small>則入池</small></span><span class="st">正常</span></div><p>2/2 個來源正常</p></div><div class="scard"><div class="sh">Google 新聞搜尋</div><div class="sn"><span class="v">172<small>則入池</small></span><span class="st">正常</span></div><p>93/95 組查詢成功</p></div><div class="scard"><div class="sh">X</div><div class="sn"><span class="v">25<small>則入池</small></span><span class="st">正常</span></div><p>1 組查詢；去重後入池</p></div><div class="scard"><div class="sh">Google Gemini</div><div class="sn"><span class="v">15<small>則入池</small></span><span class="st">正常</span></div><p>Google 搜尋補漏；連結檢查通過才上頁</p></div><div class="scard m-full d-two"><div class="sh">PTT</div><div class="sn"><span class="v">1<small>則入池</small></span><span class="st">正常</span></div><p>1/1 個看板正常</p></div></div><details class="fd"><summary>逐一來源明細（64 個）</summary><div class="tablewrap"><table><thead><tr><th>來源</th><th>狀態</th><th>收進池</th><th>備註</th></tr></thead><tbody><tr><td>feed:abmedia</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:bbc_world</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:bitcoinnews</td><td>✓ ok</td><td>8</td><td></td></tr><tr><td>feed:bleeping</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:blocktempo</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:btc_core</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:btcmag</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:cardu</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:chrome_releases</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:cna_finance</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:cna_world</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:cnbc_markets</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:cnbc_top</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:cointelegraph</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:cryptoslate</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:darkreading</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:decrypt</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:defiant</td><td>✓ ok</td><td>27</td><td></td></tr><tr><td>feed:dlnews</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:ef_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:ettoday_fin</td><td>✓ ok</td><td>33</td><td></td></tr><tr><td>feed:fed_press</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:gh_blog</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:google_blog</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:google_dev</td><td>✓ ok</td><td>17</td><td></td></tr><tr><td>feed:gsc_blog</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:gtrends_tw</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:hubspot_mkt</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>feed:inside</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:ithome</td><td>✓ ok</td><td>25</td><td></td></tr><tr><td>feed:ithome_sec</td><td>✓ ok</td><td>30</td><td></td></tr><tr><td>feed:kev</td><td>✓ ok</td><td>3</td><td></td></tr><tr><td>feed:krebs</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kym_memes</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:kym_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:latent</td><td>✓ ok</td><td>7</td><td></td></tr><tr><td>feed:marketwatch</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:martech</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:openai_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:portswigger_research</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:project_zero</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:securityweek</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:sej</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>feed:shopline_blog</td><td>✓ ok</td><td>2</td><td></td></tr><tr><td>feed:simonw</td><td>✓ ok</td><td>16</td><td></td></tr><tr><td>feed:slowmist</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:sme</td><td>✓ ok</td><td>4</td><td></td></tr><tr><td>feed:socialmediatoday</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:sprout</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:tc_social</td><td>✓ ok</td><td>1</td><td></td></tr><tr><td>feed:technews</td><td>✓ ok</td><td>23</td><td></td></tr><tr><td>feed:technews_fin</td><td>✓ ok</td><td>13</td><td></td></tr><tr><td>feed:theblock</td><td>✓ ok</td><td>6</td><td></td></tr><tr><td>feed:thn</td><td>✓ ok</td><td>9</td><td></td></tr><tr><td>feed:twcert_news</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:twcert_tvn</td><td>✓ ok</td><td>0</td><td></td></tr><tr><td>feed:udn_fin</td><td>✓ ok</td><td>12</td><td></td></tr><tr><td>feed:udn_money</td><td>✓ ok</td><td>20</td><td></td></tr><tr><td>feed:unchained</td><td>✓ ok</td><td>10</td><td></td></tr><tr><td>feed:yahoo_fin</td><td>✓ ok</td><td>26</td><td></td></tr><tr><td>feed:yahoo_pf</td><td>✓ ok</td><td>30</td><td></td></tr><tr><td>feed:zombit</td><td>✓ ok</td><td>5</td><td></td></tr><tr><td>gnews</td><td>✓ ok</td><td>2673</td><td></td></tr><tr><td>hn</td><td>✓ ok</td><td>144</td><td></td></tr></tbody></table></div></details></div></details><div class="colophon" id="page-bottom"><span>編輯 <a href="https://github.com/OscarHuangDev" rel="noopener author" target="_blank">@OscarHuangDev</a></span><span>由 omnicrawl 主題池產生・不構成投資建議</span><a aria-label="回到頁面頂部" class="jump up" href="#top">↑ 回頂部</a></div></div></footer>
+<script>
+(function(){
+var nav=document.querySelector('nav.toc.jump'),ol=nav&&nav.querySelector('ol');
+var links=nav?[].slice.call(nav.querySelectorAll('a[href^="#"]')):[];
+var tg=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+var cur=-2,tick=false;
+function fade(){if(!ol)return;var m=ol.scrollWidth-ol.clientWidth;nav.classList.toggle('fl',ol.scrollLeft>4);nav.classList.toggle('fr',m>4&&ol.scrollLeft<m-4);}
+function spy(){if(!nav)return;var y=nav.getBoundingClientRect().bottom+24,idx=-1;
+ for(var i=0;i<tg.length;i++){if(tg[i]&&tg[i].getBoundingClientRect().top<=y)idx=i;}
+ if(idx>=0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)idx=tg.length-1;
+ if(idx===cur)return;cur=idx;
+ links.forEach(function(a,i){var on=i===idx;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ if(idx>=0&&ol){var li=links[idx].parentNode;ol.scrollTo({left:li.offsetLeft-(ol.clientWidth-li.offsetWidth)/2,behavior:'smooth'});}}
+function upd(){tick=false;spy();}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+window.addEventListener('resize',function(){fade();upd();});
+if(ol)ol.addEventListener('scroll',fade,{passive:true});
+
+fade();upd();
+})();
+</script>
+<dialog aria-labelledby="srcdlg-h" class="srcdlg" id="srcdlg"><div class="srcdlg-hd"><h2 id="srcdlg-h">📋 資料來源</h2><button aria-label="關閉資料來源" class="srcdlg-x" type="button">✕</button></div><div class="srcdlg-body"></div></dialog>
+<script>
+(function(){
+var b=document.querySelector('.themebtn');if(!b)return;var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+function icon(){b.firstChild.textContent=eff()==='dark'?'☀️':'🌙';}
+b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+if(mq.addEventListener)mq.addEventListener('change',icon);icon();
+})();
+</script>
+<script>
+(function(){
+var dlg=document.getElementById('srcdlg'),btn=document.querySelector('.srcopen');if(!dlg||!btn)return;
+var body=dlg.querySelector('.srcdlg-body'),filled=false;
+function fill(){if(filled)return;var w=document.querySelector('footer#sources .wrap');if(!w)return;
+ [].slice.call(w.children).forEach(function(n){if(n.tagName==='H2'||n.classList.contains('colophon'))return;body.appendChild(n.cloneNode(true));});filled=true;}
+function open(){fill();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-open');}
+function close(){if(dlg.open)dlg.close();}
+btn.addEventListener('click',open);
+var tb=document.querySelector('.tobottom');if(tb)tb.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
+dlg.querySelector('.srcdlg-x').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target!==dlg)return;var r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();});
+dlg.addEventListener('close',function(){document.documentElement.classList.remove('dlg-open');btn.focus({preventScroll:true});});
+})();
+</script>
+<script id="bui-polish-js">
+(function(){
+var CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function T(e){return e?e.textContent.replace(/\s+/g,' ').trim():'';}
+function payload(c){var h=c.querySelector('h3');var out=['【'+T(h)+'】'];
+ var lede=c.querySelector('p.lede');if(lede)out.push('摘要：'+T(lede));
+ [].forEach.call(c.querySelectorAll('dl.f>div'),function(d){var t=T(d.querySelector('dt')),v=T(d.querySelector('dd'));if(v)out.push((t||'說明')+'：'+v);});
+ if(!c.querySelector('dl.f'))[].forEach.call(c.querySelectorAll('.snap>li'),function(li){var k=li.querySelector('.k');var v=T(li).replace(T(k),'').trim();if(v)out.push((T(k)||'重點')+'：'+v);});
+ var a=c.querySelector('.links a[href^="http"],.links2 a[href^="http"],.src a[href^="http"]');if(a)out.push('原文連結：'+a.href);return out.join('\n');}
+function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){fb(t);});fb(t);return Promise.resolve();}
+function fb(t){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(x);}
+[].forEach.call(document.querySelectorAll('main article.card, #main article.card'),function(c){if(c.querySelector('.bui-copy')||!c.querySelector('h3'))return;
+ var b=document.createElement('button');b.type='button';b.className='bui-copy';b.setAttribute('aria-label','複製這則摘要與原文連結');b.innerHTML=CP+'<span>複製</span>';
+ b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var t=payload(c);window.__buiLastCopy=t;copy(t).then(function(){b.classList.add('ok');b.lastChild.textContent='已複製 ✓';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');b.lastChild.textContent='複製';},1500);});});
+ var m=c.querySelector(':scope>.meta, .hx>p.when, :scope>p.when');
+ if(!m){var hd=c.querySelector(':scope>.hd');if(hd){m=hd;}else{m=document.createElement('div');m.className='bui-cmeta';c.insertBefore(m,c.firstChild);}}
+ m.appendChild(b);});
+document.addEventListener('click',function(e){if(!e.target.closest('[data-bui-sources],.srcopen'))return;setTimeout(function(){[].forEach.call(document.querySelectorAll('dialog details.bui-srcfold'),function(d){d.open=true;});},0);});
+})();
+</script><script id="bui-unify-js">
+(function(){
+var b=document.querySelector('.bui-theme[data-unify-theme]');
+if(b){var root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme: dark)');
+ function eff(){return root.dataset.theme||(mq.matches?'dark':'light');}
+ function icon(){b.textContent=eff()==='dark'?'☀️':'🌙';}
+ b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('db-theme',n);}catch(e){}icon();});
+ if(mq.addEventListener)mq.addEventListener('change',icon);icon();}
+if(!document.querySelector('script[data-fold-js]'))document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('article.cc button.fold-close');if(!c)return;var d=c.closest('details');if(!d)return;d.open=false;var s=d.querySelector('summary');if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView({block:'center'});});
+})();
+</script></body></html>
